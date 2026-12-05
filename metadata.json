@@ -1,0 +1,8 @@
+{
+  "name": "[BRAND NAME]",
+  "description": "Custom book printing and notebook manufacturing for US authors, self-publishers, and small presses with tracked delivery to any US address.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
