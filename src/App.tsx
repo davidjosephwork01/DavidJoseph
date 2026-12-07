@@ -56,10 +56,18 @@ export default function App() {
             <AnimatePresence mode="wait">
               <motion.div
                 key={activePage}
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
-                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                initial={
+                  shouldReduceMotion
+                    ? false
+                    : { opacity: 0, y: 10, filter: 'blur(6px)' }
+                }
+                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                exit={
+                  shouldReduceMotion
+                    ? undefined
+                    : { opacity: 0, y: -6, filter: 'blur(4px)' }
+                }
+                transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
               >
                 {activePage === 'home' && (
                   <HeroSection

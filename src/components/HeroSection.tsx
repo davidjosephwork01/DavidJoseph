@@ -131,77 +131,120 @@ export function HeroSection({
   onContactClick,
 }: HeroSectionProps) {
   const shouldReduceMotion = useReducedMotion();
+  const smoothEase = [0.22, 1, 0.36, 1] as const;
 
   return (
     <div id="home">
       {/* 1. Hero + 2. Quality Promise Strip */}
       <section className="bg-white pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-[#E5E5E5]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch"
-          >
-            <div className="lg:col-span-6 flex flex-col justify-center py-2 min-w-0">
-              <span className="inline-flex items-center self-start px-3.5 py-1.5 text-xs font-medium text-[#0A0A0A] bg-[#F5F5F5] border border-[#E5E5E5] rounded-full mb-5">
-                Premium printing, delivered worldwide in bulks
+          <div className="flex flex-col items-center text-center pt-4 sm:pt-8">
+            <motion.div
+              initial={
+                shouldReduceMotion
+                  ? false
+                  : { opacity: 0, y: 10, filter: 'blur(8px)' }
+              }
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              transition={{ duration: 0.65, delay: 0.04, ease: smoothEase }}
+              className="inline-flex flex-wrap items-center justify-center gap-1.5 text-xs sm:text-sm font-semibold uppercase tracking-[-0.01em] text-[#0A0A0A] mb-6 sm:mb-8"
+            >
+              <span className="px-3.5 py-0.5 rounded-full border border-[#0A0A0A]">
+                Premium Printing
               </span>
+              <span>Delivered Worldwide in Bulks</span>
+            </motion.div>
 
-              <h1 className="text-[40px] sm:text-[52px] lg:text-[64px] font-bold leading-[1.06] tracking-[-0.04em] text-[#0A0A0A] [text-wrap:balance]">
-                Printing Press
-              </h1>
-
-              <p className="mt-5 text-base sm:text-lg text-[#737373] leading-relaxed max-w-xl">
-                Story books, magazines, Educational Books, and more.
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={onServicesClick}
-                  className="inline-flex items-center justify-center gap-2 h-11 px-6 text-sm font-medium text-white bg-[#0A0A0A] hover:bg-[#0A0A0A]/85 rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
+            <h1 className="text-[48px] sm:text-[72px] lg:text-[96px] font-medium uppercase leading-[0.98] tracking-[-0.04em] text-[#0A0A0A] [text-wrap:balance] max-w-4xl">
+              {['Printing', 'Press'].map((word, idx) => (
+                <motion.span
+                  key={word}
+                  initial={
+                    shouldReduceMotion
+                      ? false
+                      : { opacity: 0, y: 16, filter: 'blur(14px)' }
+                  }
+                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                  transition={{
+                    duration: 0.8,
+                    delay: 0.14 + idx * 0.11,
+                    ease: smoothEase,
+                  }}
+                  className="inline-block mr-[0.24em] last:mr-0"
                 >
-                  <span>Explore Services</span>
-                  <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-                </button>
-              </div>
-            </div>
+                  {word}
+                </motion.span>
+              ))}
+            </h1>
 
-            <div className="lg:col-span-6 flex min-w-0">
-              <div className="w-full rounded-[24px] overflow-hidden border border-[#E5E5E5] bg-[#FAFAFA] min-h-[260px] lg:min-h-[440px]">
-                <SafeImage
-                  src={IMAGES.hero}
-                  alt="Finished hardcover books, paperbacks, and custom notebooks on a print studio workbench"
-                  fallbackTitle="Book & Custom Notebook Print Collection"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </div>
-          </motion.div>
+            <motion.p
+              initial={
+                shouldReduceMotion
+                  ? false
+                  : { opacity: 0, y: 10, filter: 'blur(8px)' }
+              }
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              transition={{ duration: 0.72, delay: 0.34, ease: smoothEase }}
+              className="mt-6 sm:mt-8 text-xs sm:text-sm font-medium uppercase tracking-[0.03em] text-[#0A0A0A]/80 leading-relaxed max-w-md mx-auto"
+            >
+              Story books, magazines, educational books, and more.
+            </motion.p>
+
+            <motion.div
+              initial={
+                shouldReduceMotion
+                  ? false
+                  : { opacity: 0, y: 10, filter: 'blur(6px)' }
+              }
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              transition={{ duration: 0.65, delay: 0.44, ease: smoothEase }}
+              className="mt-7 flex justify-center"
+            >
+              <button
+                type="button"
+                onClick={onServicesClick}
+                className="inline-flex items-center justify-center gap-2.5 h-11 px-7 text-sm font-medium text-white bg-[#0A0A0A] hover:bg-[#0A0A0A]/85 rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
+              >
+                <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                <span>Explore Services</span>
+              </button>
+            </motion.div>
+
+            <motion.div
+              initial={
+                shouldReduceMotion
+                  ? false
+                  : { opacity: 0, y: 14, filter: 'blur(8px)' }
+              }
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              transition={{ duration: 0.8, delay: 0.5, ease: smoothEase }}
+              className="mt-12 sm:mt-16 w-full rounded-[24px] overflow-hidden border border-[#E5E5E5] bg-[#FAFAFA] aspect-[16/9] max-h-[480px]"
+            >
+              <SafeImage
+                src={IMAGES.hero}
+                alt="Finished hardcover books, paperbacks, and custom notebooks on a print studio workbench"
+                fallbackTitle="Book & Custom Notebook Print Collection"
+                className="w-full h-full object-cover"
+              />
+            </motion.div>
+          </div>
 
           {/* 2. Quality promise strip */}
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-          >
-            {QUALITY_PROMISES.map(({ title, description, Icon }) => (
-              <div
-                key={title}
-                className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-[16px] p-6"
-              >
-                <Icon className="w-5 h-5 text-[#0A0A0A] mb-3" strokeWidth={1.5} aria-hidden="true" />
-                <h2 className="text-base font-bold tracking-[-0.03em] text-[#0A0A0A]">
-                  {title}
-                </h2>
-                <p className="mt-1.5 text-sm text-[#737373] leading-relaxed">
-                  {description}
-                </p>
-              </div>
+          <div className="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {QUALITY_PROMISES.map(({ title, description, Icon }, index) => (
+              <FadeIn key={title} delay={index * 0.05}>
+                <div className="h-full bg-[#FAFAFA] border border-[#E5E5E5] rounded-[16px] p-6">
+                  <Icon className="w-5 h-5 text-[#0A0A0A] mb-3" strokeWidth={1.5} aria-hidden="true" />
+                  <h2 className="text-base font-bold tracking-[-0.03em] text-[#0A0A0A]">
+                    {title}
+                  </h2>
+                  <p className="mt-1.5 text-sm text-[#737373] leading-relaxed">
+                    {description}
+                  </p>
+                </div>
+              </FadeIn>
             ))}
-          </motion.div>
+          </div>
         </div>
       </section>
 
