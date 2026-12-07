@@ -102,6 +102,13 @@ export const IMAGES = {
   notebooks: '/src/assets/images/service_notebooks_1796468221871.jpg',
   journals: '/src/assets/images/service_journals_1796468222811.jpg',
   workshop: '/src/assets/images/workshop_press_team_1796468223023.jpg',
+  booklets: '/src/assets/images/service_booklets_1796637555260.jpg',
+  childrensBooks: '/src/assets/images/service_childrens_books_1796637556653.jpg',
+  coloringBooks: '/src/assets/images/service_coloring_books_1796637557047.jpg',
+  comicBooks: '/src/assets/images/service_comic_books_1796637556814.jpg',
+  educationalBooks: '/src/assets/images/service_educational_books_1796637557014.jpg',
+  magazines: '/src/assets/images/service_magazines_1796637557204.jpg',
+  storybook: '/src/assets/images/service_storybook_1796637557935.jpg',
 } as const;
 
 export const PRINT_SERVICES: PrintService[] = [
@@ -138,7 +145,7 @@ export const PRINT_SERVICES: PrintService[] = [
     papers: '70lb–100lb gloss or silk coated text with 80lb–100lb self or cardstock cover',
     binding: 'Saddle-stitched (stapled spine), square-spine booklet, or PUR bound',
     moq: '100 copies',
-    image: IMAGES.paperback,
+    image: IMAGES.booklets,
     imageAlt: 'Custom printed multi-page booklets',
   },
   {
@@ -156,7 +163,7 @@ export const PRINT_SERVICES: PrintService[] = [
     papers: '80lb–100lb heavy matte or gloss coated art paper with scuff-proof lamination',
     binding: 'Smyth-sewn hardcover, padded cover, casewrap, or stitched paperback',
     moq: '100 copies',
-    image: IMAGES.hardcover,
+    image: IMAGES.childrensBooks,
     imageAlt: "Full-color hardcover children's books",
   },
   {
@@ -174,7 +181,7 @@ export const PRINT_SERVICES: PrintService[] = [
     papers: '70lb–90lb thick bright white uncoated offset stock (low bleed-through)',
     binding: 'PUR perfect bound, perforated tear-out sheets, or lay-flat Wire-O',
     moq: '150 copies',
-    image: IMAGES.paperback,
+    image: IMAGES.coloringBooks,
     imageAlt: 'Thick white paper coloring books',
   },
   {
@@ -192,7 +199,7 @@ export const PRINT_SERVICES: PrintService[] = [
     papers: '70lb–80lb gloss or matte art paper, or uncoated cream stock for manga',
     binding: 'Saddle-stitched single issues or PUR perfect-bound trade paperbacks',
     moq: '100 copies',
-    image: IMAGES.hero,
+    image: IMAGES.comicBooks,
     imageAlt: 'Printed comic books and graphic novels',
   },
   {
@@ -210,7 +217,7 @@ export const PRINT_SERVICES: PrintService[] = [
     papers: '55lb–70lb high-opacity uncoated stock easy to write on with pen or pencil',
     binding: 'Heavy-duty PUR perfect bound, Smyth-sewn textbook, or spiral workbook',
     moq: '100 copies',
-    image: IMAGES.hardcover,
+    image: IMAGES.educationalBooks,
     imageAlt: 'Educational textbooks and workbooks',
   },
   {
@@ -228,7 +235,7 @@ export const PRINT_SERVICES: PrintService[] = [
     papers: '70lb–80lb silk/gloss interior with 100lb matte, gloss, or soft-touch cover',
     binding: 'PUR square-spine perfect binding or heavy-duty saddle stitching',
     moq: '150 copies',
-    image: IMAGES.workshop,
+    image: IMAGES.magazines,
     imageAlt: 'Full-color printed editorial magazines',
   },
   {
@@ -264,7 +271,7 @@ export const PRINT_SERVICES: PrintService[] = [
     papers: '80lb–100lb archival matte art or warm cream paper with ribbon marker',
     binding: 'Smyth-sewn lay-flat hardcover, linen cloth wrap, dust jacket & gold/black foil',
     moq: '100 copies',
-    image: IMAGES.journals,
+    image: IMAGES.storybook,
     imageAlt: 'Hardcover illustrated storybook editions',
   },
 ];
