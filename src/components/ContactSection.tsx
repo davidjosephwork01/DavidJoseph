@@ -43,9 +43,9 @@ export function ContactSection() {
         <FadeIn>
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start">
             <div className="md:col-span-5 min-w-0">
-              <h2 className="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#0A0A0A] [text-wrap:balance]">
+              <h1 className="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#0A0A0A] [text-wrap:balance]">
                 Contact
-              </h2>
+              </h1>
 
               <div className="mt-6 space-y-5 border-t border-[#E5E5E5] pt-5">
                 <div className="flex items-start gap-3.5">
@@ -69,9 +69,9 @@ export function ContactSection() {
                   <div className="flex items-start gap-3">
                     <CheckCircle2 className="w-6 h-6 text-[#0A0A0A] shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
                     <div>
-                      <h3 className="text-xl font-semibold tracking-[-0.02em] text-[#0A0A0A]">
+                      <h2 className="text-xl font-semibold tracking-[-0.02em] text-[#0A0A0A]">
                         Message Sent
-                      </h3>
+                      </h2>
                       <p className="mt-2 text-sm text-[#737373] leading-relaxed">
                         Thank you, <span className="font-medium text-[#0A0A0A]">{name}</span>. Our print team has received your inquiry and will respond to{' '}
                         <span className="font-medium text-[#0A0A0A] break-all">{email}</span>.
@@ -94,9 +94,9 @@ export function ContactSection() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                  <h3 className="text-xl font-semibold tracking-[-0.02em] text-[#0A0A0A]">
+                  <h2 className="text-xl font-semibold tracking-[-0.02em] text-[#0A0A0A]">
                     Send a Message
-                  </h3>
+                  </h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
                       <label htmlFor="contact-name" className="block text-sm font-medium text-[#0A0A0A] mb-1.5">

@@ -9,26 +9,26 @@ interface AboutSectionProps {
 
 const FACILITY_DETAILS = [
   {
-    title: 'Multi-Color Offset & Digital Presses',
-    detail: 'Calibrated sheet-fed offset presses for crisp black-and-white text and rich CMYK covers.',
+    title: 'Careful Prepress & File Check',
+    detail: 'Every manuscript and cover file is reviewed for bleed, spine sizing, margins, and image resolution prior to press.',
   },
   {
-    title: 'Dedicated Bindery & Finishing',
-    detail: 'In-house PUR perfect binding, Smyth sewing, hardcover casing-in, foil stamping, and Wire-O.',
+    title: 'Precision Printing & Color Care',
+    detail: 'Consistent ink density and color balance across black-and-white text and full-color covers.',
   },
   {
-    title: 'Quality Inspection Desk',
-    detail: 'Every print run is spot-checked for trim accuracy, spine alignment, and moisture-safe cartons.',
+    title: 'Strong Binding & Finishing',
+    detail: 'Durable PUR perfect binding, Smyth-sewn hardcovers, linen wraps, foil stamping, and twin-loop Wire-O.',
   },
   {
-    title: 'Direct Door-to-Door US Logistics',
-    detail: 'Priority air courier rates with DHL Express and FedEx plus full US customs paperwork.',
+    title: 'Inspection & Secure Packing',
+    detail: 'Each batch is checked for clean trim and binding integrity, then packed in double-walled cartons for tracked worldwide delivery.',
   },
 ];
 
 export function AboutSection({ onContactClick }: AboutSectionProps) {
   return (
-    <section id="about" className="bg-[#FAFAFA] py-16 sm:py-24 border-b border-[#E5E5E5]">
+    <section id="about" className="bg-[#FAFAFA] py-12 sm:py-20 border-b border-[#E5E5E5]">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <FadeIn>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
@@ -36,8 +36,8 @@ export function AboutSection({ onContactClick }: AboutSectionProps) {
               <div className="flex-1 rounded-[16px] overflow-hidden border border-[#E5E5E5] bg-white min-h-[260px]">
                 <SafeImage
                   src={IMAGES.workshop}
-                  alt="Press operators inspecting freshly printed color signatures in our commercial print facility"
-                  fallbackTitle="Commercial Press & Team Inspection Floor"
+                  alt="Print specialists inspecting freshly printed color sheets at the production table"
+                  fallbackTitle="Book Printing & Quality Inspection"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -45,12 +45,9 @@ export function AboutSection({ onContactClick }: AboutSectionProps) {
                 <div>
                   <span className="font-semibold text-[#0A0A0A]">Dedicated Press &amp; Bindery Team</span>
                   <p className="text-xs text-[#737373] mt-0.5">
-                    Commercial Offset Printing · Tracked US Air Freight
+                    Quality-First Printing · Tracked Worldwide Delivery
                   </p>
                 </div>
-                <span className="text-xs font-medium text-[#0A0A0A] tabular-nums">
-                  40–60% Lower Unit Cost
-                </span>
               </div>
             </div>
 
@@ -58,22 +55,26 @@ export function AboutSection({ onContactClick }: AboutSectionProps) {
               <p className="text-sm font-medium text-[#737373] mb-2">
                 About {BRAND_NAME}
               </p>
-              <h2 className="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#0A0A0A] [text-wrap:balance]">
-                Craftsmanship Built for Independent US Publishers
-              </h2>
+              <h1 className="text-3xl sm:text-4xl font-bold tracking-[-0.04em] text-[#0A0A0A] [text-wrap:balance]">
+                Craftsmanship Built for Authors, Publishers &amp; Brands Worldwide
+              </h1>
 
               <p className="mt-4 text-base text-[#737373] leading-relaxed">
-                <strong className="font-semibold text-[#0A0A0A]">{BRAND_NAME}</strong> operates a dedicated book and stationery printing division serving US clients. Built on years of commercial offset printing and bindery experience, our team helps US authors, self-publishers, small presses, and stationery brands print bookstore-quality editions without inflated domestic costs.
+                <strong className="font-semibold text-[#0A0A0A]">{BRAND_NAME}</strong> is a dedicated book and custom notebook printing service serving authors, independent publishers, educators, and creative brands worldwide.
               </p>
 
               <p className="mt-3 text-base text-[#737373] leading-relaxed">
-                <strong className="font-semibold text-[#0A0A0A]">Our Mission:</strong> Make short- and medium-run book and notebook printing transparent, affordable, and stress-free—with clear pricing, careful quality checks, and tracked delivery to any US address.
+                <strong className="font-semibold text-[#0A0A0A]">Our Mission:</strong> Deliver the finest possible print quality with careful batch inspection, clear communication at every step, and reliable worldwide shipping.
+              </p>
+
+              <p className="mt-3 text-base text-[#737373] leading-relaxed">
+                <strong className="font-semibold text-[#0A0A0A]">Our Approach:</strong> From reviewing your print-ready PDFs to checking ink consistency, binding strength, and protective export packing, every order receives hands-on care.
               </p>
 
               <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {FACILITY_DETAILS.map((item) => (
                   <div key={item.title} className="bg-white border border-[#E5E5E5] rounded-[16px] p-4">
-                    <h3 className="text-sm font-semibold text-[#0A0A0A]">{item.title}</h3>
+                    <h2 className="text-sm font-semibold tracking-[-0.02em] text-[#0A0A0A]">{item.title}</h2>
                     <p className="mt-1 text-xs text-[#737373] leading-relaxed">{item.detail}</p>
                   </div>
                 ))}

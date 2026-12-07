@@ -6,7 +6,7 @@ import { FadeIn } from './FadeIn';
 
 interface GallerySectionProps {
   onSampleClick: () => void;
-  onQuoteClick: () => void;
+  onContactClick: () => void;
 }
 
 const CATEGORIES = ['All', 'Books', 'Notebooks', 'Workshop'] as const;
@@ -19,7 +19,7 @@ const SWATCH_CHIPS = [
   { name: 'Linen Hardcover Wrap', weight: 'Rigid Board + Foil Stamp', swatch: '#0A0A0A' },
 ];
 
-export function GallerySection({ onSampleClick, onQuoteClick }: GallerySectionProps) {
+export function GallerySection({ onSampleClick, onContactClick }: GallerySectionProps) {
   const [filter, setFilter] = useState<CategoryFilter>('All');
 
   const visibleItems =
@@ -40,7 +40,7 @@ export function GallerySection({ onSampleClick, onQuoteClick }: GallerySectionPr
                 Finished Books, Custom Notebooks &amp; Press Inspection
               </h2>
               <p className="mt-3 text-base text-[#737373] leading-relaxed">
-                Inspect recent trade paperbacks, cloth-bound hardcovers, Etsy Wire-O planners, and our quality-control table before placing an order.
+                Inspect recent trade paperbacks, cloth-bound hardcovers, lay-flat Wire-O planners, and our quality-control inspection desk before placing an order.
               </p>
             </div>
 
@@ -101,7 +101,7 @@ export function GallerySection({ onSampleClick, onQuoteClick }: GallerySectionPr
                 Feel the Paper &amp; Binding Before You Commit
               </h3>
               <p className="mt-1.5 text-sm text-[#737373] max-w-2xl">
-                Our Sample Pack ships via DHL/FedEx to any US address with physical swatches of our cream, bright white, and art paper stocks, plus paperback, hardcover, and Wire-O samples.
+                Our Sample Pack ships worldwide via trusted international courier partners with physical swatches of our cream, bright white, and art paper stocks, plus paperback, hardcover, and Wire-O samples.
               </p>
               <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {SWATCH_CHIPS.map((chip) => (
@@ -132,10 +132,10 @@ export function GallerySection({ onSampleClick, onQuoteClick }: GallerySectionPr
               </button>
               <button
                 type="button"
-                onClick={onQuoteClick}
+                onClick={onContactClick}
                 className="inline-flex items-center justify-center gap-2 h-11 px-6 text-sm font-medium text-white bg-[#0A0A0A] hover:bg-[#0A0A0A]/85 rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <span>Get a Free Quote</span>
+                <span>Contact Us</span>
                 <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
               </button>
             </div>

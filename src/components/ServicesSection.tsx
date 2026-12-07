@@ -12,9 +12,9 @@ export function ServicesSection({ onContactClick }: ServicesSectionProps) {
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <FadeIn>
           <div className="max-w-2xl mb-10">
-            <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.04em] text-[#0A0A0A] [text-wrap:balance]">
+            <h1 className="text-3xl sm:text-5xl font-bold tracking-[-0.04em] text-[#0A0A0A] [text-wrap:balance]">
               Services
-            </h2>
+            </h1>
           </div>
         </FadeIn>
 
@@ -35,9 +35,9 @@ export function ServicesSection({ onContactClick }: ServicesSectionProps) {
                   />
                 </div>
                 <div className="p-5 sm:p-6">
-                  <h3 className="text-lg sm:text-xl font-bold tracking-[-0.03em] text-[#0A0A0A]">
+                  <h2 className="text-lg sm:text-xl font-bold tracking-[-0.03em] text-[#0A0A0A]">
                     {service.title}
-                  </h3>
+                  </h2>
                 </div>
               </button>
             </FadeIn>

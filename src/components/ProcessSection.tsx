@@ -3,10 +3,10 @@ import { PROCESS_STEPS } from '../data/printingData';
 import { FadeIn } from './FadeIn';
 
 interface ProcessSectionProps {
-  onQuoteClick: () => void;
+  onContactClick: () => void;
 }
 
-export function ProcessSection({ onQuoteClick }: ProcessSectionProps) {
+export function ProcessSection({ onContactClick }: ProcessSectionProps) {
   return (
     <section id="process" className="bg-white py-16 sm:py-24 border-b border-[#E5E5E5]">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
@@ -17,18 +17,18 @@ export function ProcessSection({ onQuoteClick }: ProcessSectionProps) {
                 How It Works
               </p>
               <h2 className="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#0A0A0A] [text-wrap:balance]">
-                From Print-Ready Files to Any US Address in 5 Clear Steps
+                From Print-Ready Files to Worldwide Delivery in 5 Clear Steps
               </h2>
               <p className="mt-3 text-base text-[#737373] leading-relaxed">
-                No confusing print jargon or hidden fees. We handle prepress checks, proofing, bindery inspection, and tracked US delivery.
+                A clear, quality-led workflow from start to finish. We handle free prepress file checks, proofing, batch inspection, protective packing, and tracked worldwide delivery.
               </p>
             </div>
             <button
               type="button"
-              onClick={onQuoteClick}
+              onClick={onContactClick}
               className="inline-flex items-center justify-center gap-2 h-11 px-6 text-sm font-medium text-white bg-[#0A0A0A] hover:bg-[#0A0A0A]/85 rounded-full transition-colors whitespace-nowrap shrink-0 self-start md:self-auto cursor-pointer"
             >
-              <span>Get a Free Quote</span>
+              <span>Contact Us</span>
               <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
             </button>
           </div>

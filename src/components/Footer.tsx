@@ -26,12 +26,12 @@ export function Footer({ onNavigate }: FooterProps) {
               {BRAND_NAME}
             </button>
             <p className="mt-3 text-sm text-[#E5E5E5]/80 leading-relaxed max-w-md">
-              Custom paperback, hardcover, and notebook printing for US authors, self-publishers, small presses, and Etsy or Amazon stationery brands. Tracked delivery to any US address.
+              Quality-first custom paperback, hardcover, journal, and notebook printing crafted with careful batch inspection and delivered worldwide.
             </p>
           </div>
 
           <div className="md:col-span-3">
-            <h3 className="text-sm font-semibold text-white mb-4">Quick Links</h3>
+            <h2 className="text-sm font-semibold text-white mb-4">Quick Links</h2>
             <ul className="space-y-2.5 text-sm">
               {FOOTER_LINKS.map((link) => (
                 <li key={link.page}>
@@ -48,7 +48,7 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
 
           <div className="md:col-span-4">
-            <h3 className="text-sm font-semibold text-white mb-4">Contact</h3>
+            <h2 className="text-sm font-semibold text-white mb-4">Contact</h2>
             <div className="space-y-2.5 text-sm">
               <p>
                 <span className="text-[#737373]">Email: </span>
@@ -57,7 +57,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 </a>
               </p>
               <p className="text-[#E5E5E5]/80 leading-relaxed">
-                Tracked delivery to any US address via DHL &amp; FedEx.
+                Tracked worldwide delivery via trusted couriers.
               </p>
             </div>
 
@@ -95,7 +95,7 @@ export function Footer({ onNavigate }: FooterProps) {
             &copy; {new Date().getFullYear()} {BRAND_NAME}. All rights reserved.
           </p>
           <p>
-            Book &amp; Custom Notebook Printing · Tracked US Delivery
+            Book &amp; Custom Notebook Printing · Worldwide Delivery
           </p>
         </div>
       </div>

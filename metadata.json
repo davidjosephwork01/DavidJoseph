@@ -1,6 +1,6 @@
 {
   "name": "[BRAND NAME]",
-  "description": "Custom book printing and notebook manufacturing for US authors, self-publishers, and small presses with tracked delivery to any US address.",
+  "description": "Quality-first custom book printing and notebook manufacturing for authors, publishers, and brands with tracked worldwide delivery.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

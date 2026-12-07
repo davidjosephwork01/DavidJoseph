@@ -64,6 +64,7 @@ export default function App() {
                   <HeroSection
                     onSampleClick={() => setIsSampleModalOpen(true)}
                     onServicesClick={() => navigateTo('services')}
+                    onContactClick={() => navigateTo('contact')}
                   />
                 )}
 

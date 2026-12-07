@@ -4,10 +4,10 @@ import { FAQ_ITEMS } from '../data/printingData';
 import { FadeIn } from './FadeIn';
 
 interface FaqSectionProps {
-  onQuoteClick: () => void;
+  onContactClick: () => void;
 }
 
-export function FaqSection({ onQuoteClick }: FaqSectionProps) {
+export function FaqSection({ onContactClick }: FaqSectionProps) {
   const [openId, setOpenId] = useState<string>(FAQ_ITEMS[0].id);
 
   const toggleItem = (id: string) => {
@@ -15,7 +15,7 @@ export function FaqSection({ onQuoteClick }: FaqSectionProps) {
   };
 
   return (
-    <section id="faq" className="bg-[#FAFAFA] py-16 sm:py-24 border-b border-[#E5E5E5]">
+    <section id="faq" className="bg-white py-16 sm:py-24 border-b border-[#E5E5E5]">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <FadeIn>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
@@ -24,22 +24,22 @@ export function FaqSection({ onQuoteClick }: FaqSectionProps) {
                 Frequently Asked Questions
               </p>
               <h2 className="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#0A0A0A] [text-wrap:balance]">
-                Files, Samples, US Shipping, Payments &amp; Quality Guarantees
+                Files, Samples, Worldwide Shipping, Payments &amp; Quality
               </h2>
             </div>
             <button
               type="button"
-              onClick={onQuoteClick}
+              onClick={onContactClick}
               className="inline-flex items-center justify-center gap-2 h-11 px-6 text-sm font-medium text-white bg-[#0A0A0A] hover:bg-[#0A0A0A]/85 rounded-full transition-colors whitespace-nowrap shrink-0 self-start md:self-auto cursor-pointer"
             >
-              <span>Get a Free Quote</span>
+              <span>Contact Us</span>
               <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
             </button>
           </div>
         </FadeIn>
 
         <FadeIn delay={0.06}>
-          <div className="bg-white border border-[#E5E5E5] rounded-[16px] divide-y divide-[#E5E5E5] overflow-hidden">
+          <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-[16px] divide-y divide-[#E5E5E5] overflow-hidden">
             {FAQ_ITEMS.map((item) => {
               const isOpen = openId === item.id;
               return (
@@ -50,7 +50,7 @@ export function FaqSection({ onQuoteClick }: FaqSectionProps) {
                       aria-expanded={isOpen}
                       aria-controls={`panel-${item.id}`}
                       onClick={() => toggleItem(item.id)}
-                      className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-[#FAFAFA] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#0A0A0A]"
+                      className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-white transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#0A0A0A]"
                     >
                       <span className="text-base sm:text-lg font-semibold tracking-[-0.02em] text-[#0A0A0A]">
                         {item.question}
