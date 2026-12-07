@@ -63,39 +63,9 @@ const QUALITY_PILLARS = [
       'Sharp black typography, clean fine line art, and smooth tonal gradients with careful ink density control from the first page to the last.',
   },
   {
-    title: 'Color Accuracy',
-    description:
-      'CMYK calibration and press-side color checks help ensure illustrations, photography, and brand covers stay consistent across every copy.',
-  },
-  {
-    title: 'Trim Precision',
-    description:
-      'Clean, square edges and carefully aligned bleed and cover folds keep spines straight and spreads neat across the entire batch.',
-  },
-  {
     title: 'Binding Strength',
     description:
       'From flexible PUR perfect binding to lay-flat Smyth-sewn hardcovers and twin-loop Wire-O coils, every edition is bound to hold up over time.',
-  },
-  {
-    title: 'Careful Packing',
-    description:
-      'Each bulk order is wrapped, cushioned, and sealed in sturdy double-walled export cartons with corner protection for safe international transit.',
-  },
-  {
-    title: 'Prepress Proofing',
-    description:
-      'Bleed allowances, spine width calculations, and font embedding are verified prior to production so nothing shifts on press.',
-  },
-  {
-    title: 'Batch-to-Batch Consistency',
-    description:
-      'Standardized paper grading and ink checks help repeat bulk runs match your original approved print quality.',
-  },
-  {
-    title: 'Moisture-Protected Wrapping',
-    description:
-      'Inner shrink bundles and protective barrier layers help guard paper and covers from humidity during international bulk transit.',
   },
 ];
 
