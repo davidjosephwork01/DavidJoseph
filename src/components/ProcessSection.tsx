@@ -34,30 +34,29 @@ export function ProcessSection({ onContactClick }: ProcessSectionProps) {
           </div>
         </FadeIn>
 
-        <FadeIn delay={0.06}>
-          <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
-            {PROCESS_STEPS.map((step) => (
-              <li
-                key={step.stepNumber}
-                className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-[16px] p-6 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="text-xs font-medium text-white bg-[#0A0A0A] px-2.5 py-1 rounded-full tabular-nums">
-                      {step.stepNumber}
-                    </span>
+        <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+          {PROCESS_STEPS.map((step, index) => (
+            <li key={step.stepNumber} className="flex">
+              <FadeIn delay={index * 0.06} className="w-full">
+                <div className="h-full bg-[#FAFAFA] border border-[#E5E5E5] rounded-[16px] p-6 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-4">
+                      <span className="text-xs font-medium text-white bg-[#0A0A0A] px-2.5 py-1 rounded-full tabular-nums">
+                        {step.stepNumber}
+                      </span>
+                    </div>
+                    <h3 className="text-base font-semibold tracking-[-0.02em] text-[#0A0A0A]">
+                      {step.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm text-[#737373] leading-relaxed">
+                      {step.description}
+                    </p>
                   </div>
-                  <h3 className="text-base font-semibold tracking-[-0.02em] text-[#0A0A0A]">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm text-[#737373] leading-relaxed">
-                    {step.description}
-                  </p>
                 </div>
-              </li>
-            ))}
-          </ol>
-        </FadeIn>
+              </FadeIn>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

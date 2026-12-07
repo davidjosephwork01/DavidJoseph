@@ -4,8 +4,8 @@
  */
 
 import { useEffect, useState } from 'react';
-import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'motion/react';
-import { DesktopInlineNavbar, Navbar } from './components/Navbar';
+import { AnimatePresence, MotionConfig, motion } from 'motion/react';
+import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { ServicesSection } from './components/ServicesSection';
 import { WorksSection } from './components/WorksSection';
@@ -17,20 +17,21 @@ import type { PageId } from './data/printingData';
 
 const VALID_PAGES: PageId[] = ['home', 'services', 'works', 'about', 'contact'];
 
-function getInitialPage(): PageId {
+function getHashPage(): PageId {
   const hash = window.location.hash.replace('#', '') as PageId;
   return VALID_PAGES.includes(hash) ? hash : 'home';
 }
 
 export default function App() {
-  const [activePage, setActivePage] = useState<PageId>(getInitialPage);
+  const [activePage, setActivePage] = useState<PageId>('home');
   const [isSampleModalOpen, setIsSampleModalOpen] = useState(false);
-  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
+    if (window.location.hash && window.location.hash !== '#home') {
+      window.history.replaceState(null, '', '#home');
+    }
     const handleHashChange = () => {
-      const next = getInitialPage();
-      setActivePage(next);
+      setActivePage(getHashPage());
     };
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
@@ -41,31 +42,24 @@ export default function App() {
     if (window.location.hash !== `#${page}`) {
       window.history.pushState(null, '', `#${page}`);
     }
-    window.scrollTo({ top: 0, behavior: shouldReduceMotion ? 'auto' : 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion="never">
       <div className="min-h-screen flex flex-col bg-[#0A0A0A] text-[#0A0A0A] overflow-x-clip">
         <Navbar activePage={activePage} onNavigate={navigateTo} />
 
-        <div className="flex-1 md:pt-1.5 md:px-1.5">
+        <div className="hidden md:block h-[56px] bg-[#0A0A0A] shrink-0" aria-hidden="true" />
+
+        <div className="flex-1 md:px-1.5">
           <main className="bg-white rounded-t-[16px] md:rounded-[10px] overflow-hidden min-h-[72vh]">
-            <DesktopInlineNavbar activePage={activePage} onNavigate={navigateTo} />
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={activePage}
-                initial={
-                  shouldReduceMotion
-                    ? false
-                    : { opacity: 0, y: 10, filter: 'blur(6px)' }
-                }
+                initial={{ opacity: 0, y: 10, filter: 'blur(6px)' }}
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                exit={
-                  shouldReduceMotion
-                    ? undefined
-                    : { opacity: 0, y: -6, filter: 'blur(4px)' }
-                }
+                exit={{ opacity: 0, y: -6, filter: 'blur(4px)' }}
                 transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
               >
                 {activePage === 'home' && (

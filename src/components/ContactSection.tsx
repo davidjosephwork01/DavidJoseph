@@ -40,13 +40,15 @@ export function ContactSection() {
   return (
     <section id="contact" className="bg-white py-10 sm:py-14">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-        <FadeIn>
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start">
-            <div className="md:col-span-5 min-w-0">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start">
+          <div className="md:col-span-5 min-w-0">
+            <FadeIn>
               <h1 className="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#0A0A0A] [text-wrap:balance]">
                 Contact
               </h1>
+            </FadeIn>
 
+            <FadeIn delay={0.08}>
               <div className="mt-6 space-y-5 border-t border-[#E5E5E5] pt-5">
                 <div className="flex items-start gap-3.5">
                   <Mail className="w-5 h-5 text-[#0A0A0A] shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
@@ -61,9 +63,11 @@ export function ContactSection() {
                   </div>
                 </div>
               </div>
-            </div>
+            </FadeIn>
+          </div>
 
-            <div className="md:col-span-7 min-w-0">
+          <div className="md:col-span-7 min-w-0">
+            <FadeIn delay={0.1}>
               {sent ? (
                 <div className="bg-white border border-[#E5E5E5] rounded-[16px] p-6 sm:p-8">
                   <div className="flex items-start gap-3">
@@ -178,9 +182,9 @@ export function ContactSection() {
                   </div>
                 </form>
               )}
-            </div>
+            </FadeIn>
           </div>
-        </FadeIn>
+        </div>
       </div>
     </section>
   );

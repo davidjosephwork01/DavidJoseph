@@ -16,7 +16,7 @@ import {
   Sparkles,
   Truck,
 } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
 import { IMAGES, SERVICE_CATEGORIES } from '../data/printingData';
 import { SafeImage } from './SafeImage';
 import { FadeIn } from './FadeIn';
@@ -130,7 +130,6 @@ export function HeroSection({
   onServicesClick,
   onContactClick,
 }: HeroSectionProps) {
-  const shouldReduceMotion = useReducedMotion();
   const smoothEase = [0.22, 1, 0.36, 1] as const;
 
   return (
@@ -140,14 +139,10 @@ export function HeroSection({
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
           <div className="flex flex-col items-center text-center pt-4 sm:pt-8">
             <motion.div
-              initial={
-                shouldReduceMotion
-                  ? false
-                  : { opacity: 0, y: 10, filter: 'blur(8px)' }
-              }
+              initial={{ opacity: 0, y: 14, filter: 'blur(12px)' }}
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              transition={{ duration: 0.65, delay: 0.04, ease: smoothEase }}
-              className="inline-flex flex-wrap items-center justify-center gap-1.5 text-xs sm:text-sm font-semibold uppercase tracking-[-0.01em] text-[#0A0A0A] mb-6 sm:mb-8"
+              transition={{ duration: 0.85, delay: 0.08, ease: smoothEase }}
+              className="inline-flex flex-wrap items-center justify-center gap-1.5 text-xs sm:text-sm font-semibold uppercase tracking-[-0.01em] text-[#0A0A0A] mb-6 sm:mb-8 will-change-[transform,opacity,filter]"
             >
               <span className="px-3.5 py-0.5 rounded-full border border-[#0A0A0A]">
                 Premium Printing
@@ -159,18 +154,14 @@ export function HeroSection({
               {['Printing', 'Press'].map((word, idx) => (
                 <motion.span
                   key={word}
-                  initial={
-                    shouldReduceMotion
-                      ? false
-                      : { opacity: 0, y: 16, filter: 'blur(14px)' }
-                  }
+                  initial={{ opacity: 0, y: 24, filter: 'blur(18px)' }}
                   animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                   transition={{
-                    duration: 0.8,
-                    delay: 0.14 + idx * 0.11,
+                    duration: 0.95,
+                    delay: 0.22 + idx * 0.16,
                     ease: smoothEase,
                   }}
-                  className="inline-block mr-[0.24em] last:mr-0"
+                  className="inline-block mr-[0.24em] last:mr-0 will-change-[transform,opacity,filter]"
                 >
                   {word}
                 </motion.span>
@@ -178,32 +169,24 @@ export function HeroSection({
             </h1>
 
             <motion.p
-              initial={
-                shouldReduceMotion
-                  ? false
-                  : { opacity: 0, y: 10, filter: 'blur(8px)' }
-              }
+              initial={{ opacity: 0, y: 14, filter: 'blur(10px)' }}
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              transition={{ duration: 0.72, delay: 0.34, ease: smoothEase }}
-              className="mt-6 sm:mt-8 text-xs sm:text-sm font-medium uppercase tracking-[0.03em] text-[#0A0A0A]/80 leading-relaxed max-w-md mx-auto"
+              transition={{ duration: 0.85, delay: 0.52, ease: smoothEase }}
+              className="mt-6 sm:mt-8 text-xs sm:text-sm font-medium uppercase tracking-[0.03em] text-[#0A0A0A]/80 leading-relaxed max-w-md mx-auto will-change-[transform,opacity,filter]"
             >
               Story books, magazines, educational books, and more.
             </motion.p>
 
             <motion.div
-              initial={
-                shouldReduceMotion
-                  ? false
-                  : { opacity: 0, y: 10, filter: 'blur(6px)' }
-              }
-              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              transition={{ duration: 0.65, delay: 0.44, ease: smoothEase }}
-              className="mt-7 flex justify-center"
+              initial={{ opacity: 0, y: 12, scale: 0.97, filter: 'blur(8px)' }}
+              animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+              transition={{ duration: 0.78, delay: 0.66, ease: smoothEase }}
+              className="mt-7 flex justify-center will-change-[transform,opacity,filter]"
             >
               <button
                 type="button"
                 onClick={onServicesClick}
-                className="inline-flex items-center justify-center gap-2.5 h-11 px-7 text-sm font-medium text-white bg-[#0A0A0A] hover:bg-[#0A0A0A]/85 rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
+                className="inline-flex items-center justify-center gap-2.5 h-9 px-11 text-sm font-medium text-white bg-[#0A0A0A] hover:bg-[#0A0A0A]/85 rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
               >
                 <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                 <span>Explore Services</span>
@@ -211,14 +194,10 @@ export function HeroSection({
             </motion.div>
 
             <motion.div
-              initial={
-                shouldReduceMotion
-                  ? false
-                  : { opacity: 0, y: 14, filter: 'blur(8px)' }
-              }
-              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              transition={{ duration: 0.8, delay: 0.5, ease: smoothEase }}
-              className="mt-12 sm:mt-16 w-full rounded-[24px] overflow-hidden border border-[#E5E5E5] bg-[#FAFAFA] aspect-[16/9] max-h-[480px]"
+              initial={{ opacity: 0, y: 20, scale: 0.985, filter: 'blur(12px)' }}
+              animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+              transition={{ duration: 0.95, delay: 0.78, ease: smoothEase }}
+              className="mt-12 sm:mt-16 w-full rounded-[24px] overflow-hidden border border-[#E5E5E5] bg-[#FAFAFA] aspect-[16/9] max-h-[480px] will-change-[transform,opacity,filter]"
             >
               <SafeImage
                 src={IMAGES.hero}
