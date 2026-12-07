@@ -14,7 +14,7 @@ export function ServicesSection({ onContactClick }: ServicesSectionProps) {
   return (
     <section id="services" className="bg-white">
       {/* Page Hero Title */}
-      <div className="bg-white pt-10 pb-6 sm:pt-16 sm:pb-10">
+      <div className="bg-white pt-10 pb-8 sm:pt-16 sm:pb-12 border-b border-[#E5E5E5]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 text-center">
           <motion.h1
             initial={{ opacity: 0, y: 22, filter: 'blur(16px)' }}
@@ -83,15 +83,15 @@ export function ServicesSection({ onContactClick }: ServicesSectionProps) {
                           <div
                             className={`col-span-5 flex flex-col justify-center ${
                               imageOnRight
-                                ? 'order-1 text-left pr-1 sm:pr-4'
-                                : 'order-2 text-right pl-1 sm:pl-4'
+                                ? 'order-1 text-right pr-1 sm:pr-4'
+                                : 'order-2 text-left pl-1 sm:pl-4'
                             }`}
                           >
                             <h3
                               className={`text-lg sm:text-3xl lg:text-4xl font-semibold tracking-[-0.03em] leading-[1.12] text-[#0A0A0A] [text-wrap:balance] transition-transform duration-300 ${
                                 imageOnRight
-                                  ? 'group-hover:translate-x-1.5'
-                                  : 'group-hover:-translate-x-1.5'
+                                  ? 'group-hover:-translate-x-1.5'
+                                  : 'group-hover:translate-x-1.5'
                               }`}
                             >
                               {service.title}
@@ -99,8 +99,8 @@ export function ServicesSection({ onContactClick }: ServicesSectionProps) {
                             <p
                               className={`mt-1 sm:mt-2 text-xs sm:text-base text-[#737373] leading-snug sm:leading-relaxed transition-transform duration-300 ${
                                 imageOnRight
-                                  ? 'group-hover:translate-x-1.5'
-                                  : 'group-hover:-translate-x-1.5'
+                                  ? 'group-hover:-translate-x-1.5'
+                                  : 'group-hover:translate-x-1.5'
                               }`}
                             >
                               {service.shortDescription}
