@@ -8,13 +8,14 @@ import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'motion/
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { ServicesSection } from './components/ServicesSection';
+import { WorksSection } from './components/WorksSection';
 import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
 import { SamplePackModal } from './components/SamplePackModal';
 import { Footer } from './components/Footer';
 import type { PageId } from './data/printingData';
 
-const VALID_PAGES: PageId[] = ['home', 'services', 'about', 'contact'];
+const VALID_PAGES: PageId[] = ['home', 'services', 'works', 'about', 'contact'];
 
 function getInitialPage(): PageId {
   const hash = window.location.hash.replace('#', '') as PageId;
@@ -70,6 +71,10 @@ export default function App() {
 
                 {activePage === 'services' && (
                   <ServicesSection onContactClick={() => navigateTo('contact')} />
+                )}
+
+                {activePage === 'works' && (
+                  <WorksSection onContactClick={() => navigateTo('contact')} />
                 )}
 
                 {activePage === 'about' && (

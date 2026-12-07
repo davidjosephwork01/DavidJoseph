@@ -8,6 +8,7 @@ interface FooterProps {
 const FOOTER_LINKS: { label: string; page: PageId }[] = [
   { label: 'Home', page: 'home' },
   { label: 'Services', page: 'services' },
+  { label: 'Our Works', page: 'works' },
   { label: 'About', page: 'about' },
   { label: 'Contact', page: 'contact' },
 ];

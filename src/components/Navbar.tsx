@@ -10,6 +10,7 @@ interface NavbarProps {
 const NAV_LINKS: { label: string; page: PageId }[] = [
   { label: 'Home', page: 'home' },
   { label: 'Services', page: 'services' },
+  { label: 'Our Works', page: 'works' },
   { label: 'About', page: 'about' },
   { label: 'Contact', page: 'contact' },
 ];
@@ -80,15 +81,15 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
 
   return (
     <MotionConfig reducedMotion="never">
-      {/* Desktop: Fixed black header that smoothly compacts on scroll down and expands on scroll up */}
-      <header className="hidden md:block fixed top-0 left-0 right-0 z-40 bg-[#0A0A0A] px-1.5">
+      {/* Desktop: Fixed subtle glass header that smoothly compacts on scroll down and expands on scroll up */}
+      <header className="hidden md:block fixed top-0 left-0 right-0 z-40 bg-[#0A0A0A]/82 backdrop-blur-md supports-[backdrop-filter]:bg-[#0A0A0A]/78 px-1.5">
         <motion.div
           initial={false}
           animate={{ height: isCompact ? 36 : 56 }}
           transition={{ duration: 0.46, ease: SMOOTH_EASE }}
           className="relative w-full flex items-center justify-center overflow-hidden"
         >
-          {/* Floating white bar with subtle corner radius that smoothly shrinks away on scroll down */}
+          {/* Floating frosted white bar with subtle corner radius that smoothly shrinks away on scroll down */}
           <motion.div
             initial={false}
             animate={
@@ -102,7 +103,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
               ease: SMOOTH_EASE,
             }}
             aria-hidden={true}
-            className="w-full h-12 bg-white border border-[#E5E5E5] rounded-[8px] pointer-events-none"
+            className="w-full h-12 bg-white/88 backdrop-blur-md border border-white/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] rounded-[8px] pointer-events-none"
           />
 
           {/* Header interactive row: brand smoothly glides left <-> center while nav & CTA animate out/in */}
@@ -187,7 +188,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
           </div>
         </motion.div>
 
-        {/* Persistent inverted 10px corners below desktop black header */}
+        {/* Persistent inverted 10px corners below desktop header */}
         <svg
           width="10"
           height="10"
@@ -195,7 +196,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
           aria-hidden="true"
           className="absolute top-full left-1.5 pointer-events-none block"
         >
-          <path d="M0 0 H10 A10 10 0 0 0 0 10 Z" fill="#0A0A0A" />
+          <path d="M0 0 H10 A10 10 0 0 0 0 10 Z" fill="#0A0A0A" fillOpacity="0.82" />
         </svg>
         <svg
           width="10"
@@ -204,12 +205,12 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
           aria-hidden="true"
           className="absolute top-full right-1.5 pointer-events-none block"
         >
-          <path d="M0 0 H10 V10 A10 10 0 0 0 0 0 Z" fill="#0A0A0A" />
+          <path d="M0 0 H10 V10 A10 10 0 0 0 0 0 Z" fill="#0A0A0A" fillOpacity="0.82" />
         </svg>
       </header>
 
-      {/* Mobile: Compact 44px black top bar with persistent 16px inverted rounded corners beneath */}
-      <header className="md:hidden sticky top-0 z-40 bg-[#0A0A0A] text-white">
+      {/* Mobile: Compact 44px subtle glass top bar with persistent 16px inverted rounded corners beneath */}
+      <header className="md:hidden sticky top-0 z-40 bg-[#0A0A0A]/82 backdrop-blur-md supports-[backdrop-filter]:bg-[#0A0A0A]/78 text-white">
         <div className="h-11 px-4 flex items-center justify-between gap-4">
           <button
             type="button"
@@ -240,7 +241,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
           aria-hidden="true"
           className="absolute top-full left-0 pointer-events-none block"
         >
-          <path d="M0 0 H16 A16 16 0 0 0 0 16 Z" fill="#0A0A0A" />
+          <path d="M0 0 H16 A16 16 0 0 0 0 16 Z" fill="#0A0A0A" fillOpacity="0.82" />
         </svg>
         <svg
           width="16"
@@ -249,11 +250,11 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
           aria-hidden="true"
           className="absolute top-full right-0 pointer-events-none block"
         >
-          <path d="M0 0 H16 V16 A16 16 0 0 0 0 0 Z" fill="#0A0A0A" />
+          <path d="M0 0 H16 V16 A16 16 0 0 0 0 0 Z" fill="#0A0A0A" fillOpacity="0.82" />
         </svg>
       </header>
 
-      {/* Mobile Full-Screen Black Sheet Sliding Smoothly Down From Top */}
+      {/* Mobile Full-Screen Frosted Glass Sheet Sliding Smoothly Down From Top */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -265,7 +266,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
             animate={{ y: '0%' }}
             exit={{ y: '-100%' }}
             transition={{ duration: 0.46, ease: SMOOTH_EASE }}
-            className="md:hidden fixed inset-0 z-50 bg-[#0A0A0A] text-white flex flex-col justify-between overflow-y-auto"
+            className="md:hidden fixed inset-0 z-50 bg-[#0A0A0A]/92 backdrop-blur-xl text-white flex flex-col justify-between overflow-y-auto"
           >
             <div className="h-11 px-4 flex items-center justify-between gap-4 border-b border-white/10 shrink-0">
               <button

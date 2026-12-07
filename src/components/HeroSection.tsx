@@ -159,26 +159,13 @@ export function HeroSection({
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
-                  onClick={onSampleClick}
-                  className="inline-flex items-center justify-center gap-2 h-11 px-6 text-sm font-medium text-white bg-[#0A0A0A] hover:bg-[#0A0A0A]/85 rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
-                >
-                  <PackageCheck className="w-4 h-4 text-white" strokeWidth={1.5} aria-hidden="true" />
-                  <span>Order a Sample Pack</span>
-                </button>
-
-                <button
-                  type="button"
                   onClick={onServicesClick}
-                  className="inline-flex items-center justify-center gap-2 h-11 px-6 text-sm font-medium text-[#0A0A0A] bg-white hover:bg-[#F5F5F5] border border-[#0A0A0A] rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
+                  className="inline-flex items-center justify-center gap-2 h-11 px-6 text-sm font-medium text-white bg-[#0A0A0A] hover:bg-[#0A0A0A]/85 rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
                 >
                   <span>Explore Services</span>
                   <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                 </button>
               </div>
-
-              <p className="mt-6 text-xs sm:text-sm text-[#737373]">
-                Worldwide tracked delivery · Free file check · Samples available
-              </p>
             </div>
 
             <div className="lg:col-span-6 flex min-w-0">

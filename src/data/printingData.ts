@@ -63,11 +63,21 @@ export interface FaqItem {
   answer: string;
 }
 
-export type PageId = 'home' | 'services' | 'about' | 'contact';
+export interface WorkItem {
+  id: string;
+  title: string;
+  category: ServiceCategory | 'Press & Inspection';
+  description: string;
+  image: string;
+  imageAlt: string;
+}
+
+export type PageId = 'home' | 'services' | 'works' | 'about' | 'contact';
 
 export const PAGE_DIRECTORY: { id: PageId; label: string; summary: string }[] = [
   { id: 'home', label: 'Home', summary: 'Quality-first bulk printing, delivered worldwide' },
   { id: 'services', label: 'Services', summary: 'Books, Worksheets, Notebooks, Diaries, Calendars & Cards' },
+  { id: 'works', label: 'Our Works', summary: 'Finished books, notebooks, diaries, calendars, cards & press work' },
   { id: 'about', label: 'About', summary: 'Craftsmanship, careful checks & worldwide service' },
   { id: 'contact', label: 'Contact', summary: 'Message our print team directly' },
 ];
@@ -292,6 +302,153 @@ export const PRINT_SERVICES: PrintService[] = [
     binding: 'Precision trimmed with optional rounded corners or foil stamping',
     image: IMAGES.customVisitingCards,
     imageAlt: 'Stacked thick matte cotton custom visiting cards on a neutral stone surface',
+  },
+];
+
+export const OUR_WORKS: WorkItem[] = [
+  {
+    id: 'work-collection',
+    title: 'Hardcover, Paperback & Linen Editions',
+    category: 'Books & Publications',
+    description: 'Finished print batches inspected for ink balance, square trim, and cover finish consistency.',
+    image: IMAGES.hero,
+    imageAlt: 'Finished hardcover books, paperbacks, and custom notebooks on a studio workbench',
+  },
+  {
+    id: 'work-paperback',
+    title: 'Matte Trade Paperbacks',
+    category: 'Books & Publications',
+    description: 'Uncoated cream interior sheets with sharp spine lettering and scuff-resistant matte lamination.',
+    image: IMAGES.paperback,
+    imageAlt: 'Matte trade paperback books stacked neatly with clean spine edges',
+  },
+  {
+    id: 'work-hardcover',
+    title: 'Smyth-Sewn Cloth Hardcovers',
+    category: 'Books & Publications',
+    description: 'Foil-stamped spines and sewn signatures built to open flat and last on any bookshelf.',
+    image: IMAGES.hardcover,
+    imageAlt: 'Cloth-bound hardcover books with foil-stamped spines',
+  },
+  {
+    id: 'work-childrens',
+    title: "Illustrated Children's Editions",
+    category: 'Books & Publications',
+    description: 'Full-color spreads on heavy coated art stock with durable casewrap bindings.',
+    image: IMAGES.childrensBooks,
+    imageAlt: "Illustrated hardcover children's picture books stacked neatly with one open flat",
+  },
+  {
+    id: 'work-storybook',
+    title: 'Keepsake Linen Storybooks',
+    category: 'Books & Publications',
+    description: 'Archival matte interior paper paired with cloth wraps and woven ribbon bookmarks.',
+    image: IMAGES.storybook,
+    imageAlt: 'Linen-bound Smyth-sewn hardcover storybooks with ribbon bookmarks',
+  },
+  {
+    id: 'work-magazines',
+    title: 'Editorial Magazines & Zines',
+    category: 'Books & Publications',
+    description: 'Silk and coated stock issues featuring clean square spines and accurate color reproduction.',
+    image: IMAGES.magazines,
+    imageAlt: 'Minimalist printed editorial magazines arranged cleanly on a studio surface',
+  },
+  {
+    id: 'work-comics',
+    title: 'Graphic Novels & Comic Volumes',
+    category: 'Books & Publications',
+    description: 'Deep black ink density and vivid panel color across trade editions and single issues.',
+    image: IMAGES.comicBooks,
+    imageAlt: 'Printed graphic novels and comic books arranged cleanly on a studio table',
+  },
+  {
+    id: 'work-booklets',
+    title: 'Multi-Page Catalogs & Booklets',
+    category: 'Books & Publications',
+    description: 'Saddle-stitched and square-spine booklets tailored for lookbooks, catalogs, and guides.',
+    image: IMAGES.booklets,
+    imageAlt: 'Custom printed multi-page booklets fanned neatly on a neutral surface',
+  },
+  {
+    id: 'work-coloring',
+    title: 'Bleed-Resistant Coloring Books',
+    category: 'Books & Publications',
+    description: 'Crisp black line illustrations printed on thick uncoated offset pages.',
+    image: IMAGES.coloringBooks,
+    imageAlt: 'Open coloring book showing crisp black line-art illustrations on thick white paper',
+  },
+  {
+    id: 'work-educational',
+    title: 'Textbooks & Study Workbooks',
+    category: 'Education & Worksheets',
+    description: 'High-opacity uncoated pages built for daily reading, notes, and classroom wear.',
+    image: IMAGES.educationalBooks,
+    imageAlt: 'Stack of printed educational textbooks and study workbooks with crisp spines',
+  },
+  {
+    id: 'work-worksheets',
+    title: 'Printed School Worksheets',
+    category: 'Education & Worksheets',
+    description: 'Bulk practice packets and classroom exercise sets printed clearly on bright white paper.',
+    image: IMAGES.schoolWorksheets,
+    imageAlt: 'Neatly stacked educational school practice worksheets on bright white paper',
+  },
+  {
+    id: 'work-notebooks',
+    title: 'Lay-Flat Wire-O Notebooks',
+    category: 'Notebooks, Diaries & Calendars',
+    description: 'Rigid protective covers with twin-loop wire binding and smooth ruled or dot-grid pages.',
+    image: IMAGES.notebooks,
+    imageAlt: 'Custom Wire-O notebooks opened flat showing dotted and lined pages',
+  },
+  {
+    id: 'work-diary',
+    title: 'Smyth-Sewn Custom Diaries',
+    category: 'Notebooks, Diaries & Calendars',
+    description: 'Linen hardcover daily planners with ribbon bookmarks and crisp dated layouts.',
+    image: IMAGES.customDiary,
+    imageAlt: 'Custom linen hardcover daily diaries with woven ribbon bookmarks',
+  },
+  {
+    id: 'work-journals',
+    title: 'Elastic-Closure Linen Planners',
+    category: 'Notebooks, Diaries & Calendars',
+    description: 'Custom-dyed elastic bands, rounded corners, and lay-flat stitched binding.',
+    image: IMAGES.journals,
+    imageAlt: 'Linen custom planners with elastic closures and ribbon bookmarks',
+  },
+  {
+    id: 'work-calendars',
+    title: 'Custom Desk & Wall Calendars',
+    category: 'Notebooks, Diaries & Calendars',
+    description: 'Sturdy tent-stand desk calendars and twin-loop wall calendars with clean grid typography.',
+    image: IMAGES.customCalendars,
+    imageAlt: 'Printed modern desk and wall calendars with twin-loop binding',
+  },
+  {
+    id: 'work-id-cards',
+    title: 'Custom Staff & Student ID Cards',
+    category: 'Cards & Print Identity',
+    description: 'Rigid laminated PVC badges featuring sharp monochrome typography and clean die-cut edges.',
+    image: IMAGES.customIdCards,
+    imageAlt: 'Fanned stack of custom printed corporate and school ID cards',
+  },
+  {
+    id: 'work-visiting-cards',
+    title: 'Matte Cotton Visiting Cards',
+    category: 'Cards & Print Identity',
+    description: 'Heavyweight uncoated and soft-touch laminated cards with crisp trim precision.',
+    image: IMAGES.customVisitingCards,
+    imageAlt: 'Stacked thick matte cotton custom visiting cards on a neutral stone surface',
+  },
+  {
+    id: 'work-workshop',
+    title: 'Press & Prepress Batch Inspection',
+    category: 'Press & Inspection',
+    description: 'Press-side inspection for color balance, ink registration, and binding strength across runs.',
+    image: IMAGES.workshop,
+    imageAlt: 'Print specialists inspecting freshly printed color sheets at the inspection table',
   },
 ];
 
