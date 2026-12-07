@@ -20,11 +20,8 @@ export function FaqSection({ onContactClick }: FaqSectionProps) {
         <FadeIn>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div className="max-w-2xl">
-              <p className="text-sm font-medium text-[#737373] mb-2">
-                Frequently Asked Questions
-              </p>
-              <h2 className="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#0A0A0A] [text-wrap:balance]">
-                Files, Samples, Worldwide Shipping, Payments &amp; Quality
+              <h2 className="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#0A0A0A]">
+                FAQ
               </h2>
             </div>
             <button

@@ -7,7 +7,25 @@ export type ServiceIconKey =
   | 'educational'
   | 'magazines'
   | 'notebooks'
-  | 'storybook';
+  | 'storybook'
+  | 'calendars'
+  | 'diary'
+  | 'idCards'
+  | 'visitingCards'
+  | 'worksheets';
+
+export type ServiceCategory =
+  | 'Books & Publications'
+  | 'Education & Worksheets'
+  | 'Notebooks, Diaries & Calendars'
+  | 'Cards & Print Identity';
+
+export const SERVICE_CATEGORIES: ServiceCategory[] = [
+  'Books & Publications',
+  'Education & Worksheets',
+  'Notebooks, Diaries & Calendars',
+  'Cards & Print Identity',
+];
 
 export type BindingOption =
   | 'Paperback (Perfect Bound)'
@@ -21,6 +39,7 @@ export type InteriorOption = 'Black & White' | 'Standard Color' | 'Premium Color
 export interface PrintService {
   id: string;
   number: string;
+  category: ServiceCategory;
   title: string;
   subtitle: string;
   iconKey: ServiceIconKey;
@@ -30,17 +49,6 @@ export interface PrintService {
   binding: string;
   image: string;
   imageAlt: string;
-}
-
-export interface GalleryItem {
-  id: string;
-  title: string;
-  caption: string;
-  category: 'Books' | 'Notebooks' | 'Workshop';
-  specs: string;
-  image: string;
-  imageAlt: string;
-  featured?: boolean;
 }
 
 export interface ProcessStep {
@@ -58,13 +66,13 @@ export interface FaqItem {
 export type PageId = 'home' | 'services' | 'about' | 'contact';
 
 export const PAGE_DIRECTORY: { id: PageId; label: string; summary: string }[] = [
-  { id: 'home', label: 'Home', summary: 'Quality-first book printing, delivered worldwide' },
-  { id: 'services', label: 'Services', summary: 'All Print Books, Booklets, Comics, Magazines, Notebooks & more' },
+  { id: 'home', label: 'Home', summary: 'Quality-first bulk printing, delivered worldwide' },
+  { id: 'services', label: 'Services', summary: 'Books, Worksheets, Notebooks, Diaries, Calendars & Cards' },
   { id: 'about', label: 'About', summary: 'Craftsmanship, careful checks & worldwide service' },
   { id: 'contact', label: 'Contact', summary: 'Message our print team directly' },
 ];
 
-export const BRAND_NAME = '[BRAND NAME]';
+export const BRAND_NAME = 'David.work';
 export const CONTACT_EMAIL = 'contact@example.com';
 
 export const IMAGES = {
@@ -81,12 +89,18 @@ export const IMAGES = {
   educationalBooks: '/src/assets/images/service_educational_books_1796637557014.jpg',
   magazines: '/src/assets/images/service_magazines_1796637557204.jpg',
   storybook: '/src/assets/images/service_storybook_1796637557935.jpg',
+  customCalendars: '/src/assets/images/service_custom_calendars_1796640405527.jpg',
+  customDiary: '/src/assets/images/service_custom_diary_1796640405588.jpg',
+  customIdCards: '/src/assets/images/service_custom_id_cards_1796640405649.jpg',
+  customVisitingCards: '/src/assets/images/service_custom_visiting_cards_1796640405407.jpg',
+  schoolWorksheets: '/src/assets/images/service_school_worksheets_1796640405429.jpg',
 } as const;
 
 export const PRINT_SERVICES: PrintService[] = [
   {
     id: 'all-print-books',
     number: '01',
+    category: 'Books & Publications',
     title: 'All Print Books',
     subtitle: 'Trade paperbacks, casewrap hardcovers, and cloth-bound editions for fiction and non-fiction authors.',
     iconKey: 'books',
@@ -100,6 +114,7 @@ export const PRINT_SERVICES: PrintService[] = [
   {
     id: 'booklets',
     number: '02',
+    category: 'Books & Publications',
     title: 'Booklets',
     subtitle: 'Crisp multi-page product catalogs, event guides, lookbooks, and promotional print booklets.',
     iconKey: 'booklets',
@@ -113,6 +128,7 @@ export const PRINT_SERVICES: PrintService[] = [
   {
     id: 'childrens-books',
     number: '03',
+    category: 'Books & Publications',
     title: "Children's Books",
     subtitle: 'Vibrant picture books and durable editions with rich color reproduction and sturdy binding.',
     iconKey: 'children',
@@ -126,6 +142,7 @@ export const PRINT_SERVICES: PrintService[] = [
   {
     id: 'coloring-books',
     number: '04',
+    category: 'Books & Publications',
     title: 'Coloring Books',
     subtitle: 'Thick bleed-resistant pages designed for markers, colored pencils, and crisp line art.',
     iconKey: 'coloring',
@@ -139,6 +156,7 @@ export const PRINT_SERVICES: PrintService[] = [
   {
     id: 'comic-books',
     number: '05',
+    category: 'Books & Publications',
     title: 'Comic Books',
     subtitle: 'Graphic novels, indie single issues, and manga volumes printed with sharp ink blacks and vivid color.',
     iconKey: 'comics',
@@ -150,21 +168,9 @@ export const PRINT_SERVICES: PrintService[] = [
     imageAlt: 'Printed graphic novels and comic books arranged cleanly on a studio table',
   },
   {
-    id: 'educational-books',
-    number: '06',
-    title: 'Educational Books',
-    subtitle: 'Textbooks, study workbooks, and training manuals built for daily classroom and desk use.',
-    iconKey: 'educational',
-    bindingType: 'Paperback (Perfect Bound)',
-    sizes: '6" x 9", 7" x 10", 8.5" x 11" standard workbook & textbook trim',
-    papers: '55lb–70lb high-opacity uncoated stock easy to write on with pen or pencil',
-    binding: 'Heavy-duty PUR perfect bound, Smyth-sewn textbook, or spiral workbook',
-    image: IMAGES.educationalBooks,
-    imageAlt: 'Stack of printed educational textbooks and study workbooks with crisp spines',
-  },
-  {
     id: 'magazines',
-    number: '07',
+    number: '06',
+    category: 'Books & Publications',
     title: 'Magazines',
     subtitle: 'Independent zines, art journals, and quarterly publications with crisp folds and accurate color.',
     iconKey: 'magazines',
@@ -176,8 +182,51 @@ export const PRINT_SERVICES: PrintService[] = [
     imageAlt: 'Minimalist printed editorial magazines arranged cleanly on a studio surface',
   },
   {
-    id: 'notebooks',
+    id: 'storybook',
+    number: '07',
+    category: 'Books & Publications',
+    title: 'Storybook',
+    subtitle: 'Illustrated keepsake storybooks and anthology editions with linen wraps, foil stamping, and sewn pages.',
+    iconKey: 'storybook',
+    bindingType: 'Hardcover (Linen + Dust Jacket)',
+    sizes: '8" x 10", 8.5" x 11", 6" x 9", or custom keepsake formats',
+    papers: '80lb–100lb archival matte art or warm cream paper with ribbon marker',
+    binding: 'Smyth-sewn lay-flat hardcover, linen cloth wrap, dust jacket & foil stamping',
+    image: IMAGES.storybook,
+    imageAlt: 'Linen-bound Smyth-sewn hardcover storybooks with ribbon bookmarks',
+  },
+  {
+    id: 'educational-books',
     number: '08',
+    category: 'Education & Worksheets',
+    title: 'Educational Books',
+    subtitle: 'Textbooks, study workbooks, and training manuals built for daily classroom and desk use.',
+    iconKey: 'educational',
+    bindingType: 'Paperback (Perfect Bound)',
+    sizes: '6" x 9", 7" x 10", 8.5" x 11" standard workbook & textbook trim',
+    papers: '55lb–70lb high-opacity uncoated stock easy to write on with pen or pencil',
+    binding: 'Heavy-duty PUR perfect bound, Smyth-sewn textbook, or spiral workbook',
+    image: IMAGES.educationalBooks,
+    imageAlt: 'Stack of printed educational textbooks and study workbooks with crisp spines',
+  },
+  {
+    id: 'school-worksheets',
+    number: '09',
+    category: 'Education & Worksheets',
+    title: 'School Worksheets',
+    subtitle: 'Crisp classroom practice sheets, exam packets, and activity sets printed on write-friendly uncoated paper.',
+    iconKey: 'worksheets',
+    bindingType: 'Paperback (Perfect Bound)',
+    sizes: '8.5" x 11", A4, or custom classroom packet sizes',
+    papers: '70lb–80lb bright white uncoated offset paper',
+    binding: 'Loose-leaf bulk stacks, padded sets, or stapled packets',
+    image: IMAGES.schoolWorksheets,
+    imageAlt: 'Neatly stacked educational school practice worksheets on bright white paper',
+  },
+  {
+    id: 'notebooks',
+    number: '10',
+    category: 'Notebooks, Diaries & Calendars',
     title: 'Notebooks',
     subtitle: 'Lay-flat Wire-O, spiral, and stitched notebooks crafted for stationery brands and corporate teams.',
     iconKey: 'notebooks',
@@ -189,76 +238,60 @@ export const PRINT_SERVICES: PrintService[] = [
     imageAlt: 'Custom Wire-O notebooks opened flat showing dotted and lined pages',
   },
   {
-    id: 'storybook',
-    number: '09',
-    title: 'Storybook',
-    subtitle: 'Illustrated keepsake storybooks and anthology editions with linen wraps, foil stamping, and sewn pages.',
-    iconKey: 'storybook',
-    bindingType: 'Hardcover (Linen + Dust Jacket)',
-    sizes: '8" x 10", 8.5" x 11", 6" x 9", or custom keepsake formats',
-    papers: '80lb–100lb archival matte art or warm cream paper with ribbon marker',
-    binding: 'Smyth-sewn lay-flat hardcover, linen cloth wrap, dust jacket & foil stamping',
-    image: IMAGES.storybook,
-    imageAlt: 'Linen-bound Smyth-sewn hardcover storybooks with ribbon bookmarks',
-  },
-];
-
-export const GALLERY_ITEMS: GalleryItem[] = [
-  {
-    id: 'gal-hero',
-    title: 'Print Collection & Color Proofs',
-    caption: 'Finished hardcover, paperback, and linen notebook batches checked against color calibration strips.',
-    category: 'Books',
-    specs: 'CMYK Calibration · Foil Stamping · Matte Lamination',
-    image: IMAGES.hero,
-    imageAlt: 'Finished hardcover books, paperbacks, and notebooks next to a color calibration proof sheet',
-    featured: true,
+    id: 'custom-diary',
+    number: '11',
+    category: 'Notebooks, Diaries & Calendars',
+    title: 'Custom Diary',
+    subtitle: 'Custom hardcover and linen diaries with dated or undated layouts, ribbon bookmarks, and foil covers.',
+    iconKey: 'diary',
+    bindingType: 'Custom Journal (Smyth-Sewn)',
+    sizes: 'A5, B5, or custom planner dimensions',
+    papers: '70lb–80lb fountain-pen friendly ivory or crisp white paper',
+    binding: 'Smyth-sewn lay-flat hardcover with linen or matte cover and ribbon marker',
+    image: IMAGES.customDiary,
+    imageAlt: 'Custom linen hardcover daily diaries with woven ribbon bookmarks',
   },
   {
-    id: 'gal-pb',
-    title: 'Trade Paperback Editions',
-    caption: 'Smooth cream interior sheets with sharp spine lettering and scuff-resistant matte covers.',
-    category: 'Books',
-    specs: '6" x 9" · 60lb Cream · PUR Perfect Bound',
-    image: IMAGES.paperback,
-    imageAlt: 'Matte trade paperback books stacked neatly with clean spine edges',
+    id: 'custom-calendars',
+    number: '12',
+    category: 'Notebooks, Diaries & Calendars',
+    title: 'Custom Calendars',
+    subtitle: 'Custom desk tent calendars and wall Wire-O calendars with crisp color pages and sturdy backing.',
+    iconKey: 'calendars',
+    bindingType: 'Spiral / Wire-O Notebook',
+    sizes: 'Desk and wall formats in standard or custom layouts',
+    papers: 'Heavy coated matte or silk stock with rigid stand board',
+    binding: 'Twin-loop Wire-O binding with hanger or desktop stand',
+    image: IMAGES.customCalendars,
+    imageAlt: 'Printed modern desk and wall calendars with twin-loop binding',
   },
   {
-    id: 'gal-hc',
-    title: 'Smyth-Sewn Cloth & Casewrap Editions',
-    caption: 'Foil spine stamping and sewn signatures built for lasting durability on any bookshelf.',
-    category: 'Books',
-    specs: 'Smyth-Sewn · Linen Cloth · Foil Stamp',
-    image: IMAGES.hardcover,
-    imageAlt: 'Cloth-bound hardcover books with foil-stamped spines',
+    id: 'custom-id-cards',
+    number: '13',
+    category: 'Cards & Print Identity',
+    title: 'Custom ID Cards',
+    subtitle: 'Durable PVC and laminated staff, student, and event ID cards printed with sharp color and clean edges.',
+    iconKey: 'idCards',
+    bindingType: 'Paperback (Perfect Bound)',
+    sizes: 'Standard CR80 badge dimensions or custom event pass formats',
+    papers: 'Rigid PVC card stock with matte or gloss protective finish',
+    binding: 'Die-cut cards with optional slot punch',
+    image: IMAGES.customIdCards,
+    imageAlt: 'Fanned stack of custom printed corporate and school ID cards',
   },
   {
-    id: 'gal-wireo',
-    title: 'Boutique Wire-O Notebooks',
-    caption: 'Thick rigid covers with twin-loop metal binding and zero-bleed 70lb dot-grid pages.',
-    category: 'Notebooks',
-    specs: '5.8" x 8.3" · 70lb Paper · Twin-Loop Wire',
-    image: IMAGES.notebooks,
-    imageAlt: 'Custom Wire-O spiral notebooks open flat with dotted and lined pages',
-  },
-  {
-    id: 'gal-journal',
-    title: 'Custom Planners with Ribbon & Elastic',
-    caption: 'Custom stitched planners featuring color-matched bands and woven ribbon bookmarks.',
-    category: 'Notebooks',
-    specs: 'Lay-Flat Sewn · Linen Wrap · Custom Band',
-    image: IMAGES.journals,
-    imageAlt: 'Linen custom planners with elastic closures and ribbon bookmarks',
-  },
-  {
-    id: 'gal-workshop',
-    title: 'Press & Prepress Quality Inspection',
-    caption: 'Production supervisors checking sheet registration and ink density during a print run.',
-    category: 'Workshop',
-    specs: 'Sheet Inspection · Ink Registration · Quality Control',
-    image: IMAGES.workshop,
-    imageAlt: 'Print specialists inspecting freshly printed color sheets at the inspection table',
-    featured: true,
+    id: 'custom-visiting-cards',
+    number: '14',
+    category: 'Cards & Print Identity',
+    title: 'Custom Visiting Cards',
+    subtitle: 'Heavyweight matte, textured cotton, and soft-touch laminated visiting cards with sharp typography.',
+    iconKey: 'visitingCards',
+    bindingType: 'Paperback (Perfect Bound)',
+    sizes: 'Standard 3.5" x 2" or custom business card formats',
+    papers: 'Heavy uncoated cotton or coated cardstock with matte or soft-touch finish',
+    binding: 'Precision trimmed with optional rounded corners or foil stamping',
+    image: IMAGES.customVisitingCards,
+    imageAlt: 'Stacked thick matte cotton custom visiting cards on a neutral stone surface',
   },
 ];
 
@@ -312,7 +345,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-shipping',
     question: 'Do you ship worldwide and how is delivery handled?',
     answer:
-      'Yes, we ship printed books and custom notebooks worldwide. Finished orders are packed in moisture-protected, double-walled export cartons with corner protection and dispatched door-to-door through reliable international courier partners with live tracking.',
+      'Yes, we ship printed orders in bulk worldwide. Finished orders are packed in moisture-protected, double-walled export cartons with corner protection and dispatched door-to-door through reliable international courier partners with live tracking.',
   },
   {
     id: 'faq-payment',
