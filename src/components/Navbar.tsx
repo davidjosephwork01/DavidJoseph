@@ -17,38 +17,54 @@ const NAV_LINKS: { label: string; page: PageId }[] = [
 
 const SMOOTH_EASE = [0.22, 1, 0.36, 1] as const;
 
+export function DesktopInlineNavbar({ activePage, onNavigate }: NavbarProps) {
+  return (
+    <header className="hidden md:block bg-white border-b border-[#E5E5E5]/75">
+      <div className="max-w-[1200px] mx-auto px-4 lg:px-6 h-14 flex items-center justify-between gap-6">
+        <button
+          type="button"
+          onClick={() => onNavigate('home')}
+          className="text-base lg:text-lg font-semibold tracking-[-0.04em] text-[#0A0A0A] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A] rounded-sm"
+        >
+          {BRAND_NAME}
+        </button>
+
+        <nav aria-label="Primary navigation" className="flex items-center gap-6 lg:gap-8">
+          {NAV_LINKS.map((link) => {
+            const isActive = activePage === link.page;
+            return (
+              <button
+                key={link.page}
+                type="button"
+                onClick={() => onNavigate(link.page)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`text-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A] rounded-sm ${
+                  isActive
+                    ? 'font-semibold text-[#0A0A0A]'
+                    : 'font-medium text-[#737373] hover:text-[#0A0A0A]'
+                }`}
+              >
+                {link.label}
+              </button>
+            );
+          })}
+        </nav>
+      </div>
+    </header>
+  );
+}
+
 export function Navbar({ activePage, onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isCompact, setIsCompact] = useState(false);
 
   useEffect(() => {
-    let lastScrollY = window.scrollY || document.documentElement.scrollTop || 0;
-    let anchorScrollY = lastScrollY;
-    let goingDown = false;
-
     const handleScroll = () => {
       const currentY = Math.max(
         0,
         window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0
       );
-
-      const isGoingDown = currentY > lastScrollY;
-      if (isGoingDown !== goingDown) {
-        anchorScrollY = lastScrollY;
-        goingDown = isGoingDown;
-      }
-
-      const traveled = currentY - anchorScrollY;
-
-      if (currentY <= 10) {
-        setIsCompact(false);
-      } else if (traveled >= 10 && currentY > 20) {
-        setIsCompact(true);
-      } else if (traveled <= -10) {
-        setIsCompact(false);
-      }
-
-      lastScrollY = currentY;
+      setIsCompact(currentY > 36);
     };
 
     handleScroll();
@@ -81,133 +97,50 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
 
   return (
     <MotionConfig reducedMotion="never">
-      {/* Desktop: Fixed subtle glass header that smoothly compacts on scroll down and expands on scroll up */}
-      <header className="hidden md:block fixed top-0 left-0 right-0 z-40 bg-[#0A0A0A]/82 backdrop-blur-md supports-[backdrop-filter]:bg-[#0A0A0A]/78 px-1.5">
-        <motion.div
-          initial={false}
-          animate={{ height: isCompact ? 36 : 56 }}
-          transition={{ duration: 0.46, ease: SMOOTH_EASE }}
-          className="relative w-full flex items-center justify-center overflow-hidden"
-        >
-          {/* Floating frosted white bar with subtle corner radius that smoothly shrinks away on scroll down */}
-          <motion.div
-            initial={false}
-            animate={
-              isCompact
-                ? { opacity: 0, scale: 0.92, y: -8 }
-                : { opacity: 1, scale: 1, y: 0 }
-            }
-            transition={{
-              duration: isCompact ? 0.34 : 0.44,
-              delay: isCompact ? 0 : 0.04,
-              ease: SMOOTH_EASE,
-            }}
-            aria-hidden={true}
-            className="w-full h-12 bg-white/88 backdrop-blur-md border border-white/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] rounded-[8px] pointer-events-none"
-          />
-
-          {/* Header interactive row: brand smoothly glides left <-> center while nav & CTA animate out/in */}
-          <div className="absolute inset-0 px-4 lg:px-6 flex items-center justify-center">
-            <div className="max-w-[1200px] w-full mx-auto relative flex items-center justify-between gap-3 lg:gap-5">
-              {/* Layout spacer reserving left width for the animated brand button */}
-              <span
-                aria-hidden="true"
-                className="invisible select-none text-base lg:text-lg font-semibold tracking-[-0.04em] whitespace-nowrap shrink-0 pointer-events-none"
-              >
-                {BRAND_NAME}
-              </span>
-
-              {/* Single continuous brand wordmark: glides from left (black) to center (smaller white) */}
-              <motion.button
+      {/* Desktop: Slim frosted black glass bar with centered brand name appearing smoothly on scroll */}
+      <AnimatePresence>
+        {isCompact && (
+          <motion.header
+            key="desktop-compact-bar"
+            initial={{ y: -42, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: -42, opacity: 0 }}
+            transition={{ duration: 0.36, ease: SMOOTH_EASE }}
+            className="hidden md:block fixed top-0 left-0 right-0 z-40 bg-[#0A0A0A]/82 backdrop-blur-md supports-[backdrop-filter]:bg-[#0A0A0A]/78 px-1.5"
+          >
+            <div className="h-9 w-full flex items-center justify-center">
+              <button
                 type="button"
-                initial={false}
-                animate={{
-                  left: isCompact ? '50%' : '0%',
-                  x: isCompact ? '-50%' : '0%',
-                  y: '-50%',
-                  scale: isCompact ? 0.84 : 1,
-                  color: isCompact ? '#FFFFFF' : '#0A0A0A',
-                }}
-                transition={{
-                  duration: 0.46,
-                  ease: SMOOTH_EASE,
-                }}
-                onClick={() => {
-                  if (isCompact) {
-                    setIsCompact(false);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  } else {
-                    handleNavClick('home');
-                  }
-                }}
-                className="absolute top-1/2 origin-center z-10 text-base lg:text-lg font-semibold tracking-[-0.04em] whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#737373] rounded-sm"
+                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                aria-label="Scroll back to top"
+                className="text-sm font-semibold tracking-[-0.04em] text-white hover:text-white/80 transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white rounded-sm"
               >
                 {BRAND_NAME}
-              </motion.button>
-
-              {/* Nav links: smoothly slide up & fade out when compact, reverse when expanded */}
-              <motion.nav
-                aria-label="Primary navigation"
-                aria-hidden={isCompact}
-                initial={false}
-                animate={
-                  isCompact
-                    ? { opacity: 0, y: -10, scale: 0.95 }
-                    : { opacity: 1, y: 0, scale: 1 }
-                }
-                transition={{
-                  duration: isCompact ? 0.24 : 0.36,
-                  delay: isCompact ? 0 : 0.08,
-                  ease: SMOOTH_EASE,
-                }}
-                className={`flex items-center gap-6 lg:gap-8 ${
-                  isCompact ? 'pointer-events-none' : 'pointer-events-auto'
-                }`}
-              >
-                {NAV_LINKS.map((link) => {
-                  const isActive = activePage === link.page;
-                  return (
-                    <button
-                      key={link.page}
-                      type="button"
-                      tabIndex={isCompact ? -1 : 0}
-                      onClick={() => handleNavClick(link.page)}
-                      aria-current={isActive ? 'page' : undefined}
-                      className={`text-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A] rounded-sm ${
-                        isActive
-                          ? 'font-semibold text-[#0A0A0A]'
-                          : 'font-medium text-[#737373] hover:text-[#0A0A0A]'
-                      }`}
-                    >
-                      {link.label}
-                    </button>
-                  );
-                })}
-              </motion.nav>
+              </button>
             </div>
-          </div>
-        </motion.div>
 
-        {/* Persistent inverted 10px corners below desktop header */}
-        <svg
-          width="10"
-          height="10"
-          viewBox="0 0 10 10"
-          aria-hidden="true"
-          className="absolute top-full left-1.5 pointer-events-none block"
-        >
-          <path d="M0 0 H10 A10 10 0 0 0 0 10 Z" fill="#0A0A0A" fillOpacity="0.82" />
-        </svg>
-        <svg
-          width="10"
-          height="10"
-          viewBox="0 0 10 10"
-          aria-hidden="true"
-          className="absolute top-full right-1.5 pointer-events-none block"
-        >
-          <path d="M0 0 H10 V10 A10 10 0 0 0 0 0 Z" fill="#0A0A0A" fillOpacity="0.82" />
-        </svg>
-      </header>
+            {/* Persistent inverted 10px corners below desktop frosted glass bar */}
+            <svg
+              width="10"
+              height="10"
+              viewBox="0 0 10 10"
+              aria-hidden="true"
+              className="absolute top-full left-1.5 pointer-events-none block"
+            >
+              <path d="M0 0 H10 A10 10 0 0 0 0 10 Z" fill="#0A0A0A" fillOpacity="0.82" />
+            </svg>
+            <svg
+              width="10"
+              height="10"
+              viewBox="0 0 10 10"
+              aria-hidden="true"
+              className="absolute top-full right-1.5 pointer-events-none block"
+            >
+              <path d="M0 0 H10 V10 A10 10 0 0 0 0 0 Z" fill="#0A0A0A" fillOpacity="0.82" />
+            </svg>
+          </motion.header>
+        )}
+      </AnimatePresence>
 
       {/* Mobile: Compact 44px subtle glass top bar with persistent 16px inverted rounded corners beneath */}
       <header className="md:hidden sticky top-0 z-40 bg-[#0A0A0A]/82 backdrop-blur-md supports-[backdrop-filter]:bg-[#0A0A0A]/78 text-white">
