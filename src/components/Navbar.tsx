@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from 'motion/react';
+import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { BRAND_NAME, CONTACT_EMAIL, type PageId } from '../data/printingData';
 
 interface NavbarProps {
@@ -20,35 +20,46 @@ const NAV_LINKS: { label: string; page: PageId }[] = [
   { label: 'Contact', page: 'contact' },
 ];
 
+const SMOOTH_EASE = [0.22, 1, 0.36, 1] as const;
+
 export function Navbar({ activePage, onNavigate, onQuoteClick }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isCompact, setIsCompact] = useState(false);
 
-  const { scrollY } = useScroll();
-  const anchorY = useRef(0);
-  const lastY = useRef(0);
-  const goingDownRef = useRef(false);
-  const shouldReduceMotion = useReducedMotion();
+  useEffect(() => {
+    let lastScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+    let anchorScrollY = lastScrollY;
+    let goingDown = false;
 
-  useMotionValueEvent(scrollY, 'change', (latest) => {
-    const isGoingDown = latest > lastY.current;
-    if (isGoingDown !== goingDownRef.current) {
-      anchorY.current = lastY.current;
-      goingDownRef.current = isGoingDown;
-    }
+    const handleScroll = () => {
+      const currentY = Math.max(
+        0,
+        window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0
+      );
 
-    const traveled = latest - anchorY.current;
+      const isGoingDown = currentY > lastScrollY;
+      if (isGoingDown !== goingDown) {
+        anchorScrollY = lastScrollY;
+        goingDown = isGoingDown;
+      }
 
-    if (latest <= 24) {
-      setIsCompact(false);
-    } else if (traveled >= 20 && latest > 60) {
-      setIsCompact(true);
-    } else if (traveled <= -20) {
-      setIsCompact(false);
-    }
+      const traveled = currentY - anchorScrollY;
 
-    lastY.current = latest;
-  });
+      if (currentY <= 16) {
+        setIsCompact(false);
+      } else if (traveled >= 12 && currentY > 36) {
+        setIsCompact(true);
+      } else if (traveled <= -12) {
+        setIsCompact(false);
+      }
+
+      lastScrollY = currentY;
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -70,50 +81,94 @@ export function Navbar({ activePage, onNavigate, onQuoteClick }: NavbarProps) {
   const handleNavClick = (page: PageId) => {
     setMobileOpen(false);
     setIsCompact(false);
-    anchorY.current = 0;
     onNavigate(page);
   };
 
-  const smoothEase = [0.22, 1, 0.36, 1] as const;
-
   return (
-    <>
-      {/* Desktop: Fixed black header (decoupled from document flow so height animation never causes scroll jitter) */}
+    <MotionConfig reducedMotion="never">
+      {/* Desktop: Fixed black header that smoothly compacts on scroll down and expands on scroll up */}
       <header className="hidden md:block fixed top-0 left-0 right-0 z-40 bg-[#0A0A0A] px-3">
         <motion.div
+          initial={false}
           animate={{ height: isCompact ? 44 : 84 }}
-          transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.36, ease: smoothEase }}
+          transition={{ duration: 0.46, ease: SMOOTH_EASE }}
           className="relative w-full flex items-center justify-center overflow-hidden"
         >
-          {/* Expanded State: Floating white rounded pill bar with all nav links & CTA */}
+          {/* Floating white rounded pill bar that smoothly shrinks away on scroll down */}
           <motion.div
             initial={false}
             animate={
               isCompact
-                ? { opacity: 0, y: -8, scale: 0.96 }
-                : { opacity: 1, y: 0, scale: 1 }
+                ? { opacity: 0, scale: 0.92, y: -10 }
+                : { opacity: 1, scale: 1, y: 0 }
             }
-            transition={
-              shouldReduceMotion
-                ? { duration: 0 }
-                : { duration: isCompact ? 0.2 : 0.28, delay: isCompact ? 0 : 0.06, ease: smoothEase }
-            }
-            aria-hidden={isCompact}
-            className={`w-full h-16 bg-white border border-[#E5E5E5] rounded-full px-4 lg:px-6 flex items-center justify-between gap-3 ${
-              isCompact ? 'pointer-events-none' : 'pointer-events-auto'
-            }`}
-          >
-            <div className="max-w-[1200px] w-full mx-auto flex items-center justify-between gap-3 lg:gap-5">
-              <button
-                type="button"
-                tabIndex={isCompact ? -1 : 0}
-                onClick={() => handleNavClick('home')}
-                className="text-base lg:text-lg font-semibold tracking-[-0.04em] text-[#0A0A0A] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A] rounded-sm"
+            transition={{
+              duration: isCompact ? 0.34 : 0.44,
+              delay: isCompact ? 0 : 0.04,
+              ease: SMOOTH_EASE,
+            }}
+            aria-hidden={true}
+            className="w-full h-16 bg-white border border-[#E5E5E5] rounded-full pointer-events-none"
+          />
+
+          {/* Header interactive row: brand smoothly glides left <-> center while nav & CTA animate out/in */}
+          <div className="absolute inset-0 px-4 lg:px-6 flex items-center justify-center">
+            <div className="max-w-[1200px] w-full mx-auto relative flex items-center justify-between gap-3 lg:gap-5">
+              {/* Layout spacer reserving left width for the animated brand button */}
+              <span
+                aria-hidden="true"
+                className="invisible select-none text-base lg:text-lg font-semibold tracking-[-0.04em] whitespace-nowrap shrink-0 pointer-events-none"
               >
                 {BRAND_NAME}
-              </button>
+              </span>
 
-              <nav aria-label="Primary navigation" className="flex items-center gap-2.5 lg:gap-5 xl:gap-6">
+              {/* Single continuous brand wordmark: glides from left (black) to center (smaller white) */}
+              <motion.button
+                type="button"
+                initial={false}
+                animate={{
+                  left: isCompact ? '50%' : '0%',
+                  x: isCompact ? '-50%' : '0%',
+                  y: '-50%',
+                  scale: isCompact ? 0.84 : 1,
+                  color: isCompact ? '#FFFFFF' : '#0A0A0A',
+                }}
+                transition={{
+                  duration: 0.46,
+                  ease: SMOOTH_EASE,
+                }}
+                onClick={() => {
+                  if (isCompact) {
+                    setIsCompact(false);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  } else {
+                    handleNavClick('home');
+                  }
+                }}
+                className="absolute top-1/2 origin-center z-10 text-base lg:text-lg font-semibold tracking-[-0.04em] whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#737373] rounded-sm"
+              >
+                {BRAND_NAME}
+              </motion.button>
+
+              {/* Nav links: smoothly slide up & fade out when compact, reverse when expanded */}
+              <motion.nav
+                aria-label="Primary navigation"
+                aria-hidden={isCompact}
+                initial={false}
+                animate={
+                  isCompact
+                    ? { opacity: 0, y: -10, scale: 0.95 }
+                    : { opacity: 1, y: 0, scale: 1 }
+                }
+                transition={{
+                  duration: isCompact ? 0.24 : 0.36,
+                  delay: isCompact ? 0 : 0.08,
+                  ease: SMOOTH_EASE,
+                }}
+                className={`flex items-center gap-2.5 lg:gap-5 xl:gap-6 ${
+                  isCompact ? 'pointer-events-none' : 'pointer-events-auto'
+                }`}
+              >
                 {NAV_LINKS.map((link) => {
                   const isActive = activePage === link.page;
                   return (
@@ -133,52 +188,36 @@ export function Navbar({ activePage, onNavigate, onQuoteClick }: NavbarProps) {
                     </button>
                   );
                 })}
-              </nav>
+              </motion.nav>
 
-              <button
+              {/* Right CTA button: smoothly slides & fades out when compact, reverse when expanded */}
+              <motion.button
                 type="button"
+                aria-hidden={isCompact}
                 tabIndex={isCompact ? -1 : 0}
+                initial={false}
+                animate={
+                  isCompact
+                    ? { opacity: 0, y: -10, scale: 0.92 }
+                    : { opacity: 1, y: 0, scale: 1 }
+                }
+                transition={{
+                  duration: isCompact ? 0.24 : 0.36,
+                  delay: isCompact ? 0 : 0.08,
+                  ease: SMOOTH_EASE,
+                }}
                 onClick={() => {
                   setIsCompact(false);
                   onQuoteClick();
                 }}
-                className="inline-flex items-center justify-center h-10 lg:h-11 px-4 lg:px-6 text-xs lg:text-sm font-medium text-white bg-[#0A0A0A] hover:bg-[#0A0A0A]/85 rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
+                className={`inline-flex items-center justify-center h-10 lg:h-11 px-4 lg:px-6 text-xs lg:text-sm font-medium text-white bg-[#0A0A0A] hover:bg-[#0A0A0A]/85 rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] ${
+                  isCompact ? 'pointer-events-none' : 'pointer-events-auto'
+                }`}
               >
                 Get a Free Quote
-              </button>
+              </motion.button>
             </div>
-          </motion.div>
-
-          {/* Compact Scrolled State: Smaller centered white brand name inside black header */}
-          <motion.div
-            initial={false}
-            animate={
-              isCompact
-                ? { opacity: 1, y: 0, scale: 1 }
-                : { opacity: 0, y: 6, scale: 0.94 }
-            }
-            transition={
-              shouldReduceMotion
-                ? { duration: 0 }
-                : { duration: isCompact ? 0.26 : 0.15, delay: isCompact ? 0.1 : 0, ease: smoothEase }
-            }
-            aria-hidden={!isCompact}
-            className={`absolute inset-0 flex items-center justify-center ${
-              isCompact ? 'pointer-events-auto' : 'pointer-events-none'
-            }`}
-          >
-            <button
-              type="button"
-              tabIndex={isCompact ? 0 : -1}
-              onClick={() => {
-                setIsCompact(false);
-                window.scrollTo({ top: 0, behavior: shouldReduceMotion ? 'auto' : 'smooth' });
-              }}
-              className="text-sm font-semibold tracking-[-0.03em] text-white hover:text-[#E5E5E5] transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white rounded-sm"
-            >
-              {BRAND_NAME}
-            </button>
-          </motion.div>
+          </div>
         </motion.div>
 
         {/* Persistent inverted 20px corners below desktop black header so white sheet always stays rounded */}
@@ -255,14 +294,10 @@ export function Navbar({ activePage, onNavigate, onQuoteClick }: NavbarProps) {
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation menu"
-            initial={shouldReduceMotion ? { opacity: 0 } : { y: '-100%' }}
-            animate={shouldReduceMotion ? { opacity: 1 } : { y: '0%' }}
-            exit={shouldReduceMotion ? { opacity: 0 } : { y: '-100%' }}
-            transition={
-              shouldReduceMotion
-                ? { duration: 0.15 }
-                : { duration: 0.44, ease: smoothEase }
-            }
+            initial={{ y: '-100%' }}
+            animate={{ y: '0%' }}
+            exit={{ y: '-100%' }}
+            transition={{ duration: 0.46, ease: SMOOTH_EASE }}
             className="md:hidden fixed inset-0 z-50 bg-[#0A0A0A] text-white flex flex-col justify-between overflow-y-auto"
           >
             <div className="h-11 px-4 flex items-center justify-between gap-4 border-b border-white/10 shrink-0">
@@ -293,12 +328,12 @@ export function Navbar({ activePage, onNavigate, onQuoteClick }: NavbarProps) {
                     key={link.page}
                     type="button"
                     onClick={() => handleNavClick(link.page)}
-                    initial={shouldReduceMotion ? false : { opacity: 0, y: -10 }}
+                    initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{
-                      duration: 0.3,
-                      delay: shouldReduceMotion ? 0 : 0.1 + index * 0.035,
-                      ease: smoothEase,
+                      duration: 0.32,
+                      delay: 0.1 + index * 0.035,
+                      ease: SMOOTH_EASE,
                     }}
                     className={`text-left text-2xl font-semibold tracking-[-0.04em] transition-colors flex items-center justify-between py-1 cursor-pointer ${
                       isActive ? 'text-white' : 'text-[#E5E5E5] hover:text-white'
@@ -312,12 +347,12 @@ export function Navbar({ activePage, onNavigate, onQuoteClick }: NavbarProps) {
             </nav>
 
             <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, y: -8 }}
+              initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
-                duration: 0.3,
-                delay: shouldReduceMotion ? 0 : 0.28,
-                ease: smoothEase,
+                duration: 0.32,
+                delay: 0.28,
+                ease: SMOOTH_EASE,
               }}
               className="px-6 pb-8 pt-6 border-t border-white/15 space-y-4 shrink-0"
             >
@@ -339,6 +374,6 @@ export function Navbar({ activePage, onNavigate, onQuoteClick }: NavbarProps) {
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </MotionConfig>
   );
 }
