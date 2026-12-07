@@ -1,21 +1,4 @@
-import {
-  ArrowRight,
-  Award,
-  BookOpen,
-  CheckCheck,
-  Droplets,
-  Eye,
-  FileCheck2,
-  Layers,
-  Package,
-  PackageCheck,
-  Palette,
-  Ruler,
-  Scissors,
-  ShieldCheck,
-  Sparkles,
-  Truck,
-} from 'lucide-react';
+import { ArrowRight, PackageCheck } from 'lucide-react';
 import { motion } from 'motion/react';
 import { IMAGES, SERVICE_CATEGORIES } from '../data/printingData';
 import { SafeImage } from './SafeImage';
@@ -31,40 +14,40 @@ interface HeroSectionProps {
 
 const QUALITY_PROMISES = [
   {
+    spec: 'Prepress · Bleed & Margins',
     title: 'Careful File Check',
     description:
       'Every manuscript and cover PDF is checked for bleed, spine alignment, margins, and image resolution before press.',
-    Icon: FileCheck2,
   },
   {
+    spec: 'Inspection · Every Run',
     title: 'Quality-Inspected Every Batch',
     description:
       'Production specialists inspect ink density, page registration, and color consistency across the run.',
-    Icon: ShieldCheck,
   },
   {
+    spec: 'Press · Color & Ink Balance',
     title: 'Consistent Color & Ink Density',
     description:
       'Calibrated CMYK profiles and clean black ink density keep illustrations, photos, and text uniform across every sheet.',
-    Icon: Sparkles,
   },
   {
+    spec: 'Bindery · Sewn & PUR',
     title: 'Durable Binding',
     description:
       'Built for repeated handling with clean spines, Smyth-sewn signatures, strong PUR adhesive, and twin-loop Wire-O.',
-    Icon: BookOpen,
   },
   {
+    spec: 'Finish · Clean Trim',
     title: 'Clean Trim & Edge Precision',
     description:
       'Accurate guillotine cutting and scored cover folds ensure flush edges and crisp alignment on every copy.',
-    Icon: Scissors,
   },
   {
+    spec: 'Dispatch · Export Cartons',
     title: 'Worldwide Tracked Delivery',
     description:
       'Moisture-protected export cartons shipped in bulks door-to-door worldwide with reliable international courier partners.',
-    Icon: Truck,
   },
 ];
 
@@ -73,55 +56,46 @@ const QUALITY_PILLARS = [
     title: 'Paper Selection',
     description:
       'Uncoated cream and bright white stocks, low-bleed offset sheets, and coated matte or gloss art papers matched to how your edition will be read and handled.',
-    Icon: Layers,
   },
   {
     title: 'Print Clarity',
     description:
       'Sharp black typography, clean fine line art, and smooth tonal gradients with careful ink density control from the first page to the last.',
-    Icon: Eye,
   },
   {
     title: 'Color Accuracy',
     description:
       'CMYK calibration and press-side color checks help ensure illustrations, photography, and brand covers stay consistent across every copy.',
-    Icon: Palette,
   },
   {
     title: 'Trim Precision',
     description:
       'Clean, square edges and carefully aligned bleed and cover folds keep spines straight and spreads neat across the entire batch.',
-    Icon: Ruler,
   },
   {
     title: 'Binding Strength',
     description:
       'From flexible PUR perfect binding to lay-flat Smyth-sewn hardcovers and twin-loop Wire-O coils, every edition is bound to hold up over time.',
-    Icon: Award,
   },
   {
     title: 'Careful Packing',
     description:
       'Each bulk order is wrapped, cushioned, and sealed in sturdy double-walled export cartons with corner protection for safe international transit.',
-    Icon: Package,
   },
   {
     title: 'Prepress Proofing',
     description:
       'Bleed allowances, spine width calculations, and font embedding are verified prior to production so nothing shifts on press.',
-    Icon: CheckCheck,
   },
   {
     title: 'Batch-to-Batch Consistency',
     description:
       'Standardized paper grading and ink checks help repeat bulk runs match your original approved print quality.',
-    Icon: ShieldCheck,
   },
   {
     title: 'Moisture-Protected Wrapping',
     description:
       'Inner shrink bundles and protective barrier layers help guard paper and covers from humidity during international bulk transit.',
-    Icon: Droplets,
   },
 ];
 
@@ -208,20 +182,50 @@ export function HeroSection({
             </motion.div>
           </div>
 
-          {/* 2. Quality promise strip */}
-          <div className="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {QUALITY_PROMISES.map(({ title, description, Icon }, index) => (
-              <FadeIn key={title} delay={index * 0.05}>
-                <div className="h-full bg-[#FAFAFA] border border-[#E5E5E5] rounded-[16px] p-6">
-                  <Icon className="w-5 h-5 text-[#0A0A0A] mb-3" strokeWidth={1.5} aria-hidden="true" />
-                  <h2 className="text-base font-bold tracking-[-0.03em] text-[#0A0A0A]">
+          {/* 2. Quality cards */}
+          <div className="mt-14 sm:mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {QUALITY_PROMISES.map(({ spec, title, description }, index) => (
+              <motion.div
+                key={title}
+                initial={{ opacity: 0, y: 28, scale: 0.96, filter: 'blur(12px)' }}
+                whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{
+                  duration: 0.85,
+                  delay: index * 0.08,
+                  ease: [0.19, 1, 0.22, 1],
+                }}
+                whileHover={{
+                  y: -6,
+                  transition: { type: 'spring', stiffness: 280, damping: 22 },
+                }}
+                whileTap={{ scale: 0.99 }}
+                className="group relative h-full bg-[#FAFAFA] hover:bg-white border border-[#E5E5E5] hover:border-[#0A0A0A] rounded-[20px] p-7 sm:p-8 flex flex-col justify-between overflow-hidden transition-colors duration-300 will-change-[transform,opacity,filter]"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute top-0 left-0 right-0 h-[2px] bg-[#0A0A0A] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"
+                />
+
+                <div>
+                  <h2 className="text-xl sm:text-[22px] font-semibold leading-snug tracking-[-0.03em] text-[#0A0A0A] transition-transform duration-300 group-hover:translate-x-0.5">
                     {title}
                   </h2>
-                  <p className="mt-1.5 text-sm text-[#737373] leading-relaxed">
+                  <p className="mt-3 text-sm text-[#737373] leading-relaxed">
                     {description}
                   </p>
                 </div>
-              </FadeIn>
+
+                <div className="mt-7 pt-4 border-t border-[#E5E5E5]/80 flex items-center justify-between gap-3">
+                  <span className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#737373] group-hover:text-[#0A0A0A] transition-colors duration-300">
+                    {spec}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="w-4 group-hover:w-8 h-[1.5px] bg-[#0A0A0A]/25 group-hover:bg-[#0A0A0A] rounded-full transition-all duration-300"
+                  />
+                </div>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -251,22 +255,39 @@ export function HeroSection({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {SERVICE_CATEGORIES.map((category, index) => (
-              <FadeIn key={category} delay={index * 0.04}>
+              <motion.div
+                key={category}
+                initial={{ opacity: 0, y: 20, scale: 0.97, filter: 'blur(10px)' }}
+                whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{
+                  duration: 0.78,
+                  delay: index * 0.06,
+                  ease: [0.19, 1, 0.22, 1],
+                }}
+                whileHover={{
+                  y: -4,
+                  transition: { type: 'spring', stiffness: 280, damping: 22 },
+                }}
+              >
                 <button
                   type="button"
                   onClick={onServicesClick}
-                  className="group w-full h-full text-left bg-white border border-[#E5E5E5] hover:border-[#0A0A0A] rounded-[16px] p-6 transition-colors duration-150 cursor-pointer flex items-center justify-between gap-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
+                  className="group relative w-full h-full text-left bg-white border border-[#E5E5E5] hover:border-[#0A0A0A] rounded-[16px] p-6 sm:p-7 overflow-hidden transition-colors duration-200 cursor-pointer flex items-center justify-between gap-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
                 >
-                  <h3 className="text-lg font-semibold tracking-[-0.02em] text-[#0A0A0A]">
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-0 left-0 right-0 h-[2px] bg-[#0A0A0A] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"
+                  />
+                  <h3 className="text-xl font-semibold tracking-[-0.03em] text-[#0A0A0A]">
                     {category}
                   </h3>
-                  <ArrowRight
-                    className="w-4 h-4 text-[#737373] group-hover:text-[#0A0A0A] transition-colors shrink-0"
-                    strokeWidth={1.5}
+                  <span
                     aria-hidden="true"
+                    className="w-2 h-2 rounded-full bg-[#0A0A0A]/25 group-hover:bg-[#0A0A0A] group-hover:scale-125 transition-all duration-300 shrink-0"
                   />
                 </button>
-              </FadeIn>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -289,19 +310,35 @@ export function HeroSection({
             </div>
           </FadeIn>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {QUALITY_PILLARS.map(({ title, description, Icon }, index) => (
-              <FadeIn key={title} delay={index * 0.03}>
-                <div className="h-full bg-[#FAFAFA] border border-[#E5E5E5] rounded-[16px] p-6">
-                  <Icon className="w-5 h-5 text-[#0A0A0A] mb-3" strokeWidth={1.5} aria-hidden="true" />
-                  <h3 className="text-base sm:text-lg font-semibold tracking-[-0.02em] text-[#0A0A0A]">
-                    {title}
-                  </h3>
-                  <p className="mt-2 text-sm text-[#737373] leading-relaxed">
-                    {description}
-                  </p>
-                </div>
-              </FadeIn>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {QUALITY_PILLARS.map(({ title, description }, index) => (
+              <motion.div
+                key={title}
+                initial={{ opacity: 0, y: 24, scale: 0.97, filter: 'blur(10px)' }}
+                whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+                viewport={{ once: true, amount: 0.08 }}
+                transition={{
+                  duration: 0.8,
+                  delay: index * 0.05,
+                  ease: [0.19, 1, 0.22, 1],
+                }}
+                whileHover={{
+                  y: -5,
+                  transition: { type: 'spring', stiffness: 280, damping: 22 },
+                }}
+                className="group relative h-full bg-[#FAFAFA] hover:bg-white border border-[#E5E5E5] hover:border-[#0A0A0A] rounded-[20px] p-7 overflow-hidden transition-colors duration-300 will-change-[transform,opacity,filter]"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute top-0 left-0 right-0 h-[2px] bg-[#0A0A0A] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"
+                />
+                <h3 className="text-xl sm:text-[22px] font-semibold leading-snug tracking-[-0.03em] text-[#0A0A0A] transition-transform duration-300 group-hover:translate-x-0.5">
+                  {title}
+                </h3>
+                <p className="mt-2.5 text-sm text-[#737373] leading-relaxed">
+                  {description}
+                </p>
+              </motion.div>
             ))}
           </div>
         </div>
