@@ -8,11 +8,7 @@ import {
 import { CONTACT_EMAIL } from '../data/printingData';
 import { FadeIn } from './FadeIn';
 
-interface ContactSectionProps {
-  onQuoteClick: () => void;
-}
-
-export function ContactSection({ onQuoteClick }: ContactSectionProps) {
+export function ContactSection() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -64,17 +60,6 @@ export function ContactSection({ onQuoteClick }: ContactSectionProps) {
                     </a>
                   </div>
                 </div>
-              </div>
-
-              <div className="mt-8">
-                <button
-                  type="button"
-                  onClick={onQuoteClick}
-                  className="inline-flex items-center justify-center gap-2 h-11 px-6 text-sm font-medium text-white bg-[#0A0A0A] hover:bg-[#0A0A0A]/85 rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  <span>Get a Free Quote</span>
-                  <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-                </button>
               </div>
             </div>
 

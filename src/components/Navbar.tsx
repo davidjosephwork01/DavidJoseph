@@ -6,23 +6,18 @@ import { BRAND_NAME, CONTACT_EMAIL, type PageId } from '../data/printingData';
 interface NavbarProps {
   activePage: PageId;
   onNavigate: (page: PageId) => void;
-  onQuoteClick: () => void;
 }
 
 const NAV_LINKS: { label: string; page: PageId }[] = [
+  { label: 'Home', page: 'home' },
   { label: 'Services', page: 'services' },
-  { label: 'Calculator', page: 'calculator' },
-  { label: 'Samples', page: 'samples' },
-  { label: 'How It Works', page: 'process' },
   { label: 'About', page: 'about' },
-  { label: 'Reviews', page: 'reviews' },
-  { label: 'FAQ', page: 'faq' },
   { label: 'Contact', page: 'contact' },
 ];
 
 const SMOOTH_EASE = [0.22, 1, 0.36, 1] as const;
 
-export function Navbar({ activePage, onNavigate, onQuoteClick }: NavbarProps) {
+export function Navbar({ activePage, onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isCompact, setIsCompact] = useState(false);
 
@@ -45,11 +40,11 @@ export function Navbar({ activePage, onNavigate, onQuoteClick }: NavbarProps) {
 
       const traveled = currentY - anchorScrollY;
 
-      if (currentY <= 16) {
+      if (currentY <= 12) {
         setIsCompact(false);
-      } else if (traveled >= 12 && currentY > 36) {
+      } else if (traveled >= 10 && currentY > 28) {
         setIsCompact(true);
-      } else if (traveled <= -12) {
+      } else if (traveled <= -10) {
         setIsCompact(false);
       }
 
@@ -90,16 +85,16 @@ export function Navbar({ activePage, onNavigate, onQuoteClick }: NavbarProps) {
       <header className="hidden md:block fixed top-0 left-0 right-0 z-40 bg-[#0A0A0A] px-3">
         <motion.div
           initial={false}
-          animate={{ height: isCompact ? 44 : 84 }}
+          animate={{ height: isCompact ? 38 : 64 }}
           transition={{ duration: 0.46, ease: SMOOTH_EASE }}
           className="relative w-full flex items-center justify-center overflow-hidden"
         >
-          {/* Floating white rounded pill bar that smoothly shrinks away on scroll down */}
+          {/* Floating white bar with subtle corner radius that smoothly shrinks away on scroll down */}
           <motion.div
             initial={false}
             animate={
               isCompact
-                ? { opacity: 0, scale: 0.92, y: -10 }
+                ? { opacity: 0, scale: 0.92, y: -8 }
                 : { opacity: 1, scale: 1, y: 0 }
             }
             transition={{
@@ -108,7 +103,7 @@ export function Navbar({ activePage, onNavigate, onQuoteClick }: NavbarProps) {
               ease: SMOOTH_EASE,
             }}
             aria-hidden={true}
-            className="w-full h-16 bg-white border border-[#E5E5E5] rounded-full pointer-events-none"
+            className="w-full h-12 bg-white border border-[#E5E5E5] rounded-[10px] pointer-events-none"
           />
 
           {/* Header interactive row: brand smoothly glides left <-> center while nav & CTA animate out/in */}
@@ -165,7 +160,7 @@ export function Navbar({ activePage, onNavigate, onQuoteClick }: NavbarProps) {
                   delay: isCompact ? 0 : 0.08,
                   ease: SMOOTH_EASE,
                 }}
-                className={`flex items-center gap-2.5 lg:gap-5 xl:gap-6 ${
+                className={`flex items-center gap-6 lg:gap-8 ${
                   isCompact ? 'pointer-events-none' : 'pointer-events-auto'
                 }`}
               >
@@ -178,7 +173,7 @@ export function Navbar({ activePage, onNavigate, onQuoteClick }: NavbarProps) {
                       tabIndex={isCompact ? -1 : 0}
                       onClick={() => handleNavClick(link.page)}
                       aria-current={isActive ? 'page' : undefined}
-                      className={`text-xs lg:text-[13px] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A] rounded-sm ${
+                      className={`text-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A] rounded-sm ${
                         isActive
                           ? 'font-semibold text-[#0A0A0A]'
                           : 'font-medium text-[#737373] hover:text-[#0A0A0A]'
@@ -189,55 +184,28 @@ export function Navbar({ activePage, onNavigate, onQuoteClick }: NavbarProps) {
                   );
                 })}
               </motion.nav>
-
-              {/* Right CTA button: smoothly slides & fades out when compact, reverse when expanded */}
-              <motion.button
-                type="button"
-                aria-hidden={isCompact}
-                tabIndex={isCompact ? -1 : 0}
-                initial={false}
-                animate={
-                  isCompact
-                    ? { opacity: 0, y: -10, scale: 0.92 }
-                    : { opacity: 1, y: 0, scale: 1 }
-                }
-                transition={{
-                  duration: isCompact ? 0.24 : 0.36,
-                  delay: isCompact ? 0 : 0.08,
-                  ease: SMOOTH_EASE,
-                }}
-                onClick={() => {
-                  setIsCompact(false);
-                  onQuoteClick();
-                }}
-                className={`inline-flex items-center justify-center h-10 lg:h-11 px-4 lg:px-6 text-xs lg:text-sm font-medium text-white bg-[#0A0A0A] hover:bg-[#0A0A0A]/85 rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] ${
-                  isCompact ? 'pointer-events-none' : 'pointer-events-auto'
-                }`}
-              >
-                Get a Free Quote
-              </motion.button>
             </div>
           </div>
         </motion.div>
 
-        {/* Persistent inverted 20px corners below desktop black header so white sheet always stays rounded */}
+        {/* Persistent inverted 12px corners below desktop black header */}
         <svg
-          width="20"
-          height="20"
-          viewBox="0 0 20 20"
+          width="12"
+          height="12"
+          viewBox="0 0 12 12"
           aria-hidden="true"
           className="absolute top-full left-3 pointer-events-none block"
         >
-          <path d="M0 0 H20 A20 20 0 0 0 0 20 Z" fill="#0A0A0A" />
+          <path d="M0 0 H12 A12 12 0 0 0 0 12 Z" fill="#0A0A0A" />
         </svg>
         <svg
-          width="20"
-          height="20"
-          viewBox="0 0 20 20"
+          width="12"
+          height="12"
+          viewBox="0 0 12 12"
           aria-hidden="true"
           className="absolute top-full right-3 pointer-events-none block"
         >
-          <path d="M0 0 H20 V20 A20 20 0 0 0 0 0 Z" fill="#0A0A0A" />
+          <path d="M0 0 H12 V12 A12 12 0 0 0 0 0 Z" fill="#0A0A0A" />
         </svg>
       </header>
 
@@ -354,19 +322,8 @@ export function Navbar({ activePage, onNavigate, onQuoteClick }: NavbarProps) {
                 delay: 0.28,
                 ease: SMOOTH_EASE,
               }}
-              className="px-6 pb-8 pt-6 border-t border-white/15 space-y-4 shrink-0"
+              className="px-6 pb-8 pt-6 border-t border-white/15 shrink-0"
             >
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  onQuoteClick();
-                }}
-                className="w-full h-11 px-6 text-sm font-medium text-[#0A0A0A] bg-white hover:bg-[#F5F5F5] rounded-full transition-colors cursor-pointer flex items-center justify-center gap-2"
-              >
-                <span>Get a Free Quote</span>
-                <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-              </button>
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#737373]">
                 <span>{CONTACT_EMAIL}</span>
               </div>

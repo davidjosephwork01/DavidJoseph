@@ -1,8 +1,20 @@
+export type ServiceIconKey =
+  | 'books'
+  | 'booklets'
+  | 'children'
+  | 'coloring'
+  | 'comics'
+  | 'educational'
+  | 'magazines'
+  | 'notebooks'
+  | 'storybook';
+
 export interface PrintService {
   id: string;
   number: string;
   title: string;
   subtitle: string;
+  iconKey: ServiceIconKey;
   bindingType: BindingOption;
   defaultSize: string;
   defaultPages: number;
@@ -71,26 +83,13 @@ export interface FaqItem {
   answer: string;
 }
 
-export type PageId =
-  | 'home'
-  | 'services'
-  | 'calculator'
-  | 'samples'
-  | 'process'
-  | 'about'
-  | 'reviews'
-  | 'faq'
-  | 'contact';
+export type PageId = 'home' | 'services' | 'about' | 'contact' | 'calculator';
 
 export const PAGE_DIRECTORY: { id: PageId; label: string; summary: string }[] = [
-  { id: 'services', label: 'Print Services', summary: 'Paperbacks, hardcovers, Wire-O notebooks & planners' },
-  { id: 'calculator', label: 'Quote Calculator', summary: 'Configure specs & get an instant USD estimate' },
-  { id: 'samples', label: 'Samples & Gallery', summary: 'Finished books, paper stocks & press inspection' },
-  { id: 'process', label: 'How It Works', summary: '5 clear steps from PDF upload to US delivery' },
-  { id: 'about', label: 'About Us', summary: 'Craftsmanship, offset presses & quality checks' },
-  { id: 'reviews', label: 'Client Reviews', summary: 'Feedback from US authors & Etsy stationery brands' },
-  { id: 'faq', label: 'FAQ', summary: 'Files, samples, US shipping & payments' },
-  { id: 'contact', label: 'Contact', summary: 'Message our print team directly · 24h reply' },
+  { id: 'home', label: 'Home', summary: 'Custom book printing for US authors and publishers' },
+  { id: 'services', label: 'Services', summary: 'All Print Books, Booklets, Comics, Magazines, Notebooks & more' },
+  { id: 'about', label: 'About', summary: 'Craftsmanship, offset presses & quality checks' },
+  { id: 'contact', label: 'Contact', summary: 'Message our print team directly' },
 ];
 
 export const BRAND_NAME = '[BRAND NAME]';
@@ -107,72 +106,166 @@ export const IMAGES = {
 
 export const PRINT_SERVICES: PrintService[] = [
   {
-    id: 'paperback',
+    id: 'all-print-books',
     number: '01',
-    title: 'Paperback Books',
-    subtitle: 'Crisp trade paperbacks for fiction, non-fiction, and self-published titles.',
+    title: 'All Print Books',
+    subtitle: 'Trade paperbacks, casewrap hardcovers, and cloth-bound editions for fiction and non-fiction authors.',
+    iconKey: 'books',
     bindingType: 'Paperback (Perfect Bound)',
     defaultSize: '6" x 9"',
     defaultPages: 200,
     defaultQuantity: 500,
     defaultInterior: 'Black & White',
     sizes: '5" x 8", 5.5" x 8.5", 6" x 9", 8.5" x 11", or custom trim',
-    papers: '50lb–60lb cream or bright white uncoated; 80lb matte/gloss art stock',
-    binding: 'PUR or EVA hot-melt perfect binding with matte, gloss, or soft-touch covers',
+    papers: '50lb–60lb cream or white uncoated; 80lb matte/gloss art stock',
+    binding: 'PUR perfect bound, Smyth-sewn hardcover, cloth wrap & dust jacket',
+    moq: '100 copies',
+    image: IMAGES.hero,
+    imageAlt: 'Printed hardcover and paperback books on studio workbench',
+  },
+  {
+    id: 'booklets',
+    number: '02',
+    title: 'Booklets',
+    subtitle: 'Crisp multi-page product catalogs, event guides, lookbooks, and promotional print booklets.',
+    iconKey: 'booklets',
+    bindingType: 'Paperback (Perfect Bound)',
+    defaultSize: '5.5" x 8.5"',
+    defaultPages: 48,
+    defaultQuantity: 250,
+    defaultInterior: 'Standard Color',
+    sizes: '5.5" x 8.5", 6" x 9", 8.5" x 11", or custom folded dimensions',
+    papers: '70lb–100lb gloss or silk coated text with 80lb–100lb self or cardstock cover',
+    binding: 'Saddle-stitched (stapled spine), square-spine booklet, or PUR bound',
     moq: '100 copies',
     image: IMAGES.paperback,
-    imageAlt: 'Stack of 6x9 inch matte trade paperback books printed on cream paper',
+    imageAlt: 'Custom printed multi-page booklets',
   },
   {
-    id: 'hardcover',
-    number: '02',
-    title: 'Hardcover Books',
-    subtitle: 'Retail-ready casewrap and cloth editions built to last on bookshelves.',
+    id: 'childrens-books',
+    number: '03',
+    title: "Children's Books",
+    subtitle: 'Vibrant picture books and board-style editions with rich color reproduction and durable binding.',
+    iconKey: 'children',
     bindingType: 'Hardcover (Casewrap)',
-    defaultSize: '6" x 9"',
-    defaultPages: 240,
+    defaultSize: '8.5" x 11"',
+    defaultPages: 40,
     defaultQuantity: 300,
-    defaultInterior: 'Black & White',
-    sizes: '5.5" x 8.5", 6" x 9", 8.5" x 11", landscape coffee-table formats',
-    papers: '60lb–80lb uncoated woodfree, 90lb–100lb matte art, 2.5mm rigid board',
-    binding: 'Smyth-sewn or section-sewn casebound, cloth wrap, dust jacket, foil stamping',
+    defaultInterior: 'Premium Color',
+    sizes: '8" x 8", 8" x 10", 8.5" x 8.5", 8.5" x 11", landscape formats',
+    papers: '80lb–100lb heavy matte or gloss coated art paper with scuff-proof lamination',
+    binding: 'Smyth-sewn hardcover, padded cover, casewrap, or stitched paperback',
     moq: '100 copies',
     image: IMAGES.hardcover,
-    imageAlt: 'Row of cloth-bound and casewrap hardcover books with foil spine lettering',
+    imageAlt: "Full-color hardcover children's books",
   },
   {
-    id: 'spiral-notebooks',
-    number: '03',
-    title: 'Spiral & Wire-O Notebooks',
-    subtitle: 'Lay-flat workbooks, sketchbooks, and retail stationery for Etsy & Amazon brands.',
+    id: 'coloring-books',
+    number: '04',
+    title: 'Coloring Books',
+    subtitle: 'Thick bleed-resistant pages designed for markers, colored pencils, and crayons with clean line art.',
+    iconKey: 'coloring',
+    bindingType: 'Paperback (Perfect Bound)',
+    defaultSize: '8.5" x 11"',
+    defaultPages: 96,
+    defaultQuantity: 300,
+    defaultInterior: 'Black & White',
+    sizes: '8" x 10", 8.5" x 11", 8.5" x 8.5" square coloring formats',
+    papers: '70lb–90lb thick bright white uncoated offset stock (low bleed-through)',
+    binding: 'PUR perfect bound, perforated tear-out sheets, or lay-flat Wire-O',
+    moq: '150 copies',
+    image: IMAGES.paperback,
+    imageAlt: 'Thick white paper coloring books',
+  },
+  {
+    id: 'comic-books',
+    number: '05',
+    title: 'Comic Books',
+    subtitle: 'Graphic novels, indie single issues, and manga volumes printed with sharp ink blacks and vivid CMYK color.',
+    iconKey: 'comics',
+    bindingType: 'Paperback (Perfect Bound)',
+    defaultSize: '6" x 9"',
+    defaultPages: 64,
+    defaultQuantity: 500,
+    defaultInterior: 'Premium Color',
+    sizes: '6.625" x 10.25" US comic trim, 6" x 9", 5" x 7.5" manga trim',
+    papers: '70lb–80lb gloss or matte art paper, or uncoated cream stock for manga',
+    binding: 'Saddle-stitched single issues or PUR perfect-bound trade paperbacks',
+    moq: '100 copies',
+    image: IMAGES.hero,
+    imageAlt: 'Printed comic books and graphic novels',
+  },
+  {
+    id: 'educational-books',
+    number: '06',
+    title: 'Educational Books',
+    subtitle: 'Textbooks, study workbooks, test-prep guides, and training manuals built for daily classroom use.',
+    iconKey: 'educational',
+    bindingType: 'Paperback (Perfect Bound)',
+    defaultSize: '8.5" x 11"',
+    defaultPages: 220,
+    defaultQuantity: 500,
+    defaultInterior: 'Standard Color',
+    sizes: '6" x 9", 7" x 10", 8.5" x 11" standard workbook & textbook trim',
+    papers: '55lb–70lb high-opacity uncoated stock easy to write on with pen or pencil',
+    binding: 'Heavy-duty PUR perfect bound, Smyth-sewn textbook, or spiral workbook',
+    moq: '100 copies',
+    image: IMAGES.hardcover,
+    imageAlt: 'Educational textbooks and workbooks',
+  },
+  {
+    id: 'magazines',
+    number: '07',
+    title: 'Magazines',
+    subtitle: 'Independent zines, art journals, and quarterly publications with newsstand-grade color and crisp folds.',
+    iconKey: 'magazines',
+    bindingType: 'Paperback (Perfect Bound)',
+    defaultSize: '8.5" x 11"',
+    defaultPages: 80,
+    defaultQuantity: 500,
+    defaultInterior: 'Premium Color',
+    sizes: '8.5" x 11", 8" x 10.5", or custom editorial trim sizes',
+    papers: '70lb–80lb silk/gloss interior with 100lb matte, gloss, or soft-touch cover',
+    binding: 'PUR square-spine perfect binding or heavy-duty saddle stitching',
+    moq: '150 copies',
+    image: IMAGES.workshop,
+    imageAlt: 'Full-color printed editorial magazines',
+  },
+  {
+    id: 'notebooks',
+    number: '08',
+    title: 'Notebooks',
+    subtitle: 'Lay-flat Wire-O, spiral, and stitched retail notebooks for Etsy shops, Amazon brands, and corporate gifts.',
+    iconKey: 'notebooks',
     bindingType: 'Spiral / Wire-O Notebook',
     defaultSize: '5.8" x 8.3" (A5)',
     defaultPages: 160,
     defaultQuantity: 250,
     defaultInterior: 'Black & White',
-    sizes: '5.8" x 8.3" (A5), 6" x 9", 7" x 10", 8.5" x 11", pocket notebooks',
-    papers: '70lb–80lb fountain-pen friendly paper; thick rigid cardstock covers',
-    binding: 'Twin-loop metal Wire-O (black, brass, white, silver) or durable coil',
+    sizes: '5.8" x 8.3" (A5), 6" x 9", 7" x 10", 8.5" x 11", pocket sizes',
+    papers: '70lb–80lb fountain-pen friendly ivory or white stock (lined, dot-grid, blank)',
+    binding: 'Twin-loop Wire-O (black, brass, white, silver), spiral coil, or stitched',
     moq: '150 copies',
     image: IMAGES.notebooks,
-    imageAlt: 'Custom Wire-O spiral notebooks open flat showing dotted and lined pages',
+    imageAlt: 'Custom Wire-O and stitched notebooks',
   },
   {
-    id: 'custom-journals',
-    number: '04',
-    title: 'Custom Journals & Planners',
-    subtitle: 'Bespoke daily planners and guided journals with custom finishing details.',
-    bindingType: 'Custom Journal (Smyth-Sewn)',
-    defaultSize: '5.8" x 8.3" (A5)',
-    defaultPages: 192,
+    id: 'storybook',
+    number: '09',
+    title: 'Storybook',
+    subtitle: 'Illustrated keepsake storybooks and anthology editions with linen wraps, foil stamping, and sewn pages.',
+    iconKey: 'storybook',
+    bindingType: 'Hardcover (Linen + Dust Jacket)',
+    defaultSize: '8.5" x 11"',
+    defaultPages: 48,
     defaultQuantity: 300,
-    defaultInterior: 'Standard Color',
-    sizes: '5.8" x 8.3" (A5), 7" x 10", 6" x 9", or bespoke gift dimensions',
-    papers: '70lb–80lb ivory or white bleed-resistant stock, vegan leather or linen wrap',
-    binding: 'Lay-flat Smyth-sewn binding with elastic band, ribbon marker & back pocket',
-    moq: '200 copies',
+    defaultInterior: 'Premium Color',
+    sizes: '8" x 10", 8.5" x 11", 6" x 9", or custom keepsake formats',
+    papers: '80lb–100lb archival matte art or warm cream paper with ribbon marker',
+    binding: 'Smyth-sewn lay-flat hardcover, linen cloth wrap, dust jacket & gold/black foil',
+    moq: '100 copies',
     image: IMAGES.journals,
-    imageAlt: 'Linen-wrapped custom stitched journals and planners with ribbon markers and elastic closures',
+    imageAlt: 'Hardcover illustrated storybook editions',
   },
 ];
 

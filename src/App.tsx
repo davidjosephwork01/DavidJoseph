@@ -8,32 +8,16 @@ import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'motion/
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { ServicesSection } from './components/ServicesSection';
-import { PricingQuoteSection, type QuoteFormState } from './components/PricingQuoteSection';
-import { GallerySection } from './components/GallerySection';
-import { ProcessSection } from './components/ProcessSection';
 import { AboutSection } from './components/AboutSection';
-import { TestimonialsSection } from './components/TestimonialsSection';
-import { FaqSection } from './components/FaqSection';
 import { ContactSection } from './components/ContactSection';
 import { SamplePackModal } from './components/SamplePackModal';
 import { Footer } from './components/Footer';
-import type { PageId, PrintService } from './data/printingData';
+import type { PageId } from './data/printingData';
 
-const VALID_PAGES: PageId[] = [
-  'home',
-  'services',
-  'calculator',
-  'samples',
-  'process',
-  'about',
-  'reviews',
-  'faq',
-  'contact',
-];
+const VALID_PAGES: PageId[] = ['home', 'services', 'about', 'contact'];
 
 function getInitialPage(): PageId {
   const hash = window.location.hash.replace('#', '') as PageId;
-  if (hash === ('quote' as unknown as PageId)) return 'calculator';
   return VALID_PAGES.includes(hash) ? hash : 'home';
 }
 
@@ -41,19 +25,6 @@ export default function App() {
   const [activePage, setActivePage] = useState<PageId>(getInitialPage);
   const [isSampleModalOpen, setIsSampleModalOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
-
-  const [quoteFormState, setQuoteFormState] = useState<QuoteFormState>({
-    bookSize: '6" x 9"',
-    customSize: '',
-    pageCount: 200,
-    quantity: 500,
-    bindingType: 'Paperback (Perfect Bound)',
-    interior: 'Black & White',
-    shippingCountry: 'United States',
-    zipCode: '',
-    email: '',
-    notes: '',
-  });
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -72,36 +43,15 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: shouldReduceMotion ? 'auto' : 'smooth' });
   };
 
-  const handleQuoteClick = () => {
-    navigateTo('calculator');
-  };
-
-  const handleSelectServiceForQuote = (service: PrintService) => {
-    setQuoteFormState((prev) => ({
-      ...prev,
-      bookSize: service.defaultSize,
-      pageCount: service.defaultPages,
-      quantity: service.defaultQuantity,
-      bindingType: service.bindingType,
-      interior: service.defaultInterior,
-      shippingCountry: 'United States',
-    }));
-    navigateTo('calculator');
-  };
-
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen flex flex-col bg-[#0A0A0A] text-[#0A0A0A] overflow-x-clip">
-        <Navbar
-          activePage={activePage}
-          onNavigate={navigateTo}
-          onQuoteClick={handleQuoteClick}
-        />
+        <Navbar activePage={activePage} onNavigate={navigateTo} />
 
-        <div className="hidden md:block h-[84px] bg-[#0A0A0A] shrink-0" aria-hidden="true" />
+        <div className="hidden md:block h-[64px] bg-[#0A0A0A] shrink-0" aria-hidden="true" />
 
         <div className="flex-1 md:px-3">
-          <main className="bg-white rounded-t-[16px] md:rounded-[20px] overflow-hidden min-h-[72vh]">
+          <main className="bg-white rounded-t-[16px] md:rounded-[12px] overflow-hidden min-h-[72vh]">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activePage}
@@ -112,57 +62,26 @@ export default function App() {
               >
                 {activePage === 'home' && (
                   <HeroSection
-                    onQuoteClick={handleQuoteClick}
                     onSampleClick={() => setIsSampleModalOpen(true)}
+                    onServicesClick={() => navigateTo('services')}
                   />
                 )}
 
                 {activePage === 'services' && (
-                  <ServicesSection
-                    onSelectServiceForQuote={handleSelectServiceForQuote}
-                    onQuoteClick={handleQuoteClick}
-                  />
-                )}
-
-                {activePage === 'calculator' && (
-                  <PricingQuoteSection
-                    formState={quoteFormState}
-                    setFormState={setQuoteFormState}
-                  />
-                )}
-
-                {activePage === 'samples' && (
-                  <GallerySection
-                    onSampleClick={() => setIsSampleModalOpen(true)}
-                    onQuoteClick={handleQuoteClick}
-                  />
-                )}
-
-                {activePage === 'process' && (
-                  <ProcessSection onQuoteClick={handleQuoteClick} />
+                  <ServicesSection onContactClick={() => navigateTo('contact')} />
                 )}
 
                 {activePage === 'about' && (
-                  <AboutSection onQuoteClick={handleQuoteClick} />
+                  <AboutSection onContactClick={() => navigateTo('contact')} />
                 )}
 
-                {activePage === 'reviews' && (
-                  <TestimonialsSection onQuoteClick={handleQuoteClick} />
-                )}
-
-                {activePage === 'faq' && (
-                  <FaqSection onQuoteClick={handleQuoteClick} />
-                )}
-
-                {activePage === 'contact' && (
-                  <ContactSection onQuoteClick={handleQuoteClick} />
-                )}
+                {activePage === 'contact' && <ContactSection />}
               </motion.div>
             </AnimatePresence>
           </main>
         </div>
 
-        <Footer onQuoteClick={handleQuoteClick} onNavigate={navigateTo} />
+        <Footer onNavigate={navigateTo} />
 
         <SamplePackModal
           isOpen={isSampleModalOpen}

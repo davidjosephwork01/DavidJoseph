@@ -4,7 +4,7 @@ import { SafeImage } from './SafeImage';
 import { FadeIn } from './FadeIn';
 
 interface AboutSectionProps {
-  onQuoteClick: () => void;
+  onContactClick: () => void;
 }
 
 const FACILITY_DETAILS = [
@@ -26,7 +26,7 @@ const FACILITY_DETAILS = [
   },
 ];
 
-export function AboutSection({ onQuoteClick }: AboutSectionProps) {
+export function AboutSection({ onContactClick }: AboutSectionProps) {
   return (
     <section id="about" className="bg-[#FAFAFA] py-16 sm:py-24 border-b border-[#E5E5E5]">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
@@ -67,7 +67,7 @@ export function AboutSection({ onQuoteClick }: AboutSectionProps) {
               </p>
 
               <p className="mt-3 text-base text-[#737373] leading-relaxed">
-                <strong className="font-semibold text-[#0A0A0A]">Our Mission:</strong> Make short- and medium-run book and notebook printing transparent, affordable, and stress-free—with honest 24-hour quotes, careful quality checks, and tracked delivery to any US address.
+                <strong className="font-semibold text-[#0A0A0A]">Our Mission:</strong> Make short- and medium-run book and notebook printing transparent, affordable, and stress-free—with clear pricing, careful quality checks, and tracked delivery to any US address.
               </p>
 
               <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -82,10 +82,10 @@ export function AboutSection({ onQuoteClick }: AboutSectionProps) {
               <div className="mt-8">
                 <button
                   type="button"
-                  onClick={onQuoteClick}
+                  onClick={onContactClick}
                   className="inline-flex items-center justify-center gap-2 h-11 px-6 text-sm font-medium text-white bg-[#0A0A0A] hover:bg-[#0A0A0A]/85 rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  <span>Get a Free Quote</span>
+                  <span>Contact Us</span>
                   <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                 </button>
               </div>

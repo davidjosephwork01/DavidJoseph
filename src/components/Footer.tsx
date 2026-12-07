@@ -2,21 +2,17 @@ import { Instagram, Linkedin, Facebook } from 'lucide-react';
 import { BRAND_NAME, CONTACT_EMAIL, type PageId } from '../data/printingData';
 
 interface FooterProps {
-  onQuoteClick: () => void;
   onNavigate: (page: PageId) => void;
 }
 
 const FOOTER_LINKS: { label: string; page: PageId }[] = [
-  { label: 'Print Services', page: 'services' },
-  { label: 'Pricing & Instant Quote', page: 'calculator' },
-  { label: 'Samples & Gallery', page: 'samples' },
-  { label: 'How It Works', page: 'process' },
-  { label: 'About Us', page: 'about' },
-  { label: 'Client Reviews', page: 'reviews' },
-  { label: 'FAQ', page: 'faq' },
+  { label: 'Home', page: 'home' },
+  { label: 'Services', page: 'services' },
+  { label: 'About', page: 'about' },
+  { label: 'Contact', page: 'contact' },
 ];
 
-export function Footer({ onQuoteClick, onNavigate }: FooterProps) {
+export function Footer({ onNavigate }: FooterProps) {
   return (
     <footer className="bg-[#0A0A0A] text-[#E5E5E5] pt-14 pb-10">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
@@ -32,15 +28,6 @@ export function Footer({ onQuoteClick, onNavigate }: FooterProps) {
             <p className="mt-3 text-sm text-[#E5E5E5]/80 leading-relaxed max-w-md">
               Custom paperback, hardcover, and notebook printing for US authors, self-publishers, small presses, and Etsy or Amazon stationery brands. Tracked delivery to any US address.
             </p>
-            <div className="mt-5">
-              <button
-                type="button"
-                onClick={onQuoteClick}
-                className="inline-flex items-center justify-center h-11 px-6 text-sm font-medium text-[#0A0A0A] bg-white hover:bg-[#F5F5F5] rounded-full transition-colors cursor-pointer"
-              >
-                Get a Free Quote
-              </button>
-            </div>
           </div>
 
           <div className="md:col-span-3">

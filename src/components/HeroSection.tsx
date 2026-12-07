@@ -4,8 +4,8 @@ import { IMAGES } from '../data/printingData';
 import { SafeImage } from './SafeImage';
 
 interface HeroSectionProps {
-  onQuoteClick: () => void;
   onSampleClick: () => void;
+  onServicesClick?: () => void;
 }
 
 const BENEFITS = [
@@ -26,7 +26,7 @@ const BENEFITS = [
   },
 ];
 
-export function HeroSection({ onQuoteClick, onSampleClick }: HeroSectionProps) {
+export function HeroSection({ onSampleClick, onServicesClick }: HeroSectionProps) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
@@ -48,27 +48,29 @@ export function HeroSection({ onQuoteClick, onSampleClick }: HeroSectionProps) {
             </h1>
 
             <p className="mt-5 text-base sm:text-lg text-[#737373] leading-relaxed max-w-xl">
-              Paperbacks, hardcovers and custom notebooks at prices that make sense. Free quote in 24 hours.
+              Paperbacks, hardcovers and custom notebooks at prices that make sense.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <button
                 type="button"
-                onClick={onQuoteClick}
+                onClick={onSampleClick}
                 className="inline-flex items-center justify-center gap-2 h-11 px-6 text-sm font-medium text-white bg-[#0A0A0A] hover:bg-[#0A0A0A]/85 rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
               >
-                <span>Get a Free Quote</span>
-                <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-              </button>
-
-              <button
-                type="button"
-                onClick={onSampleClick}
-                className="inline-flex items-center justify-center gap-2 h-11 px-6 text-sm font-medium text-[#0A0A0A] bg-white hover:bg-[#F5F5F5] border border-[#0A0A0A] rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
-              >
-                <PackageCheck className="w-4 h-4 text-[#0A0A0A]" strokeWidth={1.5} aria-hidden="true" />
+                <PackageCheck className="w-4 h-4 text-white" strokeWidth={1.5} aria-hidden="true" />
                 <span>Order a Sample Pack</span>
               </button>
+
+              {onServicesClick && (
+                <button
+                  type="button"
+                  onClick={onServicesClick}
+                  className="inline-flex items-center justify-center gap-2 h-11 px-6 text-sm font-medium text-[#0A0A0A] bg-white hover:bg-[#F5F5F5] border border-[#0A0A0A] rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
+                >
+                  <span>Explore Services</span>
+                  <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                </button>
+              )}
             </div>
 
             <p className="mt-6 text-xs sm:text-sm text-[#737373]">
