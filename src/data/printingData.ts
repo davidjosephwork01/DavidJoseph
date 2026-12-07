@@ -92,7 +92,7 @@ export const PAGE_DIRECTORY: { id: PageId; label: string; summary: string }[] = 
   { id: 'contact', label: 'Contact', summary: 'Message our print team directly' },
 ];
 
-export const BRAND_NAME = '[BRAND NAME]';
+export const BRAND_NAME = 'david.work';
 export const CONTACT_EMAIL = 'davidjoseph.work01@gmail.com';
 
 export const IMAGES = {
@@ -440,7 +440,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
   {
     id: 'test-1',
     quote:
-      'Switching our second print run to [BRAND NAME] cut our landed unit cost by 48% compared to our previous US printer—even after DHL air shipping to Austin. The matte cover finish and cream pages matched our bookstore edition.',
+      'Switching our second print run to david.work cut our landed unit cost by 48% compared to our previous US printer—even after DHL air shipping to Austin. The matte cover finish and cream pages matched our bookstore edition.',
     name: 'Hannah Gallagher',
     role: 'Self-Published Author',
     location: 'Austin, Texas',
@@ -460,7 +460,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
   {
     id: 'test-3',
     quote:
-      'We print small-batch hardcover titles for regional historians and independent essays. [BRAND NAME] handled our Smyth-sewn cloth covers and foil stamping cleanly, answered every email within a day, and hit our launch date.',
+      'We print small-batch hardcover titles for regional historians and independent essays. david.work handled our Smyth-sewn cloth covers and foil stamping cleanly, answered every email within a day, and hit our launch date.',
     name: 'Miriam Al-Mansoor',
     role: 'Managing Editor, Alder & Ink Press',
     location: 'Chicago, Illinois',
