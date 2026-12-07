@@ -27,6 +27,12 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
   'Cards & Print Identity',
 ];
 
+export interface CategoryCardInfo {
+  category: ServiceCategory;
+  image: string;
+  imageAlt: string;
+}
+
 export type BindingOption =
   | 'Paperback (Perfect Bound)'
   | 'Hardcover (Casewrap)'
@@ -106,6 +112,29 @@ export const IMAGES = {
   customVisitingCards: '/src/assets/images/service_custom_visiting_cards_1796640405407.jpg',
   schoolWorksheets: '/src/assets/images/service_school_worksheets_1796640405429.jpg',
 } as const;
+
+export const CATEGORY_SHOWCASE: CategoryCardInfo[] = [
+  {
+    category: 'Books & Publications',
+    image: IMAGES.hardcover,
+    imageAlt: 'Smyth-sewn cloth hardcovers and printed book editions',
+  },
+  {
+    category: 'Education & Worksheets',
+    image: IMAGES.educationalBooks,
+    imageAlt: 'Printed educational textbooks, study workbooks, and school worksheets',
+  },
+  {
+    category: 'Notebooks, Diaries & Calendars',
+    image: IMAGES.customDiary,
+    imageAlt: 'Custom hardcover diaries, Wire-O notebooks, and printed calendars',
+  },
+  {
+    category: 'Cards & Print Identity',
+    image: IMAGES.customVisitingCards,
+    imageAlt: 'Stacked thick matte cotton custom visiting cards and printed ID cards',
+  },
+];
 
 export const PRINT_SERVICES: PrintService[] = [
   {

@@ -1,6 +1,7 @@
-import { ArrowRight } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion } from 'motion/react';
-import { IMAGES, SERVICE_CATEGORIES } from '../data/printingData';
+import { CATEGORY_SHOWCASE, IMAGES } from '../data/printingData';
 import { SafeImage } from './SafeImage';
 import { FadeIn } from './FadeIn';
 import { ProcessSection } from './ProcessSection';
@@ -103,6 +104,37 @@ export function HeroSection({
   onContactClick,
 }: HeroSectionProps) {
   const smoothEase = [0.22, 1, 0.36, 1] as const;
+  const categoryCarouselRef = useRef<HTMLDivElement>(null);
+  const [activeCategorySlide, setActiveCategorySlide] = useState(0);
+
+  const handleCategoryScroll = () => {
+    const container = categoryCarouselRef.current;
+    if (!container) return;
+    const firstCard = container.firstElementChild as HTMLElement | null;
+    if (!firstCard) return;
+    const cardStep = firstCard.offsetWidth + 16;
+    if (cardStep <= 0) return;
+    const nextIndex = Math.round(container.scrollLeft / cardStep);
+    setActiveCategorySlide(
+      Math.max(0, Math.min(CATEGORY_SHOWCASE.length - 1, nextIndex))
+    );
+  };
+
+  const scrollToCategorySlide = (index: number) => {
+    const container = categoryCarouselRef.current;
+    if (!container) return;
+    const clampedIndex = Math.max(
+      0,
+      Math.min(CATEGORY_SHOWCASE.length - 1, index)
+    );
+    const targetChild = container.children[clampedIndex] as HTMLElement | undefined;
+    if (!targetChild) return;
+    container.scrollTo({
+      left: Math.max(0, targetChild.offsetLeft - 16),
+      behavior: 'smooth',
+    });
+    setActiveCategorySlide(clampedIndex);
+  };
 
   return (
     <div id="home">
@@ -251,8 +283,12 @@ export function HeroSection({
             </div>
           </FadeIn>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {SERVICE_CATEGORIES.map((category, index) => (
+          <div
+            ref={categoryCarouselRef}
+            onScroll={handleCategoryScroll}
+            className="flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-4 px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6"
+          >
+            {CATEGORY_SHOWCASE.map(({ category, image, imageAlt }, index) => (
               <motion.div
                 key={category}
                 initial={{ opacity: 0, y: 20, scale: 0.97, filter: 'blur(10px)' }}
@@ -267,26 +303,77 @@ export function HeroSection({
                   y: -4,
                   transition: { type: 'spring', stiffness: 280, damping: 22 },
                 }}
+                className="shrink-0 w-[78%] snap-center sm:w-auto sm:shrink"
               >
                 <button
                   type="button"
                   onClick={onServicesClick}
-                  className="group relative w-full h-full text-left bg-white border border-[#E5E5E5] hover:border-[#0A0A0A] rounded-[16px] p-6 sm:p-7 overflow-hidden transition-colors duration-200 cursor-pointer flex items-center justify-between gap-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
+                  className="group relative w-full h-full text-left bg-white border border-[#E5E5E5] hover:border-[#0A0A0A] rounded-[20px] overflow-hidden transition-colors duration-200 cursor-pointer flex flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="absolute top-0 left-0 right-0 h-[2px] bg-[#0A0A0A] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"
-                  />
-                  <h3 className="text-xl font-semibold tracking-[-0.03em] text-[#0A0A0A]">
-                    {category}
-                  </h3>
-                  <span
-                    aria-hidden="true"
-                    className="w-2 h-2 rounded-full bg-[#0A0A0A]/25 group-hover:bg-[#0A0A0A] group-hover:scale-125 transition-all duration-300 shrink-0"
-                  />
+                  <div className="aspect-[4/3] w-full overflow-hidden bg-[#F5F5F5] border-b border-[#E5E5E5]">
+                    <SafeImage
+                      src={image}
+                      alt={imageAlt}
+                      fallbackTitle={category}
+                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                    />
+                  </div>
+                  <div className="p-5 sm:p-6 flex items-center justify-between gap-3 flex-1">
+                    <h3 className="text-lg sm:text-xl font-semibold tracking-[-0.03em] leading-snug text-[#0A0A0A]">
+                      {category}
+                    </h3>
+                    <ArrowRight
+                      className="w-4 h-4 text-[#737373] group-hover:text-[#0A0A0A] group-hover:translate-x-0.5 transition-all duration-200 shrink-0"
+                      strokeWidth={1.5}
+                      aria-hidden="true"
+                    />
+                  </div>
                 </button>
               </motion.div>
             ))}
+          </div>
+
+          <div className="flex sm:hidden items-center justify-between mt-5">
+            <div className="flex items-center gap-1.5" role="tablist" aria-label="Category slides">
+              {CATEGORY_SHOWCASE.map(({ category }, index) => {
+                const isActive = activeCategorySlide === index;
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    aria-label={`Show ${category}`}
+                    aria-selected={isActive}
+                    onClick={() => scrollToCategorySlide(index)}
+                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                      isActive
+                        ? 'w-6 bg-[#0A0A0A]'
+                        : 'w-1.5 bg-[#0A0A0A]/25 hover:bg-[#0A0A0A]/50'
+                    }`}
+                  />
+                );
+              })}
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                aria-label="Previous category"
+                onClick={() => scrollToCategorySlide(activeCategorySlide - 1)}
+                disabled={activeCategorySlide === 0}
+                className="w-9 h-9 rounded-full bg-white border border-[#E5E5E5] hover:border-[#0A0A0A] flex items-center justify-center text-[#0A0A0A] disabled:opacity-35 transition-colors cursor-pointer disabled:cursor-not-allowed"
+              >
+                <ChevronLeft className="w-4 h-4" strokeWidth={1.5} />
+              </button>
+              <button
+                type="button"
+                aria-label="Next category"
+                onClick={() => scrollToCategorySlide(activeCategorySlide + 1)}
+                disabled={activeCategorySlide === CATEGORY_SHOWCASE.length - 1}
+                className="w-9 h-9 rounded-full bg-white border border-[#E5E5E5] hover:border-[#0A0A0A] flex items-center justify-center text-[#0A0A0A] disabled:opacity-35 transition-colors cursor-pointer disabled:cursor-not-allowed"
+              >
+                <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -295,45 +382,37 @@ export function HeroSection({
       <section className="bg-white py-16 sm:py-24 border-b border-[#E5E5E5]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
           <FadeIn>
-            <div className="max-w-2xl mb-12">
-              <p className="text-sm font-medium text-[#737373] mb-2">
-                Craftsmanship Standards
-              </p>
-              <h2 className="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#0A0A0A] [text-wrap:balance]">
+            <div className="max-w-4xl mb-14 sm:mb-20">
+              <h2 className="text-[38px] sm:text-[60px] lg:text-[74px] font-normal uppercase leading-[0.98] tracking-[-0.03em] text-[#0A0A0A] [text-wrap:balance]">
                 Why Our Quality Stands Out on Every Page
               </h2>
-              <p className="mt-3 text-base text-[#737373] leading-relaxed">
-                Great books feel effortless in a reader&apos;s hands. We focus on the details that shape how your edition looks, opens, and lasts.
-              </p>
             </div>
           </FadeIn>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 lg:gap-x-14 gap-y-12 sm:gap-y-14">
             {QUALITY_PILLARS.map(({ title, description }, index) => (
               <motion.div
                 key={title}
-                initial={{ opacity: 0, y: 24, scale: 0.97, filter: 'blur(10px)' }}
-                whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-                viewport={{ once: true, amount: 0.08 }}
+                initial={{ opacity: 0, y: 20, filter: 'blur(8px)' }}
+                whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                viewport={{ once: true, amount: 0.1 }}
                 transition={{
-                  duration: 0.8,
+                  duration: 0.78,
                   delay: index * 0.05,
                   ease: [0.19, 1, 0.22, 1],
                 }}
-                whileHover={{
-                  y: -5,
-                  transition: { type: 'spring', stiffness: 280, damping: 22 },
-                }}
-                className="group relative h-full bg-[#FAFAFA] hover:bg-white border border-[#E5E5E5] hover:border-[#0A0A0A] rounded-[20px] p-7 overflow-hidden transition-colors duration-300 will-change-[transform,opacity,filter]"
+                className="will-change-[transform,opacity,filter]"
               >
-                <span
-                  aria-hidden="true"
-                  className="absolute top-0 left-0 right-0 h-[2px] bg-[#0A0A0A] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"
-                />
-                <h3 className="text-xl sm:text-[22px] font-semibold leading-snug tracking-[-0.03em] text-[#0A0A0A] transition-transform duration-300 group-hover:translate-x-0.5">
-                  {title}
-                </h3>
-                <p className="mt-2.5 text-sm text-[#737373] leading-relaxed">
+                <div className="flex items-start gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="w-2 h-2 bg-[#0A0A0A] shrink-0 mt-[0.42em]"
+                  />
+                  <h3 className="text-base sm:text-[18px] font-medium uppercase leading-[1.2] tracking-[-0.01em] text-[#0A0A0A]">
+                    {title}
+                  </h3>
+                </div>
+                <p className="mt-4 pl-5 text-sm sm:text-[15px] text-[#525252] leading-[1.55]">
                   {description}
                 </p>
               </motion.div>
