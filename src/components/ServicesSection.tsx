@@ -15,7 +15,7 @@ export function ServicesSection({ onContactClick }: ServicesSectionProps) {
     <section id="services" className="bg-white">
       {/* Page Hero Title */}
       <div className="bg-white pt-10 pb-6 sm:pt-16 sm:pb-10">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 text-center">
           <motion.h1
             initial={{ opacity: 0, y: 22, filter: 'blur(16px)' }}
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
@@ -27,11 +27,11 @@ export function ServicesSection({ onContactClick }: ServicesSectionProps) {
         </div>
       </div>
 
-      {/* Alternating Light / Dark Category Sections with Smooth Gradient Fade Transitions */}
+      {/* Alternating White / Grey Category Sections with Smooth Gradient Transitions */}
       <div>
         {SERVICE_CATEGORIES.map((category, categoryIndex) => {
-          const isDark = categoryIndex % 2 === 1;
-          const nextIsDark = (categoryIndex + 1) % 2 === 1;
+          const isGrey = categoryIndex % 2 === 1;
+          const nextIsGrey = (categoryIndex + 1) % 2 === 1;
           const hasNext = categoryIndex < SERVICE_CATEGORIES.length - 1;
           const categoryServices = PRINT_SERVICES.filter(
             (service) => service.category === category
@@ -41,46 +41,27 @@ export function ServicesSection({ onContactClick }: ServicesSectionProps) {
             <Fragment key={category}>
               <div
                 className={`pt-8 pb-10 sm:pt-12 sm:pb-14 ${
-                  isDark ? 'bg-[#0A0A0A] text-white' : 'bg-white text-[#0A0A0A]'
-                }`}
+                  isGrey ? 'bg-[#F2F2F2]' : 'bg-white'
+                } text-[#0A0A0A]`}
               >
                 <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
                   <FadeIn>
                     <div
-                      className={`pb-5 sm:pb-6 mb-7 sm:mb-9 border-b flex flex-col sm:flex-row sm:items-end justify-between gap-3 ${
-                        isDark ? 'border-white/20' : 'border-[#E5E5E5]'
+                      className={`pb-5 sm:pb-6 mb-5 sm:mb-6 border-b flex flex-col sm:flex-row sm:items-end justify-between gap-3 ${
+                        isGrey ? 'border-[#D4D4D4]' : 'border-[#E5E5E5]'
                       }`}
                     >
-                      <div>
-                        <span
-                          className={`inline-flex items-center px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-[0.12em] border mb-3 ${
-                            isDark
-                              ? 'border-white/25 text-white/80 bg-white/5'
-                              : 'border-[#0A0A0A]/20 text-[#0A0A0A] bg-[#FAFAFA]'
-                          }`}
-                        >
-                          0{categoryIndex + 1} · Category
-                        </span>
-                        <h2
-                          className={`text-3xl sm:text-5xl lg:text-[56px] font-semibold tracking-[-0.04em] leading-[1.02] [text-wrap:balance] ${
-                            isDark ? 'text-white' : 'text-[#0A0A0A]'
-                          }`}
-                        >
-                          {category}
-                        </h2>
-                      </div>
+                      <h2 className="text-3xl sm:text-5xl lg:text-[56px] font-semibold tracking-[-0.04em] leading-[1.02] text-[#0A0A0A] [text-wrap:balance]">
+                        {category}
+                      </h2>
 
-                      <span
-                        className={`text-xs font-medium uppercase tracking-[0.08em] shrink-0 ${
-                          isDark ? 'text-white/55' : 'text-[#737373]'
-                        }`}
-                      >
+                      <span className="text-xs font-medium uppercase tracking-[0.08em] text-[#737373] shrink-0">
                         {categoryServices.length} Services
                       </span>
                     </div>
                   </FadeIn>
 
-                  <div className="space-y-4 sm:space-y-5">
+                  <div className="space-y-2 sm:space-y-2.5">
                     {categoryServices.map((service, itemIndex) => {
                       const imageOnRight = itemIndex % 2 === 0;
 
@@ -97,11 +78,7 @@ export function ServicesSection({ onContactClick }: ServicesSectionProps) {
                             delay: Math.min(itemIndex * 0.04, 0.16),
                             ease: SMOOTH_EASE,
                           }}
-                          className={`group w-full grid grid-cols-12 items-center gap-4 sm:gap-8 lg:gap-12 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 rounded-[16px] will-change-[transform,opacity,filter] ${
-                            isDark
-                              ? 'focus-visible:outline-white'
-                              : 'focus-visible:outline-[#0A0A0A]'
-                          }`}
+                          className="group w-full grid grid-cols-12 items-center gap-4 sm:gap-8 lg:gap-12 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A] rounded-[16px] will-change-[transform,opacity,filter]"
                         >
                           <div
                             className={`col-span-5 flex flex-col justify-center ${
@@ -111,14 +88,23 @@ export function ServicesSection({ onContactClick }: ServicesSectionProps) {
                             }`}
                           >
                             <h3
-                              className={`text-lg sm:text-3xl lg:text-4xl font-semibold tracking-[-0.03em] leading-[1.12] [text-wrap:balance] transition-transform duration-300 ${
+                              className={`text-lg sm:text-3xl lg:text-4xl font-semibold tracking-[-0.03em] leading-[1.12] text-[#0A0A0A] [text-wrap:balance] transition-transform duration-300 ${
                                 imageOnRight
                                   ? 'group-hover:translate-x-1.5'
                                   : 'group-hover:-translate-x-1.5'
-                              } ${isDark ? 'text-white' : 'text-[#0A0A0A]'}`}
+                              }`}
                             >
                               {service.title}
                             </h3>
+                            <p
+                              className={`mt-1 sm:mt-2 text-xs sm:text-base text-[#737373] leading-snug sm:leading-relaxed transition-transform duration-300 ${
+                                imageOnRight
+                                  ? 'group-hover:translate-x-1.5'
+                                  : 'group-hover:-translate-x-1.5'
+                              }`}
+                            >
+                              {service.shortDescription}
+                            </p>
                           </div>
 
                           <div
@@ -128,8 +114,8 @@ export function ServicesSection({ onContactClick }: ServicesSectionProps) {
                           >
                             <div
                               className={`aspect-[4/3] w-full rounded-[16px] sm:rounded-[20px] overflow-hidden border transition-colors duration-300 ${
-                                isDark
-                                  ? 'bg-[#141414] border-white/15 group-hover:border-white'
+                                isGrey
+                                  ? 'bg-white border-[#DCDCDC] group-hover:border-[#0A0A0A]'
                                   : 'bg-[#F5F5F5] border-[#E5E5E5] group-hover:border-[#0A0A0A]'
                               }`}
                             >
@@ -151,10 +137,10 @@ export function ServicesSection({ onContactClick }: ServicesSectionProps) {
               {hasNext && (
                 <div
                   aria-hidden="true"
-                  className={`h-16 sm:h-24 w-full pointer-events-none ${
-                    !isDark && nextIsDark
-                      ? 'bg-[linear-gradient(180deg,#FFFFFF_0%,#E5E5E5_26%,#737373_56%,#262626_80%,#0A0A0A_100%)]'
-                      : 'bg-[linear-gradient(180deg,#0A0A0A_0%,#262626_20%,#737373_44%,#E5E5E5_74%,#FFFFFF_100%)]'
+                  className={`h-14 sm:h-20 w-full pointer-events-none ${
+                    !isGrey && nextIsGrey
+                      ? 'bg-[linear-gradient(180deg,#FFFFFF_0%,#F8F8F8_48%,#F2F2F2_100%)]'
+                      : 'bg-[linear-gradient(180deg,#F2F2F2_0%,#F8F8F8_52%,#FFFFFF_100%)]'
                   }`}
                 />
               )}
