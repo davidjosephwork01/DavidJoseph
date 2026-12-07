@@ -44,7 +44,7 @@ export function ContactSection() {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start">
             <div className="md:col-span-5 min-w-0">
               <h2 className="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#0A0A0A] [text-wrap:balance]">
-                Speak Directly with Our Print Team
+                Contact
               </h2>
 
               <div className="mt-6 space-y-5 border-t border-[#E5E5E5] pt-5">
@@ -63,7 +63,7 @@ export function ContactSection() {
               </div>
             </div>
 
-            <div className="md:col-span-7 bg-[#FAFAFA] border border-[#E5E5E5] rounded-[16px] p-5 sm:p-7 min-w-0">
+            <div className="md:col-span-7 min-w-0">
               {sent ? (
                 <div className="bg-white border border-[#E5E5E5] rounded-[16px] p-6 sm:p-8">
                   <div className="flex items-start gap-3">
@@ -135,7 +135,7 @@ export function ContactSection() {
                     <input
                       id="contact-phone"
                       type="tel"
-                      placeholder="+1 (555) 000-0000"
+                      placeholder="+00 000 000 0000"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       className="w-full h-11 px-3.5 bg-white border border-[#E5E5E5] rounded-[12px] text-sm text-[#0A0A0A] focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
@@ -144,13 +144,13 @@ export function ContactSection() {
 
                   <div>
                     <label htmlFor="contact-message" className="block text-sm font-medium text-[#0A0A0A] mb-1.5">
-                      Project Details or Questions
+                      Details
                     </label>
                     <textarea
                       id="contact-message"
                       rows={4}
                       required
-                      placeholder="Tell us about your book title, notebook line, estimated quantity, or US delivery ZIP code..."
+                      placeholder="Message"
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       className="w-full p-3.5 bg-white border border-[#E5E5E5] rounded-[12px] text-sm text-[#0A0A0A] focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
