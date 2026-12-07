@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { BRAND_NAME, CONTACT_EMAIL, type PageId } from '../data/printingData';
 
@@ -40,9 +39,9 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
 
       const traveled = currentY - anchorScrollY;
 
-      if (currentY <= 12) {
+      if (currentY <= 10) {
         setIsCompact(false);
-      } else if (traveled >= 10 && currentY > 28) {
+      } else if (traveled >= 10 && currentY > 20) {
         setIsCompact(true);
       } else if (traveled <= -10) {
         setIsCompact(false);
@@ -82,10 +81,10 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
   return (
     <MotionConfig reducedMotion="never">
       {/* Desktop: Fixed black header that smoothly compacts on scroll down and expands on scroll up */}
-      <header className="hidden md:block fixed top-0 left-0 right-0 z-40 bg-[#0A0A0A] px-3">
+      <header className="hidden md:block fixed top-0 left-0 right-0 z-40 bg-[#0A0A0A] px-1.5">
         <motion.div
           initial={false}
-          animate={{ height: isCompact ? 38 : 64 }}
+          animate={{ height: isCompact ? 36 : 56 }}
           transition={{ duration: 0.46, ease: SMOOTH_EASE }}
           className="relative w-full flex items-center justify-center overflow-hidden"
         >
@@ -103,7 +102,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
               ease: SMOOTH_EASE,
             }}
             aria-hidden={true}
-            className="w-full h-12 bg-white border border-[#E5E5E5] rounded-[10px] pointer-events-none"
+            className="w-full h-12 bg-white border border-[#E5E5E5] rounded-[8px] pointer-events-none"
           />
 
           {/* Header interactive row: brand smoothly glides left <-> center while nav & CTA animate out/in */}
@@ -188,24 +187,24 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
           </div>
         </motion.div>
 
-        {/* Persistent inverted 12px corners below desktop black header */}
+        {/* Persistent inverted 10px corners below desktop black header */}
         <svg
-          width="12"
-          height="12"
-          viewBox="0 0 12 12"
+          width="10"
+          height="10"
+          viewBox="0 0 10 10"
           aria-hidden="true"
-          className="absolute top-full left-3 pointer-events-none block"
+          className="absolute top-full left-1.5 pointer-events-none block"
         >
-          <path d="M0 0 H12 A12 12 0 0 0 0 12 Z" fill="#0A0A0A" />
+          <path d="M0 0 H10 A10 10 0 0 0 0 10 Z" fill="#0A0A0A" />
         </svg>
         <svg
-          width="12"
-          height="12"
-          viewBox="0 0 12 12"
+          width="10"
+          height="10"
+          viewBox="0 0 10 10"
           aria-hidden="true"
-          className="absolute top-full right-3 pointer-events-none block"
+          className="absolute top-full right-1.5 pointer-events-none block"
         >
-          <path d="M0 0 H12 V12 A12 12 0 0 0 0 0 Z" fill="#0A0A0A" />
+          <path d="M0 0 H10 V10 A10 10 0 0 0 0 0 Z" fill="#0A0A0A" />
         </svg>
       </header>
 
@@ -288,7 +287,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
               </button>
             </div>
 
-            <nav aria-label="Mobile navigation" className="px-6 py-6 flex-1 flex flex-col justify-center gap-3.5">
+            <nav aria-label="Mobile navigation" className="px-6 py-8 flex-1 flex flex-col justify-center gap-5">
               {NAV_LINKS.map((link, index) => {
                 const isActive = activePage === link.page;
                 return (
@@ -303,12 +302,11 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
                       delay: 0.1 + index * 0.035,
                       ease: SMOOTH_EASE,
                     }}
-                    className={`text-left text-2xl font-semibold tracking-[-0.04em] transition-colors flex items-center justify-between py-1 cursor-pointer ${
-                      isActive ? 'text-white' : 'text-[#E5E5E5] hover:text-white'
+                    className={`text-left text-4xl leading-tight font-semibold tracking-[-0.04em] transition-colors py-1 cursor-pointer ${
+                      isActive ? 'text-white' : 'text-[#737373] hover:text-white'
                     }`}
                   >
-                    <span>{link.label}</span>
-                    <ArrowRight className="w-5 h-5 text-[#737373]" strokeWidth={1.5} aria-hidden="true" />
+                    {link.label}
                   </motion.button>
                 );
               })}

@@ -48,10 +48,10 @@ export default function App() {
       <div className="min-h-screen flex flex-col bg-[#0A0A0A] text-[#0A0A0A] overflow-x-clip">
         <Navbar activePage={activePage} onNavigate={navigateTo} />
 
-        <div className="hidden md:block h-[64px] bg-[#0A0A0A] shrink-0" aria-hidden="true" />
+        <div className="hidden md:block h-[56px] bg-[#0A0A0A] shrink-0" aria-hidden="true" />
 
-        <div className="flex-1 md:px-3">
-          <main className="bg-white rounded-t-[16px] md:rounded-[12px] overflow-hidden min-h-[72vh]">
+        <div className="flex-1 md:px-1.5">
+          <main className="bg-white rounded-t-[16px] md:rounded-[10px] overflow-hidden min-h-[72vh]">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activePage}
