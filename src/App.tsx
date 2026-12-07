@@ -11,7 +11,6 @@ import { ServicesSection } from './components/ServicesSection';
 import { WorksSection } from './components/WorksSection';
 import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
-import { SamplePackModal } from './components/SamplePackModal';
 import { Footer } from './components/Footer';
 import type { PageId } from './data/printingData';
 
@@ -24,7 +23,6 @@ function getHashPage(): PageId {
 
 export default function App() {
   const [activePage, setActivePage] = useState<PageId>('home');
-  const [isSampleModalOpen, setIsSampleModalOpen] = useState(false);
 
   useEffect(() => {
     if (window.location.hash && window.location.hash !== '#home') {
@@ -64,7 +62,6 @@ export default function App() {
               >
                 {activePage === 'home' && (
                   <HeroSection
-                    onSampleClick={() => setIsSampleModalOpen(true)}
                     onServicesClick={() => navigateTo('services')}
                     onContactClick={() => navigateTo('contact')}
                   />
@@ -89,11 +86,6 @@ export default function App() {
         </div>
 
         <Footer onNavigate={navigateTo} />
-
-        <SamplePackModal
-          isOpen={isSampleModalOpen}
-          onClose={() => setIsSampleModalOpen(false)}
-        />
       </div>
     </MotionConfig>
   );

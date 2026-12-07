@@ -1,40 +1,26 @@
 import { useState } from 'react';
-import { ChevronDown, ArrowRight } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { FAQ_ITEMS } from '../data/printingData';
 import { FadeIn } from './FadeIn';
 
-interface FaqSectionProps {
-  onContactClick: () => void;
-}
-
 const SMOOTH_EASE = [0.22, 1, 0.36, 1] as const;
 
-export function FaqSection({ onContactClick }: FaqSectionProps) {
-  const [openId, setOpenId] = useState<string>(FAQ_ITEMS[0].id);
+export function FaqSection() {
+  const [openId, setOpenId] = useState<string>('');
 
   const toggleItem = (id: string) => {
     setOpenId((current) => (current === id ? '' : id));
   };
 
   return (
-    <section id="faq" className="bg-white py-16 sm:py-24 border-b border-[#E5E5E5]">
+    <section id="faq" className="bg-white py-16 sm:py-24">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <FadeIn>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-            <div className="max-w-2xl">
-              <h2 className="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#0A0A0A]">
-                FAQ
-              </h2>
-            </div>
-            <button
-              type="button"
-              onClick={onContactClick}
-              className="inline-flex items-center justify-center gap-2.5 h-9 px-11 text-sm font-medium text-white bg-[#0A0A0A] hover:bg-[#0A0A0A]/85 rounded-full transition-colors whitespace-nowrap shrink-0 self-start md:self-auto cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
-            >
-              <span>Contact Us</span>
-              <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-            </button>
+          <div className="mb-10 sm:mb-12">
+            <h2 className="text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-[-0.04em] leading-none text-[#0A0A0A]">
+              FAQ
+            </h2>
           </div>
         </FadeIn>
 

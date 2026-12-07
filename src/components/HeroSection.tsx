@@ -1,4 +1,4 @@
-import { ArrowRight, PackageCheck } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { IMAGES, SERVICE_CATEGORIES } from '../data/printingData';
 import { SafeImage } from './SafeImage';
@@ -7,7 +7,6 @@ import { ProcessSection } from './ProcessSection';
 import { FaqSection } from './FaqSection';
 
 interface HeroSectionProps {
-  onSampleClick: () => void;
   onServicesClick: () => void;
   onContactClick: () => void;
 }
@@ -100,7 +99,6 @@ const QUALITY_PILLARS = [
 ];
 
 export function HeroSection({
-  onSampleClick,
   onServicesClick,
   onContactClick,
 }: HeroSectionProps) {
@@ -348,44 +346,7 @@ export function HeroSection({
       <ProcessSection onContactClick={onContactClick} />
 
       {/* 6. FAQ */}
-      <FaqSection onContactClick={onContactClick} />
-
-      {/* 7. Final CTA banner */}
-      <section className="bg-[#FAFAFA] py-16 sm:py-24">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-          <FadeIn>
-            <div className="bg-[#0A0A0A] text-white rounded-[24px] p-8 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-              <div className="max-w-xl">
-                <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.04em] text-white [text-wrap:balance]">
-                  Ready to print your book?
-                </h2>
-                <p className="mt-3 text-base text-white/75 leading-relaxed">
-                  Request a physical Sample Pack to inspect paper stocks and bindings in person, or contact our team for a free file check and itemized quote.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 shrink-0">
-                <button
-                  type="button"
-                  onClick={onSampleClick}
-                  className="inline-flex items-center justify-center gap-2 h-11 px-6 text-sm font-medium text-[#0A0A0A] bg-white hover:bg-white/90 rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  <PackageCheck className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-                  <span>Order a Sample Pack</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={onContactClick}
-                  className="inline-flex items-center justify-center gap-2 h-11 px-6 text-sm font-medium text-white bg-transparent hover:bg-white/10 border border-white/30 rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  <span>Contact Us</span>
-                  <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-          </FadeIn>
-        </div>
-      </section>
+      <FaqSection />
     </div>
   );
 }
