@@ -287,7 +287,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
               </button>
             </div>
 
-            <nav aria-label="Mobile navigation" className="px-6 py-8 flex-1 flex flex-col justify-center gap-5">
+            <nav aria-label="Mobile navigation" className="px-6 pt-8 pb-6 flex-1 flex flex-col justify-start gap-5">
               {NAV_LINKS.map((link, index) => {
                 const isActive = activePage === link.page;
                 return (
