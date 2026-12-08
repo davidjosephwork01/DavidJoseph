@@ -183,48 +183,35 @@ export function HeroSection({
           </div>
 
           {/* 2. Quality cards */}
-          <div className="mt-14 sm:mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {QUALITY_PROMISES.map(({ spec, title, description }, index) => (
+          <div className="mt-14 sm:mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            {QUALITY_PROMISES.map(({ title }, index) => (
               <motion.div
                 key={title}
-                initial={{ opacity: 0, y: 28, scale: 0.96, filter: 'blur(12px)' }}
+                initial={{ opacity: 0, y: 24, scale: 0.96, filter: 'blur(12px)' }}
                 whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
                 viewport={{ once: true, amount: 0.1 }}
                 transition={{
-                  duration: 0.85,
-                  delay: index * 0.08,
+                  duration: 0.82,
+                  delay: index * 0.07,
                   ease: [0.19, 1, 0.22, 1],
                 }}
                 whileHover={{
-                  y: -6,
+                  y: -4,
                   transition: { type: 'spring', stiffness: 280, damping: 22 },
                 }}
-                whileTap={{ scale: 0.99 }}
-                className="group relative h-full bg-[#FAFAFA] hover:bg-white border border-[#E5E5E5] hover:border-[#0A0A0A] rounded-[20px] p-7 sm:p-8 flex flex-col justify-between overflow-hidden transition-colors duration-300 will-change-[transform,opacity,filter]"
+                className="group relative bg-[#FAFAFA] hover:bg-white border border-[#E5E5E5] hover:border-[#0A0A0A] rounded-[18px] px-6 py-6 sm:px-7 sm:py-7 min-h-[100px] flex items-center justify-between gap-4 overflow-hidden transition-colors duration-300 will-change-[transform,opacity,filter]"
               >
                 <span
                   aria-hidden="true"
                   className="absolute top-0 left-0 right-0 h-[2px] bg-[#0A0A0A] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"
                 />
-
-                <div>
-                  <h2 className="text-xl sm:text-[22px] font-semibold leading-snug tracking-[-0.03em] text-[#0A0A0A] transition-transform duration-300 group-hover:translate-x-0.5">
-                    {title}
-                  </h2>
-                  <p className="mt-3 text-sm text-[#737373] leading-relaxed">
-                    {description}
-                  </p>
-                </div>
-
-                <div className="mt-7 pt-4 border-t border-[#E5E5E5]/80 flex items-center justify-between gap-3">
-                  <span className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#737373] group-hover:text-[#0A0A0A] transition-colors duration-300">
-                    {spec}
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="w-4 group-hover:w-8 h-[1.5px] bg-[#0A0A0A]/25 group-hover:bg-[#0A0A0A] rounded-full transition-all duration-300"
-                  />
-                </div>
+                <h2 className="text-lg sm:text-[21px] font-semibold leading-snug tracking-[-0.03em] text-[#0A0A0A] transition-transform duration-300 group-hover:translate-x-0.5">
+                  {title}
+                </h2>
+                <span
+                  aria-hidden="true"
+                  className="w-4 group-hover:w-8 h-[1.5px] bg-[#0A0A0A]/25 group-hover:bg-[#0A0A0A] rounded-full transition-all duration-300 shrink-0"
+                />
               </motion.div>
             ))}
           </div>
