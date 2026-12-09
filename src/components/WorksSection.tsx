@@ -30,11 +30,10 @@ function WorkCard({ work, index, total, onContactClick }: WorkCardProps) {
     mass: 0.25,
   });
 
-  // Strong, clear upward glide inside the clipped rounded frame + 3D depth tilt on scroll
+  // Strong, clear upward glide inside the clipped sharp frame + 3D depth tilt on scroll
   const imageY = useTransform(smoothProgress, [0, 1], ['13%', '-13%']);
   const imageScale = useTransform(smoothProgress, [0, 0.5, 1], [1.08, 1.02, 1.08]);
-  const frameRotateX = useTransform(smoothProgress, [0, 0.5, 1], [9, 0, -7]);
-  const frameScale = useTransform(smoothProgress, [0, 0.5, 1], [0.95, 1, 0.96]);
+  const frameRotateX = useTransform(smoothProgress, [0, 0.5, 1], [6, 0, -5]);
 
   const isLeftColumn = index % 2 === 0;
   const isLastRow =
@@ -43,7 +42,7 @@ function WorkCard({ work, index, total, onContactClick }: WorkCardProps) {
   return (
     <article
       ref={cardRef}
-      className={`p-5 sm:p-8 lg:p-10 border-[#D4D4D4] border-dashed ${
+      className={`border-[#D4D4D4] border-dashed ${
         isLeftColumn ? 'md:border-r' : ''
       } ${!isLastRow ? 'border-b' : ''}`}
     >
@@ -51,9 +50,8 @@ function WorkCard({ work, index, total, onContactClick }: WorkCardProps) {
         <motion.div
           style={{
             rotateX: frameRotateX,
-            scale: frameScale,
           }}
-          className="group relative aspect-[16/10] w-full overflow-hidden rounded-[20px] sm:rounded-[24px] bg-[#F5F5F5] border border-[#E5E5E5] shadow-[0_18px_40px_-20px_rgba(10,10,10,0.22)] will-change-transform"
+          className="group relative aspect-[16/10] w-full overflow-hidden rounded-none bg-[#F5F5F5] border-b border-[#E5E5E5] will-change-transform"
         >
           <motion.div
             style={{
@@ -81,7 +79,7 @@ function WorkCard({ work, index, total, onContactClick }: WorkCardProps) {
           delay: (index % 2) * 0.06,
           ease: SMOOTH_EASE,
         }}
-        className="mt-6 sm:mt-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-start"
+        className="px-5 py-6 sm:px-8 sm:py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-start"
       >
         <div className="sm:col-span-5">
           <h2 className="text-lg sm:text-[21px] font-medium tracking-[-0.025em] leading-[1.25] text-[#0A0A0A] [text-wrap:balance]">
@@ -123,9 +121,9 @@ export function WorksSection({ onContactClick }: WorksSectionProps) {
         </div>
       </div>
 
-      {/* 2-Column Editorial Grid with 3D Scroll-Parallax Rounded Images */}
-      <div className="max-w-[1400px] mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2">
+      {/* 2-Column Editorial Grid with Flush Sharp 3D Scroll-Parallax Images */}
+      <div className="w-full">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
           {OUR_WORKS.map((work, index) => (
             <WorkCard
               key={work.id}
