@@ -82,7 +82,7 @@ export function HeroSection({
     if (!container) return;
     const firstCard = container.firstElementChild as HTMLElement | null;
     if (!firstCard) return;
-    const cardStep = firstCard.offsetWidth + 16;
+    const cardStep = firstCard.offsetWidth;
     if (cardStep <= 0) return;
     const nextIndex = Math.round(container.scrollLeft / cardStep);
     setActiveCategorySlide(
@@ -166,52 +166,48 @@ export function HeroSection({
                 <span>Explore Services</span>
               </button>
             </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20, scale: 0.985, filter: 'blur(12px)' }}
-              animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-              transition={{ duration: 0.95, delay: 0.78, ease: smoothEase }}
-              className="mt-12 sm:mt-16 w-full rounded-[24px] overflow-hidden border border-[#E5E5E5] bg-[#FAFAFA] aspect-[16/9] max-h-[480px] will-change-[transform,opacity,filter]"
-            >
-              <SafeImage
-                src={IMAGES.hero}
-                alt="Finished hardcover books, paperbacks, and custom notebooks on a print studio workbench"
-                fallbackTitle="Book & Custom Notebook Print Collection"
-                className="w-full h-full object-cover"
-              />
-            </motion.div>
           </div>
+        </div>
 
-          {/* 2. Quality cards */}
-          <div className="mt-14 sm:mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <motion.div
+          initial={{ opacity: 0, y: 20, scale: 0.99, filter: 'blur(12px)' }}
+          animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+          transition={{ duration: 0.95, delay: 0.78, ease: smoothEase }}
+          className="mt-12 sm:mt-16 w-full overflow-hidden border-y border-[#E5E5E5] bg-[#FAFAFA] aspect-[16/9] max-h-[540px] will-change-[transform,opacity,filter]"
+        >
+          <SafeImage
+            src={IMAGES.hero}
+            alt="Finished hardcover books, paperbacks, and custom notebooks on a print studio workbench"
+            fallbackTitle="Book & Custom Notebook Print Collection"
+            className="w-full h-full object-cover"
+          />
+        </motion.div>
+
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+          {/* 2. Quality points */}
+          <div className="mt-14 sm:mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 lg:gap-x-14 gap-y-8 sm:gap-y-10">
             {QUALITY_PROMISES.map(({ title }, index) => (
               <motion.div
                 key={title}
-                initial={{ opacity: 0, y: 24, scale: 0.96, filter: 'blur(12px)' }}
-                whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+                initial={{ opacity: 0, y: 20, filter: 'blur(8px)' }}
+                whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 viewport={{ once: true, amount: 0.1 }}
                 transition={{
-                  duration: 0.82,
-                  delay: index * 0.07,
+                  duration: 0.78,
+                  delay: index * 0.05,
                   ease: [0.19, 1, 0.22, 1],
                 }}
-                whileHover={{
-                  y: -4,
-                  transition: { type: 'spring', stiffness: 280, damping: 22 },
-                }}
-                className="group relative bg-[#FAFAFA] hover:bg-white border border-[#E5E5E5] hover:border-[#0A0A0A] rounded-[18px] px-6 py-6 sm:px-7 sm:py-7 min-h-[100px] flex items-center justify-between gap-4 overflow-hidden transition-colors duration-300 will-change-[transform,opacity,filter]"
+                className="will-change-[transform,opacity,filter]"
               >
-                <span
-                  aria-hidden="true"
-                  className="absolute top-0 left-0 right-0 h-[2px] bg-[#0A0A0A] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"
-                />
-                <h2 className="text-lg sm:text-[21px] font-semibold leading-snug tracking-[-0.03em] text-[#0A0A0A] transition-transform duration-300 group-hover:translate-x-0.5">
-                  {title}
-                </h2>
-                <span
-                  aria-hidden="true"
-                  className="w-4 group-hover:w-8 h-[1.5px] bg-[#0A0A0A]/25 group-hover:bg-[#0A0A0A] rounded-full transition-all duration-300 shrink-0"
-                />
+                <div className="flex items-start gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="w-2 h-2 bg-[#0A0A0A] shrink-0 mt-[0.42em]"
+                  />
+                  <h2 className="text-base sm:text-[18px] font-medium uppercase leading-[1.2] tracking-[-0.01em] text-[#0A0A0A]">
+                    {title}
+                  </h2>
+                </div>
               </motion.div>
             ))}
           </div>
@@ -243,31 +239,29 @@ export function HeroSection({
           <div
             ref={categoryCarouselRef}
             onScroll={handleCategoryScroll}
-            className="flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-4 px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6"
+            className="flex overflow-x-auto snap-x snap-mandatory gap-0 -mx-4 px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-0 sm:border-t sm:border-l sm:border-[#E5E5E5]"
           >
             {CATEGORY_SHOWCASE.map(({ category, image, imageAlt }, index) => (
               <motion.div
                 key={category}
-                initial={{ opacity: 0, y: 20, scale: 0.97, filter: 'blur(10px)' }}
-                whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+                initial={{ opacity: 0, y: 20, filter: 'blur(10px)' }}
+                whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 viewport={{ once: true, amount: 0.1 }}
                 transition={{
                   duration: 0.78,
                   delay: index * 0.06,
                   ease: [0.19, 1, 0.22, 1],
                 }}
-                whileHover={{
-                  y: -4,
-                  transition: { type: 'spring', stiffness: 280, damping: 22 },
-                }}
-                className="shrink-0 w-[78%] snap-center sm:w-auto sm:shrink"
+                className="shrink-0 w-[76%] snap-start sm:w-auto sm:shrink"
               >
                 <button
                   type="button"
                   onClick={onServicesClick}
-                  className="group relative w-full h-full text-left bg-white border border-[#E5E5E5] hover:border-[#0A0A0A] rounded-[20px] overflow-hidden transition-colors duration-200 cursor-pointer flex flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
+                  className={`group relative w-full h-full text-left bg-white hover:bg-[#FAFAFA] border-t border-b border-r border-[#E5E5E5] ${
+                    index === 0 ? 'border-l sm:border-l-0' : ''
+                  } sm:border-t-0 rounded-none overflow-hidden transition-colors duration-200 cursor-pointer flex flex-col focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0A0A0A]`}
                 >
-                  <div className="aspect-[4/3] w-full overflow-hidden bg-[#F5F5F5] border-b border-[#E5E5E5]">
+                  <div className="aspect-[3/4] w-full overflow-hidden bg-[#F5F5F5] border-b border-[#E5E5E5]">
                     <SafeImage
                       src={image}
                       alt={imageAlt}

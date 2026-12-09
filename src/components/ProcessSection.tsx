@@ -34,17 +34,15 @@ export function ProcessSection({ onContactClick }: ProcessSectionProps) {
           </div>
         </FadeIn>
 
-        <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+        <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-0 border-t border-l border-[#E5E5E5]">
           {PROCESS_STEPS.map((step, index) => (
             <li key={step.stepNumber} className="flex">
               <FadeIn delay={index * 0.06} className="w-full">
-                <div className="h-full bg-[#FAFAFA] border border-[#E5E5E5] rounded-[16px] p-6 flex flex-col justify-between">
+                <div className="h-full bg-[#FAFAFA] hover:bg-white border-r border-b border-[#E5E5E5] rounded-none p-6 sm:p-7 flex flex-col justify-between transition-colors duration-200">
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-4">
-                      <span className="text-xs font-medium text-white bg-[#0A0A0A] px-2.5 py-1 rounded-full tabular-nums">
-                        {step.stepNumber}
-                      </span>
-                    </div>
+                    <span className="block mb-5 text-sm font-semibold tracking-[0.06em] text-[#0A0A0A] tabular-nums">
+                      {step.stepNumber}
+                    </span>
                     <h3 className="text-base font-semibold tracking-[-0.02em] text-[#0A0A0A]">
                       {step.title}
                     </h3>
