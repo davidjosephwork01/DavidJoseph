@@ -4,6 +4,7 @@ import {
   Mail,
   CheckCircle2,
   ArrowRight,
+  Loader2,
 } from 'lucide-react';
 import { CONTACT_EMAIL } from '../data/printingData';
 import { FadeIn } from './FadeIn';
@@ -14,9 +15,10 @@ export function ContactSection() {
   const [phone, setPhone] = useState('');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
-  const [sent, setSent] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [deliveryState, setDeliveryState] = useState<'idle' | 'sent' | 'mailto_fallback'>('idle');
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError('');
 
@@ -30,11 +32,65 @@ export function ContactSection() {
       return;
     }
     if (!message.trim()) {
-      setError('Please share a brief note about your book or notebook project.');
+      setError('Please share a brief note about your print project.');
       return;
     }
 
-    setSent(true);
+    setIsSubmitting(true);
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          message: message.trim(),
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data?.ok) {
+        setError(data?.error || 'Unable to send your message right now. Please try again.');
+        return;
+      }
+
+      if (data.delivered) {
+        setDeliveryState('sent');
+      } else {
+        setDeliveryState('mailto_fallback');
+      }
+    } catch {
+      setError('Connection issue while sending your message. Please try again or email directly.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const mailtoHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+    `Print Inquiry from ${name.trim() || 'Website Visitor'}`
+  )}&body=${encodeURIComponent(
+    [
+      `Name: ${name.trim()}`,
+      `Email: ${email.trim()}`,
+      phone.trim() ? `Phone: ${phone.trim()}` : null,
+      '',
+      message.trim(),
+    ]
+      .filter((line): line is string => line !== null)
+      .join('\n')
+  )}`;
+
+  const resetForm = () => {
+    setDeliveryState('idle');
+    setName('');
+    setEmail('');
+    setPhone('');
+    setMessage('');
+    setError('');
   };
 
   return (
@@ -68,7 +124,7 @@ export function ContactSection() {
 
           <div className="md:col-span-7 min-w-0">
             <FadeIn delay={0.1}>
-              {sent ? (
+              {deliveryState === 'sent' ? (
                 <div className="bg-white border border-[#E5E5E5] rounded-[16px] p-6 sm:p-8">
                   <div className="flex items-start gap-3">
                     <CheckCircle2 className="w-6 h-6 text-[#0A0A0A] shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
@@ -77,22 +133,48 @@ export function ContactSection() {
                         Message Sent
                       </h2>
                       <p className="mt-2 text-sm text-[#737373] leading-relaxed">
-                        Thank you, <span className="font-medium text-[#0A0A0A]">{name}</span>. Our print team has received your inquiry and will respond to{' '}
+                        Thank you, <span className="font-medium text-[#0A0A0A]">{name}</span>. Your message has been emailed to{' '}
+                        <span className="font-medium text-[#0A0A0A] break-all">{CONTACT_EMAIL}</span>, and our print team will reply to{' '}
                         <span className="font-medium text-[#0A0A0A] break-all">{email}</span>.
                       </p>
                       <button
                         type="button"
-                        onClick={() => {
-                          setSent(false);
-                          setName('');
-                          setEmail('');
-                          setPhone('');
-                          setMessage('');
-                        }}
+                        onClick={resetForm}
                         className="mt-6 inline-flex items-center justify-center h-11 px-6 text-sm font-medium text-white bg-[#0A0A0A] hover:bg-[#0A0A0A]/85 rounded-full transition-colors cursor-pointer"
                       >
                         Send Another Message
                       </button>
+                    </div>
+                  </div>
+                </div>
+              ) : deliveryState === 'mailto_fallback' ? (
+                <div className="bg-white border border-[#E5E5E5] rounded-[16px] p-6 sm:p-8">
+                  <div className="flex items-start gap-3">
+                    <Mail className="w-6 h-6 text-[#0A0A0A] shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
+                    <div>
+                      <h2 className="text-xl font-semibold tracking-[-0.02em] text-[#0A0A0A]">
+                        Complete Sending via Email
+                      </h2>
+                      <p className="mt-2 text-sm text-[#737373] leading-relaxed">
+                        Direct server mail delivery requires SMTP or Resend credentials in your server secrets. You can send your pre-filled inquiry directly to{' '}
+                        <span className="font-medium text-[#0A0A0A] break-all">{CONTACT_EMAIL}</span> below:
+                      </p>
+                      <div className="mt-6 flex flex-wrap items-center gap-3">
+                        <a
+                          href={mailtoHref}
+                          className="inline-flex items-center justify-center gap-2 h-11 px-6 text-sm font-medium text-white bg-[#0A0A0A] hover:bg-[#0A0A0A]/85 rounded-full transition-colors whitespace-nowrap"
+                        >
+                          <span>Open in Email App</span>
+                          <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                        </a>
+                        <button
+                          type="button"
+                          onClick={resetForm}
+                          className="inline-flex items-center justify-center h-11 px-6 text-sm font-medium text-[#0A0A0A] bg-[#F5F5F5] hover:bg-[#E5E5E5] rounded-full transition-colors cursor-pointer"
+                        >
+                          Edit Message
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -174,10 +256,20 @@ export function ContactSection() {
                   <div>
                     <button
                       type="submit"
-                      className="inline-flex items-center justify-center gap-2 h-11 px-6 text-sm font-medium text-white bg-[#0A0A0A] hover:bg-[#0A0A0A]/85 rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      disabled={isSubmitting}
+                      className="inline-flex items-center justify-center gap-2 h-11 px-6 text-sm font-medium text-white bg-[#0A0A0A] hover:bg-[#0A0A0A]/85 disabled:opacity-60 rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:cursor-not-allowed"
                     >
-                      <span>Send Message</span>
-                      <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                      {isSubmitting ? (
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin" strokeWidth={1.5} aria-hidden="true" />
+                          <span>Sending...</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>Send Message</span>
+                          <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                        </>
+                      )}
                     </button>
                   </div>
                 </form>

@@ -101,7 +101,7 @@ export function Footer({ onNavigate }: FooterProps) {
         <FadeIn delay={0.14}>
           <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#737373]">
             <p>
-              &copy; {new Date().getFullYear()} {BRAND_NAME}. All rights reserved.
+              &copy; {BRAND_NAME}. All rights reserved.
             </p>
             <p>
               Book &amp; Custom Notebook Printing · Worldwide Delivery

@@ -12,19 +12,21 @@ export type ServiceIconKey =
   | 'diary'
   | 'idCards'
   | 'visitingCards'
-  | 'worksheets';
+  | 'worksheets'
+  | 'pens'
+  | 'panaflex';
 
 export type ServiceCategory =
   | 'Books & Publications'
   | 'Education & Worksheets'
-  | 'Notebooks, Diaries & Calendars'
-  | 'Cards & Print Identity';
+  | 'Notebooks, Diaries, Pens & Calendars'
+  | 'Cards, Panaflex & Print Identity';
 
 export const SERVICE_CATEGORIES: ServiceCategory[] = [
   'Books & Publications',
   'Education & Worksheets',
-  'Notebooks, Diaries & Calendars',
-  'Cards & Print Identity',
+  'Notebooks, Diaries, Pens & Calendars',
+  'Cards, Panaflex & Print Identity',
 ];
 
 export interface CategoryCardInfo {
@@ -90,7 +92,7 @@ export const PAGE_DIRECTORY: { id: PageId; label: string; summary: string }[] = 
 ];
 
 export const BRAND_NAME = 'David.work';
-export const CONTACT_EMAIL = 'contact@example.com';
+export const CONTACT_EMAIL = 'davidjoseph.work01@gmail.com';
 
 export const IMAGES = {
   hero: '/src/assets/images/hero_book_printing_1796468220863.jpg',
@@ -108,9 +110,11 @@ export const IMAGES = {
   storybook: '/src/assets/images/service_storybook_1796637557935.jpg',
   customCalendars: '/src/assets/images/service_custom_calendars_1796640405527.jpg',
   customDiary: '/src/assets/images/service_custom_diary_1796640405588.jpg',
-  customIdCards: '/src/assets/images/service_custom_id_cards_1796640405649.jpg',
+  customIdCards: '/src/assets/images/service_id_cards_ribbons_1796814624943.jpg',
   customVisitingCards: '/src/assets/images/service_custom_visiting_cards_1796640405407.jpg',
   schoolWorksheets: '/src/assets/images/service_school_worksheets_1796640405429.jpg',
+  customPens: '/src/assets/images/service_custom_pens_1796814623727.jpg',
+  panaflex: '/src/assets/images/service_panaflex_1796814623917.jpg',
 } as const;
 
 export const CATEGORY_SHOWCASE: CategoryCardInfo[] = [
@@ -125,14 +129,14 @@ export const CATEGORY_SHOWCASE: CategoryCardInfo[] = [
     imageAlt: 'Printed educational textbooks, study workbooks, and school worksheets',
   },
   {
-    category: 'Notebooks, Diaries & Calendars',
+    category: 'Notebooks, Diaries, Pens & Calendars',
     image: IMAGES.customDiary,
-    imageAlt: 'Custom hardcover diaries, Wire-O notebooks, and printed calendars',
+    imageAlt: 'Custom hardcover diaries, pens, Wire-O notebooks, and printed calendars',
   },
   {
-    category: 'Cards & Print Identity',
+    category: 'Cards, Panaflex & Print Identity',
     image: IMAGES.customVisitingCards,
-    imageAlt: 'Stacked thick matte cotton custom visiting cards and printed ID cards',
+    imageAlt: 'Custom visiting cards, ID cards with ribbons, and printed panaflex banners',
   },
 ];
 
@@ -275,7 +279,7 @@ export const PRINT_SERVICES: PrintService[] = [
   {
     id: 'notebooks',
     number: '10',
-    category: 'Notebooks, Diaries & Calendars',
+    category: 'Notebooks, Diaries, Pens & Calendars',
     title: 'Notebooks',
     shortDescription: 'Lay-flat Wire-O, spiral & stitched.',
     subtitle: 'Lay-flat Wire-O, spiral, and stitched notebooks crafted for stationery brands and corporate teams.',
@@ -290,10 +294,10 @@ export const PRINT_SERVICES: PrintService[] = [
   {
     id: 'custom-diary',
     number: '11',
-    category: 'Notebooks, Diaries & Calendars',
-    title: 'Custom Diary',
-    shortDescription: 'Hardcover planners with ribbon markers.',
-    subtitle: 'Custom hardcover and linen diaries with dated or undated layouts, ribbon bookmarks, and foil covers.',
+    category: 'Notebooks, Diaries, Pens & Calendars',
+    title: 'Custom Diary & Pen Sets',
+    shortDescription: 'Hardcover planners paired with custom pens.',
+    subtitle: 'Custom hardcover and linen diaries paired with optional matching branded custom pens, ribbon bookmarks, and foil covers.',
     iconKey: 'diary',
     bindingType: 'Custom Journal (Smyth-Sewn)',
     sizes: 'A5, B5, or custom planner dimensions',
@@ -303,9 +307,24 @@ export const PRINT_SERVICES: PrintService[] = [
     imageAlt: 'Custom linen hardcover daily diaries with woven ribbon bookmarks',
   },
   {
-    id: 'custom-calendars',
+    id: 'custom-pen',
     number: '12',
-    category: 'Notebooks, Diaries & Calendars',
+    category: 'Notebooks, Diaries, Pens & Calendars',
+    title: 'Custom Pen',
+    shortDescription: 'Engraved metal & matte branded pens.',
+    subtitle: 'Custom printed and laser-engraved metal or matte promotional pens tailored for corporate gifts and stationery sets.',
+    iconKey: 'pens',
+    bindingType: 'Custom Journal (Smyth-Sewn)',
+    sizes: 'Standard executive click and twist pen barrels',
+    papers: 'Anodized aluminum, matte soft-touch, and brushed steel finishes',
+    binding: 'Precision pad printing or clean laser logo engraving',
+    image: IMAGES.customPens,
+    imageAlt: 'Matte black and brushed silver custom branded promotional pens arranged on stone',
+  },
+  {
+    id: 'custom-calendars',
+    number: '13',
+    category: 'Notebooks, Diaries, Pens & Calendars',
     title: 'Custom Calendars',
     shortDescription: 'Desk tent & wall Wire-O calendars.',
     subtitle: 'Custom desk tent calendars and wall Wire-O calendars with crisp color pages and sturdy backing.',
@@ -319,23 +338,23 @@ export const PRINT_SERVICES: PrintService[] = [
   },
   {
     id: 'custom-id-cards',
-    number: '13',
-    category: 'Cards & Print Identity',
-    title: 'Custom ID Cards',
-    shortDescription: 'Durable laminated staff & school badges.',
-    subtitle: 'Durable PVC and laminated staff, student, and event ID cards printed with sharp color and clean edges.',
+    number: '14',
+    category: 'Cards, Panaflex & Print Identity',
+    title: 'Custom ID Cards & Ribbons',
+    shortDescription: 'Laminated badges & printed lanyard ribbons.',
+    subtitle: 'Durable PVC and laminated staff, student, and event ID cards paired with custom printed woven lanyard ribbons.',
     iconKey: 'idCards',
     bindingType: 'Paperback (Perfect Bound)',
-    sizes: 'Standard CR80 badge dimensions or custom event pass formats',
-    papers: 'Rigid PVC card stock with matte or gloss protective finish',
-    binding: 'Die-cut cards with optional slot punch',
+    sizes: 'Standard CR80 badge dimensions with 15mm–20mm woven lanyard ribbons',
+    papers: 'Rigid PVC card stock with matte or gloss finish and satin/polyester ribbons',
+    binding: 'Die-cut slot-punched cards with metal clip and custom printed ribbon',
     image: IMAGES.customIdCards,
-    imageAlt: 'Fanned stack of custom printed corporate and school ID cards',
+    imageAlt: 'Custom printed corporate and school ID badges clipped to printed lanyard ribbons',
   },
   {
     id: 'custom-visiting-cards',
-    number: '14',
-    category: 'Cards & Print Identity',
+    number: '15',
+    category: 'Cards, Panaflex & Print Identity',
     title: 'Custom Visiting Cards',
     shortDescription: 'Heavy matte & textured cotton cards.',
     subtitle: 'Heavyweight matte, textured cotton, and soft-touch laminated visiting cards with sharp typography.',
@@ -346,6 +365,21 @@ export const PRINT_SERVICES: PrintService[] = [
     binding: 'Precision trimmed with optional rounded corners or foil stamping',
     image: IMAGES.customVisitingCards,
     imageAlt: 'Stacked thick matte cotton custom visiting cards on a neutral stone surface',
+  },
+  {
+    id: 'panaflex',
+    number: '16',
+    category: 'Cards, Panaflex & Print Identity',
+    title: 'Panaflex',
+    shortDescription: 'Weatherproof large-format vinyl signage.',
+    subtitle: 'High-resolution Panaflex flex banners, backlit storefront signage, and outdoor event boards printed with durable UV inks.',
+    iconKey: 'panaflex',
+    bindingType: 'Paperback (Perfect Bound)',
+    sizes: 'Custom widths and lengths for indoor and outdoor signage',
+    papers: 'Heavyweight frontlit and backlit PVC Panaflex flex media',
+    binding: 'Reinforced welded hems, metal eyelets, or roll delivery',
+    image: IMAGES.panaflex,
+    imageAlt: 'Freshly printed large-format Panaflex vinyl banners in a print studio',
   },
 ];
 
@@ -441,7 +475,7 @@ export const OUR_WORKS: WorkItem[] = [
   {
     id: 'work-notebooks',
     title: 'Lay-Flat Wire-O Notebooks',
-    category: 'Notebooks, Diaries & Calendars',
+    category: 'Notebooks, Diaries, Pens & Calendars',
     description: 'Rigid protective covers with twin-loop wire binding and smooth ruled or dot-grid pages.',
     image: IMAGES.notebooks,
     imageAlt: 'Custom Wire-O notebooks opened flat showing dotted and lined pages',
@@ -449,15 +483,23 @@ export const OUR_WORKS: WorkItem[] = [
   {
     id: 'work-diary',
     title: 'Smyth-Sewn Custom Diaries',
-    category: 'Notebooks, Diaries & Calendars',
+    category: 'Notebooks, Diaries, Pens & Calendars',
     description: 'Linen hardcover daily planners with ribbon bookmarks and crisp dated layouts.',
     image: IMAGES.customDiary,
     imageAlt: 'Custom linen hardcover daily diaries with woven ribbon bookmarks',
   },
   {
+    id: 'work-pens',
+    title: 'Branded Custom Pens',
+    category: 'Notebooks, Diaries, Pens & Calendars',
+    description: 'Laser-engraved metal and matte promotional pens matched to custom diary and notebook runs.',
+    image: IMAGES.customPens,
+    imageAlt: 'Matte black and brushed silver custom branded promotional pens arranged on stone',
+  },
+  {
     id: 'work-journals',
     title: 'Elastic-Closure Linen Planners',
-    category: 'Notebooks, Diaries & Calendars',
+    category: 'Notebooks, Diaries, Pens & Calendars',
     description: 'Custom-dyed elastic bands, rounded corners, and lay-flat stitched binding.',
     image: IMAGES.journals,
     imageAlt: 'Linen custom planners with elastic closures and ribbon bookmarks',
@@ -465,26 +507,34 @@ export const OUR_WORKS: WorkItem[] = [
   {
     id: 'work-calendars',
     title: 'Custom Desk & Wall Calendars',
-    category: 'Notebooks, Diaries & Calendars',
+    category: 'Notebooks, Diaries, Pens & Calendars',
     description: 'Sturdy tent-stand desk calendars and twin-loop wall calendars with clean grid typography.',
     image: IMAGES.customCalendars,
     imageAlt: 'Printed modern desk and wall calendars with twin-loop binding',
   },
   {
     id: 'work-id-cards',
-    title: 'Custom Staff & Student ID Cards',
-    category: 'Cards & Print Identity',
-    description: 'Rigid laminated PVC badges featuring sharp monochrome typography and clean die-cut edges.',
+    title: 'Custom ID Cards & Lanyard Ribbons',
+    category: 'Cards, Panaflex & Print Identity',
+    description: 'Rigid laminated PVC badges clipped to custom printed woven staff and student lanyard ribbons.',
     image: IMAGES.customIdCards,
-    imageAlt: 'Fanned stack of custom printed corporate and school ID cards',
+    imageAlt: 'Custom printed corporate and school ID badges clipped to printed lanyard ribbons',
   },
   {
     id: 'work-visiting-cards',
     title: 'Matte Cotton Visiting Cards',
-    category: 'Cards & Print Identity',
+    category: 'Cards, Panaflex & Print Identity',
     description: 'Heavyweight uncoated and soft-touch laminated cards with crisp trim precision.',
     image: IMAGES.customVisitingCards,
     imageAlt: 'Stacked thick matte cotton custom visiting cards on a neutral stone surface',
+  },
+  {
+    id: 'work-panaflex',
+    title: 'Large-Format Panaflex Signage',
+    category: 'Cards, Panaflex & Print Identity',
+    description: 'Weather-resistant frontlit and backlit vinyl Panaflex banners printed with crisp outdoor clarity.',
+    image: IMAGES.panaflex,
+    imageAlt: 'Freshly printed large-format Panaflex vinyl banners in a print studio',
   },
   {
     id: 'work-workshop',

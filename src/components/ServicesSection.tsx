@@ -27,7 +27,7 @@ export function ServicesSection({ onContactClick }: ServicesSectionProps) {
         </div>
       </div>
 
-      {/* Alternating White / Grey Category Sections with Smooth Gradient Transitions */}
+      {/* Alternating White / Grey Category Sections with Flush Sharp Cards */}
       <div>
         {SERVICE_CATEGORIES.map((category, categoryIndex) => {
           const isGrey = categoryIndex % 2 === 1;
@@ -40,17 +40,13 @@ export function ServicesSection({ onContactClick }: ServicesSectionProps) {
           return (
             <Fragment key={category}>
               <div
-                className={`pt-8 pb-10 sm:pt-12 sm:pb-14 ${
+                className={`pt-8 pb-0 sm:pt-12 sm:pb-0 ${
                   isGrey ? 'bg-[#F2F2F2]' : 'bg-white'
                 } text-[#0A0A0A]`}
               >
                 <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
                   <FadeIn>
-                    <div
-                      className={`pb-5 sm:pb-6 mb-5 sm:mb-6 border-b flex flex-col sm:flex-row sm:items-end justify-between gap-3 ${
-                        isGrey ? 'border-[#D4D4D4]' : 'border-[#E5E5E5]'
-                      }`}
-                    >
+                    <div className="pb-5 sm:pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                       <h2 className="text-3xl sm:text-5xl lg:text-[56px] font-semibold tracking-[-0.04em] leading-[1.02] text-[#0A0A0A] [text-wrap:balance]">
                         {category}
                       </h2>
@@ -60,84 +56,89 @@ export function ServicesSection({ onContactClick }: ServicesSectionProps) {
                       </span>
                     </div>
                   </FadeIn>
+                </div>
 
-                  <div className="space-y-2 sm:space-y-2.5">
-                    {categoryServices.map((service, itemIndex) => {
-                      const imageOnRight = itemIndex % 2 === 0;
+                {/* Edge-to-Edge Sharp Cards with Zero Outer Corner Padding and Zero Inter-Card Spacing */}
+                <div
+                  className={`w-full space-y-0 border-t ${
+                    isGrey ? 'border-[#D4D4D4]' : 'border-[#E5E5E5]'
+                  }`}
+                >
+                  {categoryServices.map((service, itemIndex) => {
+                    const imageOnRight = itemIndex % 2 === 0;
 
-                      return (
-                        <motion.button
-                          key={service.id}
-                          type="button"
-                          onClick={() => onContactClick(service)}
-                          initial={{ opacity: 0, y: 20, filter: 'blur(10px)' }}
-                          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                          viewport={{ once: true, amount: 0.12 }}
-                          transition={{
-                            duration: 0.72,
-                            delay: Math.min(itemIndex * 0.04, 0.16),
-                            ease: SMOOTH_EASE,
-                          }}
-                          className="group w-full grid grid-cols-12 items-center gap-4 sm:gap-8 lg:gap-12 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A] rounded-[16px] will-change-[transform,opacity,filter]"
+                    return (
+                      <motion.button
+                        key={service.id}
+                        type="button"
+                        onClick={() => onContactClick(service)}
+                        initial={{ opacity: 0, y: 18, filter: 'blur(10px)' }}
+                        whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                        viewport={{ once: true, amount: 0.12 }}
+                        transition={{
+                          duration: 0.72,
+                          delay: Math.min(itemIndex * 0.04, 0.16),
+                          ease: SMOOTH_EASE,
+                        }}
+                        className={`group w-full grid grid-cols-12 items-stretch gap-0 rounded-none border-b ${
+                          isGrey ? 'border-[#D4D4D4]' : 'border-[#E5E5E5]'
+                        } cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0A0A0A] will-change-[transform,opacity,filter]`}
+                      >
+                        <div
+                          className={`col-span-5 flex flex-col justify-center px-4 sm:px-10 lg:px-16 py-5 sm:py-8 ${
+                            imageOnRight
+                              ? 'order-1 text-right'
+                              : 'order-2 text-left'
+                          }`}
+                        >
+                          <h3
+                            className={`text-lg sm:text-3xl lg:text-4xl font-semibold tracking-[-0.03em] leading-[1.12] text-[#0A0A0A] [text-wrap:balance] transition-transform duration-300 ${
+                              imageOnRight
+                                ? 'group-hover:-translate-x-1.5'
+                                : 'group-hover:translate-x-1.5'
+                            }`}
+                          >
+                            {service.title}
+                          </h3>
+                          <p
+                            className={`mt-1 sm:mt-2 text-xs sm:text-base text-[#737373] leading-snug sm:leading-relaxed transition-transform duration-300 ${
+                              imageOnRight
+                                ? 'group-hover:-translate-x-1.5'
+                                : 'group-hover:translate-x-1.5'
+                            }`}
+                          >
+                            {service.shortDescription}
+                          </p>
+                        </div>
+
+                        <div
+                          className={`col-span-7 ${
+                            imageOnRight ? 'order-2' : 'order-1'
+                          }`}
                         >
                           <div
-                            className={`col-span-5 flex flex-col justify-center ${
-                              imageOnRight
-                                ? 'order-1 text-right pr-1 sm:pr-4'
-                                : 'order-2 text-left pl-1 sm:pl-4'
+                            className={`aspect-[4/3] w-full h-full rounded-none overflow-hidden ${
+                              isGrey ? 'bg-white' : 'bg-[#F5F5F5]'
                             }`}
                           >
-                            <h3
-                              className={`text-lg sm:text-3xl lg:text-4xl font-semibold tracking-[-0.03em] leading-[1.12] text-[#0A0A0A] [text-wrap:balance] transition-transform duration-300 ${
-                                imageOnRight
-                                  ? 'group-hover:-translate-x-1.5'
-                                  : 'group-hover:translate-x-1.5'
-                              }`}
-                            >
-                              {service.title}
-                            </h3>
-                            <p
-                              className={`mt-1 sm:mt-2 text-xs sm:text-base text-[#737373] leading-snug sm:leading-relaxed transition-transform duration-300 ${
-                                imageOnRight
-                                  ? 'group-hover:-translate-x-1.5'
-                                  : 'group-hover:translate-x-1.5'
-                              }`}
-                            >
-                              {service.shortDescription}
-                            </p>
+                            <SafeImage
+                              src={service.image}
+                              alt={service.imageAlt}
+                              fallbackTitle={service.title}
+                              className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                            />
                           </div>
-
-                          <div
-                            className={`col-span-7 ${
-                              imageOnRight ? 'order-2' : 'order-1'
-                            }`}
-                          >
-                            <div
-                              className={`aspect-[4/3] w-full rounded-[16px] sm:rounded-[20px] overflow-hidden border transition-colors duration-300 ${
-                                isGrey
-                                  ? 'bg-white border-[#DCDCDC] group-hover:border-[#0A0A0A]'
-                                  : 'bg-[#F5F5F5] border-[#E5E5E5] group-hover:border-[#0A0A0A]'
-                              }`}
-                            >
-                              <SafeImage
-                                src={service.image}
-                                alt={service.imageAlt}
-                                fallbackTitle={service.title}
-                                className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                              />
-                            </div>
-                          </div>
-                        </motion.button>
-                      );
-                    })}
-                  </div>
+                        </div>
+                      </motion.button>
+                    );
+                  })}
                 </div>
               </div>
 
               {hasNext && (
                 <div
                   aria-hidden="true"
-                  className={`h-14 sm:h-20 w-full pointer-events-none ${
+                  className={`h-12 sm:h-16 w-full pointer-events-none ${
                     !isGrey && nextIsGrey
                       ? 'bg-[linear-gradient(180deg,#FFFFFF_0%,#F8F8F8_48%,#F2F2F2_100%)]'
                       : 'bg-[linear-gradient(180deg,#F2F2F2_0%,#F8F8F8_52%,#FFFFFF_100%)]'
