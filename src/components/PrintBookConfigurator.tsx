@@ -145,16 +145,24 @@ function BindingThumbnail({ id }: { id: string }) {
       />
     );
   }
-  if (id === 'case-wrap' || id === 'linen-wrap') {
+  if (id === 'case-wrap') {
     return (
-      <svg viewBox="0 0 120 72" className="w-full h-full" aria-hidden="true">
-        <rect width="120" height="72" fill="#F5F5F5" />
-        <polygon points="20,24 92,14 102,42 30,52" fill={id === 'linen-wrap' ? '#262626' : '#E5E5E5'} stroke="#0A0A0A" strokeWidth="1.2" />
-        <polygon points="30,52 102,42 100,56 28,66" fill="#FFFFFF" stroke="#0A0A0A" strokeWidth="1.2" />
-        <path d="M 20 24 C 15 36, 16 54, 28 66" fill="none" stroke="#0A0A0A" strokeWidth="1.5" />
-        <line x1="33" y1="57" x2="98" y2="48" stroke="#D4D4D4" strokeWidth="1" />
-        <line x1="32" y1="61" x2="98" y2="52" stroke="#D4D4D4" strokeWidth="1" />
-      </svg>
+      <SafeImage
+        src="/assets/aistudio/Charcoal_Hardcover_Book_Corner_9d2b2da8.webp"
+        alt="Charcoal case wrap hardcover book spine and board corner"
+        fallbackTitle="Case Wrap"
+        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+      />
+    );
+  }
+  if (id === 'linen-wrap') {
+    return (
+      <SafeImage
+        src="/assets/aistudio/Hardcover_Book_Corner_in_Charcoal_and_Grey_dc92e209.webp"
+        alt="Textured charcoal and grey linen wrap hardcover book corner"
+        fallbackTitle="Linen Wrap"
+        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+      />
     );
   }
   return null;
