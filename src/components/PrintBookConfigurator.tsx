@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { ArrowRight, ChevronDown, Info, RotateCcw } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowRight, Check, ChevronDown, RotateCcw } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { SafeImage } from './SafeImage';
 
@@ -225,7 +225,7 @@ function PaperThumbnail({ id }: { id: string }) {
   if (id === '60-white') {
     return (
       <SafeImage
-        src="/assets/aistudio/Curved_Edge_White_Paper_Stack_0541cced.webp"
+        src="/assets/aistudio/Minimalist_White_Paper_Stack_Close-Up_1045b5eb.webp"
         alt="60# uncoated white paper stack close-up"
         fallbackTitle="60# Uncoated White"
         className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
@@ -235,7 +235,7 @@ function PaperThumbnail({ id }: { id: string }) {
 
   return (
     <SafeImage
-      src="/assets/aistudio/Minimalist_White_Paper_Stack_Close-Up_1045b5eb.webp"
+      src="/assets/aistudio/Curved_Edge_White_Paper_Stack_0541cced.webp"
       alt="Coated white book paper stack close-up"
       fallbackTitle={id === '70-coated' ? '70# Coated' : '80# Coated'}
       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
@@ -292,8 +292,6 @@ export function PrintBookConfigurator({
         : isYearbook
           ? YEARBOOK_SIZES
           : PRINT_BOOK_SIZES;
-  const minPages = isPhotoBook ? 24 : hasSeparateCoverCount || isYearbook ? 4 : 2;
-  const maxPages = isPhotoBook ? 240 : 800;
 
   const availablePaperbackBindings = isPhotoBook
     ? PAPERBACK_BINDINGS.filter((b) => b.id === 'perfect-bound')
@@ -321,8 +319,32 @@ export function PrintBookConfigurator({
   const [interiorId, setInteriorId] = useState<string>('');
   const [paperId, setPaperId] = useState<string>('');
   const [finishId, setFinishId] = useState<string>('');
-  const [openHelp, setOpenHelp] = useState<string | null>(null);
   const [openEstimate, setOpenEstimate] = useState<string | null>(null);
+  const [sizeMenuOpen, setSizeMenuOpen] = useState<boolean>(false);
+  const sizeDropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!sizeMenuOpen) return;
+    const handlePointerDown = (event: PointerEvent) => {
+      if (
+        sizeDropdownRef.current &&
+        !sizeDropdownRef.current.contains(event.target as Node)
+      ) {
+        setSizeMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setSizeMenuOpen(false);
+      }
+    };
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [sizeMenuOpen]);
 
   const selectedSize = bookSizes.find((s) => s.id === bookSizeId);
   const selectedBinding = availableBindings.find((b) => b.id === bindingId);
@@ -334,16 +356,12 @@ export function PrintBookConfigurator({
   const hasValidPages =
     pageCount.trim() !== '' &&
     Number.isInteger(parsedPages) &&
-    parsedPages >= minPages &&
-    parsedPages <= maxPages;
+    parsedPages >= 1 &&
+    parsedPages <= 9999;
 
   const isComplete = Boolean(
     selectedSize && hasValidPages && selectedBinding && selectedInterior && selectedPaper && selectedFinish
   );
-
-  const toggleHelp = (key: string) => {
-    setOpenHelp((prev) => (prev === key ? null : key));
-  };
 
   const resetAll = () => {
     setBookSizeId(initialSizeId);
@@ -352,7 +370,7 @@ export function PrintBookConfigurator({
     setInteriorId('');
     setPaperId('');
     setFinishId('');
-    setOpenHelp(null);
+    setSizeMenuOpen(false);
   };
 
   return (
@@ -370,36 +388,106 @@ export function PrintBookConfigurator({
               Book Size &amp; Page Count
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-start">
-              <div className="sm:col-span-8">
-                <label htmlFor="book-size-select" className="sr-only">
+              <div className="sm:col-span-8" ref={sizeDropdownRef}>
+                <span id="book-size-label" className="sr-only">
                   Book Size
-                </label>
+                </span>
                 <div className="relative">
-                  <select
+                  <button
                     id="book-size-select"
-                    value={bookSizeId}
+                    type="button"
                     disabled={isComicBook}
-                    onChange={(e) => setBookSizeId(e.target.value)}
-                    className={`w-full h-11 pl-3.5 pr-10 bg-white border border-[#0A0A0A]/25 focus:border-[#0A0A0A] rounded-[10px] text-sm appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]/15 disabled:bg-[#FAFAFA] disabled:text-[#737373] disabled:border-[#E5E5E5] disabled:cursor-default ${
-                      bookSizeId === '' ? 'text-[#737373]' : 'text-[#0A0A0A]'
+                    aria-labelledby="book-size-label"
+                    aria-haspopup="listbox"
+                    aria-expanded={sizeMenuOpen}
+                    onClick={() => setSizeMenuOpen((prev) => !prev)}
+                    className={`w-full h-12 pl-4 pr-11 bg-white border rounded-none text-[15px] sm:text-base text-left flex items-center justify-between gap-2 transition-colors focus:outline-none ${
+                      isComicBook
+                        ? 'bg-[#FAFAFA] text-[#737373] border-[#E5E5E5] cursor-default'
+                        : sizeMenuOpen
+                          ? 'border-[#0A0A0A] cursor-pointer'
+                          : 'border-[#D4D4D4] hover:border-[#0A0A0A] cursor-pointer'
                     }`}
                   >
-                    {(isPhotoBook || isMagazine || isYearbook) && (
-                      <option value="">Select Book Size</option>
+                    <span className="truncate">
+                      {selectedSize ? (
+                        <>
+                          <span className="font-medium text-[#0A0A0A]">{selectedSize.label}</span>{' '}
+                          <span className="text-[#737373] text-sm">
+                            ({selectedSize.dimensions})
+                          </span>
+                        </>
+                      ) : (
+                        <span className="text-[#737373]">Select Book Size</span>
+                      )}
+                    </span>
+                    <ChevronDown
+                      className={`w-4 h-4 shrink-0 absolute right-3.5 top-1/2 -translate-y-1/2 transition-transform duration-200 ${
+                        isComicBook
+                          ? 'text-[#A3A3A3]'
+                          : sizeMenuOpen
+                            ? 'text-[#0A0A0A] rotate-180'
+                            : 'text-[#0A0A0A]'
+                      }`}
+                      strokeWidth={1.5}
+                      aria-hidden="true"
+                    />
+                  </button>
+
+                  <AnimatePresence>
+                    {sizeMenuOpen && !isComicBook && (
+                      <motion.div
+                        role="listbox"
+                        aria-labelledby="book-size-label"
+                        initial={{ opacity: 0, y: -4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -4 }}
+                        transition={{ duration: 0.16, ease: SMOOTH_EASE }}
+                        className="absolute left-0 right-0 top-[calc(100%+4px)] z-40 bg-white border border-[#0A0A0A]/20 rounded-none shadow-[0_12px_30px_rgba(10,10,10,0.08)] max-h-[55vh] sm:max-h-80 overflow-y-auto divide-y divide-[#F0F0F0]"
+                      >
+                        {bookSizes.map((size) => {
+                          const isSelected = size.id === bookSizeId;
+                          return (
+                            <button
+                              key={size.id}
+                              type="button"
+                              role="option"
+                              aria-selected={isSelected}
+                              onClick={() => {
+                                setBookSizeId(size.id);
+                                setSizeMenuOpen(false);
+                              }}
+                              className={`w-full px-4 py-3 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
+                                isSelected
+                                  ? 'bg-[#F5F5F5] text-[#0A0A0A]'
+                                  : 'bg-white hover:bg-[#FAFAFA] text-[#0A0A0A]'
+                              }`}
+                            >
+                              <div className="min-w-0 flex flex-col sm:flex-row sm:items-baseline sm:gap-2.5">
+                                <span
+                                  className={`text-[15px] sm:text-base tracking-[-0.01em] ${
+                                    isSelected ? 'font-semibold text-[#0A0A0A]' : 'font-medium text-[#0A0A0A]'
+                                  }`}
+                                >
+                                  {size.label}
+                                </span>
+                                <span className="text-[13px] sm:text-sm text-[#737373] tabular-nums">
+                                  {size.dimensions}
+                                </span>
+                              </div>
+                              {isSelected && (
+                                <Check
+                                  className="w-4 h-4 text-[#0A0A0A] shrink-0"
+                                  strokeWidth={2}
+                                  aria-hidden="true"
+                                />
+                              )}
+                            </button>
+                          );
+                        })}
+                      </motion.div>
                     )}
-                    {bookSizes.map((size) => (
-                      <option key={size.id} value={size.id}>
-                        {size.label} ({size.dimensions})
-                      </option>
-                    ))}
-                  </select>
-                  <ChevronDown
-                    className={`w-4 h-4 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 ${
-                      isComicBook ? 'text-[#A3A3A3]' : 'text-[#0A0A0A]'
-                    }`}
-                    strokeWidth={1.5}
-                    aria-hidden="true"
-                  />
+                  </AnimatePresence>
                 </div>
               </div>
 
@@ -413,70 +501,32 @@ export function PrintBookConfigurator({
                   inputMode="numeric"
                   pattern="[0-9]*"
                   maxLength={4}
-                  aria-valuemin={minPages}
-                  aria-valuemax={maxPages}
+                  aria-valuemin={1}
+                  aria-valuemax={9999}
                   placeholder="Page Count"
                   value={pageCount}
                   onChange={(e) => {
                     const digitsOnly = e.target.value.replace(/\D/g, '').slice(0, 4);
                     setPageCount(digitsOnly);
                   }}
-                  className="w-full h-11 px-3.5 bg-white border border-[#0A0A0A]/25 focus:border-[#0A0A0A] rounded-[10px] text-sm text-[#0A0A0A] tabular-nums focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]/15"
+                  className="w-full h-12 px-4 bg-white border border-[#D4D4D4] focus:border-[#0A0A0A] rounded-none text-[15px] sm:text-base text-[#0A0A0A] tabular-nums focus:outline-none"
                 />
-                <div className="mt-1.5 flex justify-end">
-                  <span
-                    className={`text-[11px] font-medium uppercase tracking-[0.06em] tabular-nums ${
-                      pageCount !== '' && !hasValidPages ? 'text-[#0A0A0A] font-semibold' : 'text-[#737373]'
-                    }`}
-                  >
-                    {bookSizeId === '' ? 'MIN-MAX: -' : `MIN-MAX: ${minPages}-${maxPages}`}
-                  </span>
-                </div>
               </div>
             </div>
           </div>
 
           {/* 2. Binding Type */}
           <div>
-            <div className="flex items-center justify-between gap-4 mb-4">
-              <h3 className="text-base sm:text-lg font-semibold tracking-[-0.02em] text-[#0A0A0A]">
-                Binding Type
-              </h3>
-              <button
-                type="button"
-                onClick={() => toggleHelp('binding')}
-                className="text-xs font-medium text-[#0A0A0A] underline underline-offset-4 decoration-[#0A0A0A]/40 hover:decoration-[#0A0A0A] cursor-pointer"
-              >
-                More about binding types
-              </button>
-            </div>
-
-            <AnimatePresence initial={false}>
-              {openHelp === 'binding' && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.28, ease: SMOOTH_EASE }}
-                  className="overflow-hidden"
-                >
-                  <div className="mb-4 bg-[#FAFAFA] border border-[#E5E5E5] rounded-[12px] p-4 text-xs text-[#525252] space-y-1.5">
-                    {availableBindings.map((b) => (
-                      <p key={b.id}>
-                        <strong className="text-[#0A0A0A]">{b.label}:</strong> {b.description}
-                      </p>
-                    ))}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            <h3 className="text-base sm:text-lg font-semibold tracking-[-0.02em] text-[#0A0A0A] mb-4">
+              Binding Type
+            </h3>
 
             <div className="space-y-5">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#737373] mb-2.5">
                   Paperback Options
                 </p>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
                   {availablePaperbackBindings.map((option) => {
                     const isSelected = bindingId === option.id;
                     return (
@@ -485,10 +535,10 @@ export function PrintBookConfigurator({
                         type="button"
                         onClick={() => setBindingId(option.id)}
                         aria-pressed={isSelected}
-                        className={`group p-0 rounded-none overflow-hidden text-left transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] ${
+                        className={`group p-0 rounded-none overflow-hidden text-left transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] border border-[#E5E5E5] ${
                           isSelected
-                            ? 'bg-white border border-[#0A0A0A] shadow-[inset_0_0_0_1px_#0A0A0A]'
-                            : 'bg-[#FAFAFA] hover:bg-white border border-[#E5E5E5] hover:border-[#0A0A0A]/40'
+                            ? 'bg-white border-b-[#0A0A0A] shadow-[inset_0_-1.5px_0_0_#0A0A0A]'
+                            : 'bg-[#FAFAFA] hover:bg-white hover:border-b-[#0A0A0A]/45'
                         }`}
                       >
                         <div className="aspect-[16/10] w-full rounded-none overflow-hidden bg-[#F5F5F5]">
@@ -512,7 +562,7 @@ export function PrintBookConfigurator({
                   <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#737373] mb-2.5">
                     Hardcover Options
                   </p>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
                     {availableHardcoverBindings.map((option) => {
                       const isSelected = bindingId === option.id;
                       return (
@@ -521,10 +571,10 @@ export function PrintBookConfigurator({
                           type="button"
                           onClick={() => setBindingId(option.id)}
                           aria-pressed={isSelected}
-                          className={`group p-0 rounded-none overflow-hidden text-left transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] ${
+                          className={`group p-0 rounded-none overflow-hidden text-left transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] border border-[#E5E5E5] ${
                             isSelected
-                              ? 'bg-white border border-[#0A0A0A] shadow-[inset_0_0_0_1px_#0A0A0A]'
-                              : 'bg-[#FAFAFA] hover:bg-white border border-[#E5E5E5] hover:border-[#0A0A0A]/40'
+                              ? 'bg-white border-b-[#0A0A0A] shadow-[inset_0_-1.5px_0_0_#0A0A0A]'
+                              : 'bg-[#FAFAFA] hover:bg-white hover:border-b-[#0A0A0A]/45'
                           }`}
                         >
                           <div className="aspect-[16/10] w-full rounded-none overflow-hidden bg-[#F5F5F5]">
@@ -548,40 +598,11 @@ export function PrintBookConfigurator({
 
           {/* 3. Interior Color */}
           <div>
-            <div className="flex items-center justify-between gap-4 mb-4">
-              <h3 className="text-base sm:text-lg font-semibold tracking-[-0.02em] text-[#0A0A0A]">
-                Interior Color
-              </h3>
-              <button
-                type="button"
-                onClick={() => toggleHelp('interior')}
-                className="text-xs font-medium text-[#0A0A0A] underline underline-offset-4 decoration-[#0A0A0A]/40 hover:decoration-[#0A0A0A] cursor-pointer"
-              >
-                More about interior colors
-              </button>
-            </div>
+            <h3 className="text-base sm:text-lg font-semibold tracking-[-0.02em] text-[#0A0A0A] mb-4">
+              Interior Color
+            </h3>
 
-            <AnimatePresence initial={false}>
-              {openHelp === 'interior' && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.28, ease: SMOOTH_EASE }}
-                  className="overflow-hidden"
-                >
-                  <div className="mb-4 bg-[#FAFAFA] border border-[#E5E5E5] rounded-[12px] p-4 text-xs text-[#525252] space-y-1.5">
-                    {availableInteriors.map((c) => (
-                      <p key={c.id}>
-                        <strong className="text-[#0A0A0A]">{c.label}:</strong> {c.note}.
-                      </p>
-                    ))}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
               {availableInteriors.map((option) => {
                 const isSelected = interiorId === option.id;
                 return (
@@ -590,10 +611,10 @@ export function PrintBookConfigurator({
                     type="button"
                     onClick={() => setInteriorId(option.id)}
                     aria-pressed={isSelected}
-                    className={`group p-0 rounded-none overflow-hidden text-left transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] ${
+                    className={`group p-0 rounded-none overflow-hidden text-left transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] border border-[#E5E5E5] ${
                       isSelected
-                        ? 'bg-white border border-[#0A0A0A] shadow-[inset_0_0_0_1px_#0A0A0A]'
-                        : 'bg-[#FAFAFA] hover:bg-white border border-[#E5E5E5] hover:border-[#0A0A0A]/40'
+                        ? 'bg-white border-b-[#0A0A0A] shadow-[inset_0_-1.5px_0_0_#0A0A0A]'
+                        : 'bg-[#FAFAFA] hover:bg-white hover:border-b-[#0A0A0A]/45'
                     }`}
                   >
                     <div className="aspect-[16/10] w-full rounded-none overflow-hidden bg-[#F5F5F5]">
@@ -614,40 +635,11 @@ export function PrintBookConfigurator({
 
           {/* 4. Paper Type */}
           <div>
-            <div className="flex items-center justify-between gap-4 mb-4">
-              <h3 className="text-base sm:text-lg font-semibold tracking-[-0.02em] text-[#0A0A0A]">
-                Paper Type
-              </h3>
-              <button
-                type="button"
-                onClick={() => toggleHelp('paper')}
-                className="text-xs font-medium text-[#0A0A0A] underline underline-offset-4 decoration-[#0A0A0A]/40 hover:decoration-[#0A0A0A] cursor-pointer"
-              >
-                More about paper types
-              </button>
-            </div>
+            <h3 className="text-base sm:text-lg font-semibold tracking-[-0.02em] text-[#0A0A0A] mb-4">
+              Paper Type
+            </h3>
 
-            <AnimatePresence initial={false}>
-              {openHelp === 'paper' && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.28, ease: SMOOTH_EASE }}
-                  className="overflow-hidden"
-                >
-                  <div className="mb-4 bg-[#FAFAFA] border border-[#E5E5E5] rounded-[12px] p-4 text-xs text-[#525252] space-y-1.5">
-                    {availablePapers.map((p) => (
-                      <p key={p.id}>
-                        <strong className="text-[#0A0A0A]">{p.label}:</strong> {p.short}.
-                      </p>
-                    ))}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
               {availablePapers.map((option) => {
                 const isSelected = paperId === option.id;
                 return (
@@ -656,10 +648,10 @@ export function PrintBookConfigurator({
                     type="button"
                     onClick={() => setPaperId(option.id)}
                     aria-pressed={isSelected}
-                    className={`group p-0 rounded-none overflow-hidden text-left transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] ${
+                    className={`group p-0 rounded-none overflow-hidden text-left transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] border border-[#E5E5E5] ${
                       isSelected
-                        ? 'bg-white border border-[#0A0A0A] shadow-[inset_0_0_0_1px_#0A0A0A]'
-                        : 'bg-[#FAFAFA] hover:bg-white border border-[#E5E5E5] hover:border-[#0A0A0A]/40'
+                        ? 'bg-white border-b-[#0A0A0A] shadow-[inset_0_-1.5px_0_0_#0A0A0A]'
+                        : 'bg-[#FAFAFA] hover:bg-white hover:border-b-[#0A0A0A]/45'
                     }`}
                   >
                     <div className="aspect-[16/10] w-full rounded-none overflow-hidden bg-[#F0F0F0]">
@@ -680,40 +672,11 @@ export function PrintBookConfigurator({
 
           {/* 5. Cover Finish */}
           <div>
-            <div className="flex items-center justify-between gap-4 mb-4">
-              <h3 className="text-base sm:text-lg font-semibold tracking-[-0.02em] text-[#0A0A0A]">
-                Cover Finish
-              </h3>
-              <button
-                type="button"
-                onClick={() => toggleHelp('finish')}
-                className="text-xs font-medium text-[#0A0A0A] underline underline-offset-4 decoration-[#0A0A0A]/40 hover:decoration-[#0A0A0A] cursor-pointer"
-              >
-                More about cover finishes
-              </button>
-            </div>
+            <h3 className="text-base sm:text-lg font-semibold tracking-[-0.02em] text-[#0A0A0A] mb-4">
+              Cover Finish
+            </h3>
 
-            <AnimatePresence initial={false}>
-              {openHelp === 'finish' && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.28, ease: SMOOTH_EASE }}
-                  className="overflow-hidden"
-                >
-                  <div className="mb-4 bg-[#FAFAFA] border border-[#E5E5E5] rounded-[12px] p-4 text-xs text-[#525252] space-y-1.5">
-                    {COVER_FINISHES.map((f) => (
-                      <p key={f.id}>
-                        <strong className="text-[#0A0A0A]">{f.label}:</strong> {f.note}.
-                      </p>
-                    ))}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
               {COVER_FINISHES.map((option) => {
                 const isSelected = finishId === option.id;
                 return (
@@ -722,10 +685,10 @@ export function PrintBookConfigurator({
                     type="button"
                     onClick={() => setFinishId(option.id)}
                     aria-pressed={isSelected}
-                    className={`group p-0 rounded-none overflow-hidden text-left transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] ${
+                    className={`group p-0 rounded-none overflow-hidden text-left transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] border border-[#E5E5E5] ${
                       isSelected
-                        ? 'bg-white border border-[#0A0A0A] shadow-[inset_0_0_0_1px_#0A0A0A]'
-                        : 'bg-[#FAFAFA] hover:bg-white border border-[#E5E5E5] hover:border-[#0A0A0A]/40'
+                        ? 'bg-white border-b-[#0A0A0A] shadow-[inset_0_-1.5px_0_0_#0A0A0A]'
+                        : 'bg-[#FAFAFA] hover:bg-white hover:border-b-[#0A0A0A]/45'
                     }`}
                   >
                     <div className="aspect-[16/10] w-full rounded-none overflow-hidden bg-[#F5F5F5]">
@@ -856,23 +819,8 @@ export function PrintBookConfigurator({
             </div>
 
             <div className="p-5 sm:p-6">
-              {/* Prepress Eligibility Note */}
-              <div className="flex items-start gap-3">
-                <Info className="w-4 h-4 text-[#0A0A0A] shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
-                <div className="text-xs">
-                  <span className="font-semibold text-[#0A0A0A] block">
-                    Print Specification Summary
-                  </span>
-                  <span className="text-[#737373]">
-                    {isComplete
-                      ? 'All print specifications selected for your bulk quote.'
-                      : 'Select all options to review your full configuration.'}
-                  </span>
-                </div>
-              </div>
-
               {/* Specs Grid */}
-            <div className="mt-5 pt-5 border-t border-[#E5E5E5] grid grid-cols-2 gap-x-4 gap-y-4 text-xs">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-4 text-xs">
               <div>
                 <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#737373]">
                   Book Size

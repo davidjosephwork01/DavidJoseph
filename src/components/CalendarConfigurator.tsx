@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { ChevronDown, ArrowRight, Info, RotateCcw } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Check, ChevronDown, ArrowRight, RotateCcw } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { SafeImage } from './SafeImage';
 
@@ -19,6 +19,31 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
   const [months, setMonths] = useState<string>('');
   const [sizeId, setSizeId] = useState<string>('us-letter-landscape');
   const [openEstimate, setOpenEstimate] = useState<string | null>(null);
+  const [sizeMenuOpen, setSizeMenuOpen] = useState<boolean>(false);
+  const sizeDropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!sizeMenuOpen) return;
+    const handlePointerDown = (event: PointerEvent) => {
+      if (
+        sizeDropdownRef.current &&
+        !sizeDropdownRef.current.contains(event.target as Node)
+      ) {
+        setSizeMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setSizeMenuOpen(false);
+      }
+    };
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [sizeMenuOpen]);
 
   const selectedSize = CALENDAR_SIZES.find((s) => s.id === sizeId) ?? CALENDAR_SIZES[0];
 
@@ -35,6 +60,7 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
   const resetAll = () => {
     setMonths('');
     setSizeId('us-letter-landscape');
+    setSizeMenuOpen(false);
   };
 
   return (
@@ -70,7 +96,7 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
                   placeholder="12"
                   value={months}
                   onChange={(e) => setMonths(e.target.value)}
-                  className="w-full h-11 px-3.5 bg-white border border-[#0A0A0A]/25 focus:border-[#0A0A0A] rounded-[10px] text-sm text-[#0A0A0A] tabular-nums focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]/15"
+                  className="w-full h-12 px-4 bg-white border border-[#D4D4D4] focus:border-[#0A0A0A] rounded-none text-[15px] sm:text-base text-[#0A0A0A] tabular-nums focus:outline-none"
                 />
               </div>
 
@@ -88,48 +114,113 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
                   tabIndex={-1}
                   value={computedTotalPages !== null ? String(computedTotalPages) : ''}
                   placeholder="—"
-                  className="w-full h-11 px-3.5 bg-[#EDEDED] border border-[#E5E5E5] rounded-[10px] text-sm text-[#525252] tabular-nums cursor-default focus:outline-none"
+                  className="w-full h-12 px-4 bg-[#EDEDED] border border-[#E5E5E5] rounded-none text-[15px] sm:text-base text-[#525252] tabular-nums cursor-default focus:outline-none"
                 />
               </div>
             </div>
 
-            <div>
-              <label
-                htmlFor="calendar-size-select"
+            <div ref={sizeDropdownRef}>
+              <span
+                id="calendar-size-label"
                 className="block text-xs font-medium text-[#525252] mb-1.5"
               >
                 Calendar Size
-              </label>
+              </span>
               <div className="relative">
-                <select
+                <button
                   id="calendar-size-select"
-                  value={sizeId}
-                  onChange={(e) => setSizeId(e.target.value)}
-                  className="w-full h-11 pl-3.5 pr-10 bg-white border border-[#0A0A0A]/25 focus:border-[#0A0A0A] rounded-[10px] text-sm text-[#0A0A0A] appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]/15"
+                  type="button"
+                  aria-labelledby="calendar-size-label"
+                  aria-haspopup="listbox"
+                  aria-expanded={sizeMenuOpen}
+                  onClick={() => setSizeMenuOpen((prev) => !prev)}
+                  className={`w-full h-12 pl-4 pr-11 bg-white border rounded-none text-[15px] sm:text-base text-left flex items-center justify-between gap-2 transition-colors cursor-pointer focus:outline-none ${
+                    sizeMenuOpen
+                      ? 'border-[#0A0A0A]'
+                      : 'border-[#D4D4D4] hover:border-[#0A0A0A]'
+                  }`}
                 >
-                  {CALENDAR_SIZES.map((size) => (
-                    <option key={size.id} value={size.id}>
-                      {size.label} ({size.dimensions})
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown
-                  className="w-4 h-4 text-[#0A0A0A] pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2"
-                  strokeWidth={1.5}
-                  aria-hidden="true"
-                />
+                  <span className="truncate">
+                    <span className="font-medium text-[#0A0A0A]">{selectedSize.label}</span>{' '}
+                    <span className="text-[#737373] text-sm">
+                      ({selectedSize.dimensions})
+                    </span>
+                  </span>
+                  <ChevronDown
+                    className={`w-4 h-4 text-[#0A0A0A] shrink-0 absolute right-3.5 top-1/2 -translate-y-1/2 transition-transform duration-200 ${
+                      sizeMenuOpen ? 'rotate-180' : ''
+                    }`}
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                  />
+                </button>
+
+                <AnimatePresence>
+                  {sizeMenuOpen && (
+                    <motion.div
+                      role="listbox"
+                      aria-labelledby="calendar-size-label"
+                      initial={{ opacity: 0, y: -4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.16, ease: SMOOTH_EASE }}
+                      className="absolute left-0 right-0 top-[calc(100%+4px)] z-40 bg-white border border-[#0A0A0A]/20 rounded-none shadow-[0_12px_30px_rgba(10,10,10,0.08)] max-h-[55vh] overflow-y-auto divide-y divide-[#F0F0F0]"
+                    >
+                      {CALENDAR_SIZES.map((size) => {
+                        const isSelected = size.id === sizeId;
+                        return (
+                          <button
+                            key={size.id}
+                            type="button"
+                            role="option"
+                            aria-selected={isSelected}
+                            onClick={() => {
+                              setSizeId(size.id);
+                              setSizeMenuOpen(false);
+                            }}
+                            className={`w-full px-4 py-3 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
+                              isSelected
+                                ? 'bg-[#F5F5F5] text-[#0A0A0A]'
+                                : 'bg-white hover:bg-[#FAFAFA] text-[#0A0A0A]'
+                            }`}
+                          >
+                            <div className="min-w-0 flex flex-col sm:flex-row sm:items-baseline sm:gap-2.5">
+                              <span
+                                className={`text-[15px] sm:text-base tracking-[-0.01em] ${
+                                  isSelected ? 'font-semibold text-[#0A0A0A]' : 'font-medium text-[#0A0A0A]'
+                                }`}
+                              >
+                                {size.label}
+                              </span>
+                              <span className="text-[13px] sm:text-sm text-[#737373] tabular-nums">
+                                {size.dimensions}
+                              </span>
+                            </div>
+                            {isSelected && (
+                              <Check
+                                className="w-4 h-4 text-[#0A0A0A] shrink-0"
+                                strokeWidth={2}
+                                aria-hidden="true"
+                              />
+                            )}
+                          </button>
+                        );
+                      })}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             </div>
           </div>
 
           {/* 2. Binding Type, Interior Color & Paper Type in single 3-col row */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
             {/* Binding Type */}
             <div>
               <h3 className="text-base font-semibold tracking-[-0.02em] text-[#0A0A0A] mb-3">
                 Binding Type
               </h3>
-              <div className="p-0 rounded-none overflow-hidden bg-white border border-[#0A0A0A] shadow-[inset_0_0_0_1px_#0A0A0A]">
+              <div className="p-0 rounded-none overflow-hidden bg-white border border-[#E5E5E5] border-b-[#0A0A0A] shadow-[inset_0_-1.5px_0_0_#0A0A0A]">
                 <div className="aspect-[16/10] w-full rounded-none overflow-hidden bg-[#F5F5F5]">
                   <svg viewBox="0 0 120 72" className="w-full h-full" aria-hidden="true">
                     <rect width="120" height="72" fill="#F5F5F5" />
@@ -158,7 +249,7 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
               <h3 className="text-base font-semibold tracking-[-0.02em] text-[#0A0A0A] mb-3">
                 Interior Color
               </h3>
-              <div className="p-0 rounded-none overflow-hidden bg-white border border-[#0A0A0A] shadow-[inset_0_0_0_1px_#0A0A0A]">
+              <div className="p-0 rounded-none overflow-hidden bg-white border border-[#E5E5E5] border-b-[#0A0A0A] shadow-[inset_0_-1.5px_0_0_#0A0A0A]">
                 <div className="aspect-[16/10] w-full rounded-none overflow-hidden bg-[#F5F5F5]">
                   <SafeImage
                     src="/assets/aistudio/Vibrant_Waterfront_Village_Reflection_83ab853f.webp"
@@ -178,10 +269,10 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
               <h3 className="text-base font-semibold tracking-[-0.02em] text-[#0A0A0A] mb-3">
                 Paper Type
               </h3>
-              <div className="p-0 rounded-none overflow-hidden bg-white border border-[#0A0A0A] shadow-[inset_0_0_0_1px_#0A0A0A]">
+              <div className="p-0 rounded-none overflow-hidden bg-white border border-[#E5E5E5] border-b-[#0A0A0A] shadow-[inset_0_-1.5px_0_0_#0A0A0A]">
                 <div className="aspect-[16/10] w-full rounded-none overflow-hidden bg-[#F0F0F0]">
                   <SafeImage
-                    src="/assets/aistudio/Minimalist_White_Paper_Stack_Close-Up_1045b5eb.webp"
+                    src="/assets/aistudio/Curved_Edge_White_Paper_Stack_0541cced.webp"
                     alt="100# white coated paper stack close-up"
                     fallbackTitle="100# White — Coated"
                     className="w-full h-full object-cover"
@@ -308,23 +399,8 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
             </div>
 
             <div className="p-5 sm:p-6">
-              {/* Summary Note */}
-              <div className="flex items-start gap-3">
-                <Info className="w-4 h-4 text-[#0A0A0A] shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
-                <div className="text-xs">
-                  <span className="font-semibold text-[#0A0A0A] block">
-                    Print Specification Summary
-                  </span>
-                  <span className="text-[#737373]">
-                    {hasValidMonths
-                      ? 'All calendar specifications selected for your bulk quote.'
-                      : 'Enter months count to complete your calendar specification.'}
-                  </span>
-                </div>
-              </div>
-
               {/* Specs Grid (2x3) */}
-            <div className="mt-5 pt-5 border-t border-[#E5E5E5] grid grid-cols-2 gap-x-4 gap-y-4 text-xs">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-4 text-xs">
               <div>
                 <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#737373]">
                   Months
