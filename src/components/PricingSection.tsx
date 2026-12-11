@@ -25,8 +25,8 @@ const CALCULATOR_PRODUCTS: CalculatorProduct[] = [
     id: 'print-book',
     label: 'Print Book',
     serviceId: 'all-print-books',
-    image: IMAGES.hero,
-    imageAlt: 'Printed hardcover and paperback books on a studio workbench',
+    image: IMAGES.printBook,
+    imageAlt: 'Illustrated hardcover book edition with printed cover and spine',
   },
   {
     id: 'photo-book',

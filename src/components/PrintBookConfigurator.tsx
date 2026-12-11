@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Check, ChevronDown, RotateCcw } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { SafeImage } from './SafeImage';
+import { BookPreview3D } from './BookPreview3D';
+import { useMobileMiniPreviewVisibility } from '../hooks/useMobileMiniPreviewVisibility';
 
 export type BookConfiguratorVariant =
   | 'print-book'
@@ -337,7 +339,17 @@ export function PrintBookConfigurator({
   const [finishId, setFinishId] = useState<string>('');
   const [openEstimate, setOpenEstimate] = useState<string | null>(null);
   const [sizeMenuOpen, setSizeMenuOpen] = useState<boolean>(false);
+  const [isBookOpen, setIsBookOpen] = useState<boolean>(false);
   const sizeDropdownRef = useRef<HTMLDivElement>(null);
+  const sectionRootRef = useRef<HTMLDivElement>(null);
+  const optionsStartRef = useRef<HTMLDivElement>(null);
+  const mainPreviewRef = useRef<HTMLDivElement>(null);
+
+  const showMobileMini = useMobileMiniPreviewVisibility({
+    sectionRootRef,
+    optionsStartRef,
+    mainPreviewRef,
+  });
 
   useEffect(() => {
     if (!sizeMenuOpen) return;
@@ -386,11 +398,12 @@ export function PrintBookConfigurator({
     setInteriorId('');
     setPaperId('');
     setFinishId('');
+    setIsBookOpen(false);
     setSizeMenuOpen(false);
   };
 
   return (
-    <div className="mt-10 sm:mt-14 pt-10 sm:pt-12 border-t border-[#E5E5E5]">
+    <div ref={sectionRootRef} className="mt-10 sm:mt-14 pt-10 sm:pt-12 border-t border-[#E5E5E5]">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         {/* Left Column: Step-by-Step Book Options */}
         <div className="lg:col-span-7 space-y-10">
@@ -399,7 +412,7 @@ export function PrintBookConfigurator({
           </h2>
 
           {/* 1. Book Size & Page Count */}
-          <div>
+          <div ref={optionsStartRef}>
             <h3 className="text-base sm:text-lg font-semibold tracking-[-0.02em] text-[#0A0A0A] mb-4">
               Book Size &amp; Page Count
             </h3>
@@ -796,42 +809,35 @@ export function PrintBookConfigurator({
         </div>
 
         {/* Right Column: Sticky Live Preview & Configuration Summary */}
-        <div className="lg:col-span-5 lg:sticky lg:top-[max(5.5rem,calc(50vh-17rem))]">
+        <div
+          ref={mainPreviewRef}
+          className="lg:col-span-5 lg:sticky lg:top-[max(5.5rem,calc(50vh-17rem))]"
+        >
           <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-none overflow-hidden">
-            {/* 3D Book Preview Viewport */}
-            <div className="relative aspect-[16/10] w-full rounded-none overflow-hidden bg-[#ECECEC] border-b border-[#E5E5E5] flex items-center justify-center">
-              <svg viewBox="0 0 220 140" className="w-56 h-36" aria-hidden="true">
-                <polygon
-                  points="86,18 148,26 148,116 86,106"
-                  fill={selectedFinish?.id === 'glossy' ? '#262626' : '#404040'}
-                  stroke="#0A0A0A"
-                  strokeWidth="1.5"
-                />
-                <polygon
-                  points="86,18 96,15 156,23 148,26"
-                  fill={selectedPaper?.id === '60-cream' ? '#F3EFE6' : '#FFFFFF'}
-                  stroke="#0A0A0A"
-                  strokeWidth="1.2"
-                />
-                <polygon
-                  points="148,26 156,23 156,112 148,116"
-                  fill={selectedPaper?.id === '60-cream' ? '#E7E0D3' : '#E5E5E5'}
-                  stroke="#0A0A0A"
-                  strokeWidth="1.2"
-                />
-                {selectedBinding?.id === 'spiral-bound' &&
-                  [0, 1, 2, 3, 4, 5, 6].map((i) => (
-                    <circle
-                      key={i}
-                      cx="86"
-                      cy={26 + i * 12}
-                      r="3"
-                      fill="none"
-                      stroke="#0A0A0A"
-                      strokeWidth="1.4"
-                    />
-                  ))}
-              </svg>
+            {/* Interactive 3D Book Preview Viewport */}
+            <div className="relative aspect-[16/11] w-full rounded-none overflow-hidden bg-[#ECECEC] border-b border-[#E5E5E5]">
+              <BookPreview3D
+                productType={productType}
+                sizeId={selectedSize?.id || bookSizeId || 'us-trade'}
+                sizeLabel={selectedSize?.label || productTitle}
+                pageCount={hasValidPages ? parsedPages : 180}
+                bindingId={selectedBinding?.id || 'perfect-bound'}
+                interiorId={
+                  selectedInterior?.id ||
+                  (isPhotoBook || hasSeparateCoverCount ? 'prem-color' : 'std-bw')
+                }
+                paperId={
+                  selectedPaper?.id ||
+                  (isPhotoBook || isYearbook
+                    ? '80-coated'
+                    : hasSeparateCoverCount
+                      ? '70-coated'
+                      : '60-cream')
+                }
+                finishId={selectedFinish?.id || 'matte'}
+                isOpen={isBookOpen}
+                onToggleOpen={() => setIsBookOpen((prev) => !prev)}
+              />
             </div>
 
             <div className="p-5 sm:p-6">
@@ -949,6 +955,60 @@ export function PrintBookConfigurator({
           </div>
         </div>
       </div>
+
+      {/* Mobile Bottom-Right Floating Corner Preview (auto-hides when main preview enters view) */}
+      <AnimatePresence>
+        {showMobileMini && (
+          <motion.button
+            type="button"
+            initial={{ opacity: 0, y: 14, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.94 }}
+            transition={{ duration: 0.22, ease: SMOOTH_EASE }}
+            onClick={() =>
+              mainPreviewRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+            }
+            aria-label="Scroll to full book preview"
+            className="lg:hidden fixed bottom-4 right-4 z-30 w-[142px] p-0 bg-white border border-[#0A0A0A]/20 rounded-none shadow-[0_12px_30px_rgba(10,10,10,0.16)] overflow-hidden text-left cursor-pointer"
+          >
+            <div className="h-[92px] w-full bg-[#ECECEC]">
+              <BookPreview3D
+                compact
+                productType={productType}
+                sizeId={selectedSize?.id || bookSizeId || 'us-trade'}
+                sizeLabel={selectedSize?.label || productTitle}
+                pageCount={hasValidPages ? parsedPages : 180}
+                bindingId={selectedBinding?.id || 'perfect-bound'}
+                interiorId={
+                  selectedInterior?.id ||
+                  (isPhotoBook || hasSeparateCoverCount ? 'prem-color' : 'std-bw')
+                }
+                paperId={
+                  selectedPaper?.id ||
+                  (isPhotoBook || isYearbook
+                    ? '80-coated'
+                    : hasSeparateCoverCount
+                      ? '70-coated'
+                      : '60-cream')
+                }
+                finishId={selectedFinish?.id || 'matte'}
+                isOpen={isBookOpen}
+              />
+            </div>
+            <div className="px-2.5 py-1.5 border-t border-[#E5E5E5] bg-white text-center truncate">
+              {isComplete ? (
+                <span className="text-[11px] font-semibold tracking-[-0.01em] text-[#0A0A0A]">
+                  Total: Coming Soon
+                </span>
+              ) : (
+                <span className="text-[11px] font-medium tracking-[-0.01em] text-[#737373]">
+                  Select all options
+                </span>
+              )}
+            </div>
+          </motion.button>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

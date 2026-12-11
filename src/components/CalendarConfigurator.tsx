@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Check, ChevronDown, ArrowRight, RotateCcw } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { SafeImage } from './SafeImage';
+import { CalendarPreview3D } from './CalendarPreview3D';
+import { useMobileMiniPreviewVisibility } from '../hooks/useMobileMiniPreviewVisibility';
 
 interface CalendarConfiguratorProps {
   onContactClick: () => void;
@@ -21,6 +23,15 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
   const [openEstimate, setOpenEstimate] = useState<string | null>(null);
   const [sizeMenuOpen, setSizeMenuOpen] = useState<boolean>(false);
   const sizeDropdownRef = useRef<HTMLDivElement>(null);
+  const sectionRootRef = useRef<HTMLDivElement>(null);
+  const optionsStartRef = useRef<HTMLDivElement>(null);
+  const mainPreviewRef = useRef<HTMLDivElement>(null);
+
+  const showMobileMini = useMobileMiniPreviewVisibility({
+    sectionRootRef,
+    optionsStartRef,
+    mainPreviewRef,
+  });
 
   useEffect(() => {
     if (!sizeMenuOpen) return;
@@ -64,7 +75,7 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
   };
 
   return (
-    <div className="mt-10 sm:mt-14 pt-10 sm:pt-12 border-t border-[#E5E5E5]">
+    <div ref={sectionRootRef} className="mt-10 sm:mt-14 pt-10 sm:pt-12 border-t border-[#E5E5E5]">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         {/* Left Column: Calendar Options */}
         <div className="lg:col-span-7 space-y-10">
@@ -73,7 +84,7 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
           </h2>
 
           {/* 1. Calendar Size & Page Count */}
-          <div className="space-y-4">
+          <div ref={optionsStartRef} className="space-y-4">
             <h3 className="text-base sm:text-lg font-semibold tracking-[-0.02em] text-[#0A0A0A]">
               Calendar Size &amp; Page Count
             </h3>
@@ -358,44 +369,17 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
         </div>
 
         {/* Right Column: Sticky Live Preview & Configuration Summary */}
-        <div className="lg:col-span-5 lg:sticky lg:top-[max(5.5rem,calc(50vh-17rem))]">
+        <div
+          ref={mainPreviewRef}
+          className="lg:col-span-5 lg:sticky lg:top-[max(5.5rem,calc(50vh-17rem))]"
+        >
           <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-none overflow-hidden">
-            {/* 3D Calendar Preview Viewport */}
-            <div className="relative aspect-[16/10] w-full rounded-none overflow-hidden bg-[#ECECEC] border-b border-[#E5E5E5] flex items-center justify-center">
-              <svg viewBox="0 0 220 140" className="w-56 h-36" aria-hidden="true">
-                {/* Back stand tent leaf */}
-                <polygon
-                  points="70,32 140,22 152,108 82,118"
-                  fill="#262626"
-                  stroke="#0A0A0A"
-                  strokeWidth="1.4"
-                />
-                {/* Inner page grid leaf */}
-                <polygon
-                  points="62,34 134,24 128,112 56,120"
-                  fill="#FFFFFF"
-                  stroke="#0A0A0A"
-                  strokeWidth="1.3"
-                />
-                {/* Calendar grid lines */}
-                <line x1="68" y1="54" x2="122" y2="46" stroke="#D4D4D4" strokeWidth="1" />
-                <line x1="67" y1="68" x2="121" y2="60" stroke="#D4D4D4" strokeWidth="1" />
-                <line x1="66" y1="82" x2="120" y2="74" stroke="#D4D4D4" strokeWidth="1" />
-                <line x1="65" y1="96" x2="119" y2="88" stroke="#D4D4D4" strokeWidth="1" />
-                {/* Twin-loop Wire-O top binding */}
-                {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-                  <ellipse
-                    key={i}
-                    cx={69 + i * 9}
-                    cy={31 - i * 1.2}
-                    rx="2.4"
-                    ry="5.2"
-                    fill="none"
-                    stroke="#0A0A0A"
-                    strokeWidth="1.4"
-                  />
-                ))}
-              </svg>
+            {/* Interactive 3D Calendar Preview Viewport */}
+            <div className="relative aspect-[16/11] w-full rounded-none overflow-hidden bg-[#ECECEC] border-b border-[#E5E5E5]">
+              <CalendarPreview3D
+                sizeId={sizeId}
+                months={hasValidMonths ? parsedMonths : 12}
+              />
             </div>
 
             <div className="p-5 sm:p-6">
@@ -483,6 +467,43 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
           </div>
         </div>
       </div>
+
+      {/* Mobile Bottom-Right Floating Corner Preview (auto-hides when main preview enters view) */}
+      <AnimatePresence>
+        {showMobileMini && (
+          <motion.button
+            type="button"
+            initial={{ opacity: 0, y: 14, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.94 }}
+            transition={{ duration: 0.22, ease: SMOOTH_EASE }}
+            onClick={() =>
+              mainPreviewRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+            }
+            aria-label="Scroll to full calendar preview"
+            className="lg:hidden fixed bottom-4 right-4 z-30 w-[142px] p-0 bg-white border border-[#0A0A0A]/20 rounded-none shadow-[0_12px_30px_rgba(10,10,10,0.16)] overflow-hidden text-left cursor-pointer"
+          >
+            <div className="h-[92px] w-full bg-[#ECECEC]">
+              <CalendarPreview3D
+                compact
+                sizeId={sizeId}
+                months={hasValidMonths ? parsedMonths : 12}
+              />
+            </div>
+            <div className="px-2.5 py-1.5 border-t border-[#E5E5E5] bg-white text-center truncate">
+              {hasValidMonths ? (
+                <span className="text-[11px] font-semibold tracking-[-0.01em] text-[#0A0A0A]">
+                  Total: Coming Soon
+                </span>
+              ) : (
+                <span className="text-[11px] font-medium tracking-[-0.01em] text-[#737373]">
+                  Select all options
+                </span>
+              )}
+            </div>
+          </motion.button>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
