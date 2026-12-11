@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, ChevronDown, Info, RotateCcw } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
+import { SafeImage } from './SafeImage';
 
 export type BookConfiguratorVariant =
   | 'print-book'
@@ -59,9 +60,9 @@ const PAPERBACK_BINDINGS = [
     description: 'Clean square PUR glued spine built for trade paperbacks and catalogs.',
   },
   {
-    id: 'coil-bound',
-    label: 'Coil Bound',
-    description: 'Lay-flat twin-loop wire or spiral coil ideal for workbooks and manuals.',
+    id: 'spiral-bound',
+    label: 'Spiral Bound',
+    description: 'Lay-flat black spiral coil binding ideal for workbooks, guides, and manuals.',
   },
   {
     id: 'saddle-stitch',
@@ -107,34 +108,34 @@ const COVER_FINISHES = [
 const SMOOTH_EASE = [0.22, 1, 0.36, 1] as const;
 
 function BindingThumbnail({ id }: { id: string }) {
-  if (id === 'coil-bound') {
+  if (id === 'perfect-bound') {
     return (
-      <svg viewBox="0 0 120 72" className="w-full h-full" aria-hidden="true">
-        <rect width="120" height="72" fill="#F5F5F5" />
-        <polygon points="22,22 96,12 104,48 30,58" fill="#FFFFFF" stroke="#0A0A0A" strokeWidth="1.2" />
-        <polygon points="30,58 104,48 102,56 28,66" fill="#E5E5E5" stroke="#0A0A0A" strokeWidth="1.2" />
-        {[0, 1, 2, 3, 4, 5].map((i) => (
-          <path
-            key={i}
-            d={`M ${24 + i * 11} 18 C ${20 + i * 11} 10, ${28 + i * 11} 10, ${27 + i * 11} 23`}
-            fill="none"
-            stroke="#0A0A0A"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-        ))}
-      </svg>
+      <SafeImage
+        src="/assets/aistudio/Dark_Grey_Perfect-Bound_Book_Corner_d73ae3fc.png"
+        alt="Dark grey perfect bound book spine corner"
+        fallbackTitle="Perfect Bound"
+        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+      />
+    );
+  }
+  if (id === 'spiral-bound') {
+    return (
+      <SafeImage
+        src="/assets/aistudio/Black_Spiral_Binding_on_White_Pages_7aab3ca3.png"
+        alt="Black spiral binding on white pages"
+        fallbackTitle="Spiral Bound"
+        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+      />
     );
   }
   if (id === 'saddle-stitch') {
     return (
-      <svg viewBox="0 0 120 72" className="w-full h-full" aria-hidden="true">
-        <rect width="120" height="72" fill="#F5F5F5" />
-        <path d="M 22 46 Q 60 32 98 46 L 102 52 Q 60 40 18 52 Z" fill="#FFFFFF" stroke="#0A0A0A" strokeWidth="1.2" />
-        <path d="M 26 20 Q 60 10 94 20 L 98 46 Q 60 32 22 46 Z" fill="#E5E5E5" stroke="#0A0A0A" strokeWidth="1.2" />
-        <line x1="60" y1="22" x2="60" y2="28" stroke="#0A0A0A" strokeWidth="1.6" />
-        <line x1="60" y1="36" x2="60" y2="42" stroke="#0A0A0A" strokeWidth="1.6" />
-      </svg>
+      <SafeImage
+        src="/assets/aistudio/Dark_Gray_Stapled_Notebook_Close-Up_0eb530b0.png"
+        alt="Dark grey saddle stitched folded spine with staples"
+        fallbackTitle="Saddle Stitch"
+        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+      />
     );
   }
   if (id === 'case-wrap' || id === 'linen-wrap') {
@@ -149,19 +150,32 @@ function BindingThumbnail({ id }: { id: string }) {
       </svg>
     );
   }
-  return (
-    <svg viewBox="0 0 120 72" className="w-full h-full" aria-hidden="true">
-      <rect width="120" height="72" fill="#F5F5F5" />
-      <polygon points="20,24 94,14 104,44 30,54" fill="#E5E5E5" stroke="#0A0A0A" strokeWidth="1.2" />
-      <polygon points="30,54 104,44 102,58 28,68" fill="#FFFFFF" stroke="#0A0A0A" strokeWidth="1.2" />
-      <polygon points="20,24 30,54 28,68 18,38" fill="#0A0A0A" />
-      <line x1="33" y1="60" x2="99" y2="51" stroke="#D4D4D4" strokeWidth="1" />
-    </svg>
-  );
+  return null;
 }
 
 function InteriorThumbnail({ id }: { id: string }) {
-  const isColor = id === 'std-color' || id === 'prem-color';
+  if (id === 'std-bw') {
+    return (
+      <SafeImage
+        src="/assets/aistudio/Professional_Document_Page_Close-Up_8f5cd5c5.png"
+        alt="Standard black and white printed text page close-up"
+        fallbackTitle="Standard B&W"
+        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+      />
+    );
+  }
+  if (id === 'std-color') {
+    return (
+      <SafeImage
+        src="/assets/aistudio/Communication_Skills_Workbook_Page__1__02b655c6.png"
+        alt="Standard color printed workbook page"
+        fallbackTitle="Standard Color"
+        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+      />
+    );
+  }
+
+  const isColor = id === 'prem-color';
   const isPremium = id === 'prem-bw' || id === 'prem-color';
 
   return (
@@ -435,17 +449,17 @@ export function PrintBookConfigurator({
                         type="button"
                         onClick={() => setBindingId(option.id)}
                         aria-pressed={isSelected}
-                        className={`group p-3 rounded-[12px] text-left transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] ${
+                        className={`group p-0 rounded-none overflow-hidden text-left transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] ${
                           isSelected
-                            ? 'bg-white border-2 border-[#0A0A0A]'
+                            ? 'bg-white border border-[#0A0A0A] shadow-[inset_0_0_0_1px_#0A0A0A]'
                             : 'bg-[#FAFAFA] hover:bg-white border border-[#E5E5E5] hover:border-[#0A0A0A]/40'
                         }`}
                       >
-                        <div className="aspect-[16/10] w-full rounded-[8px] overflow-hidden border border-[#E5E5E5]/80">
+                        <div className="aspect-[16/10] w-full rounded-none overflow-hidden bg-[#F5F5F5]">
                           <BindingThumbnail id={option.id} />
                         </div>
                         <span
-                          className={`mt-2.5 block text-xs sm:text-sm tracking-[-0.01em] ${
+                          className={`px-3 py-2.5 block text-xs sm:text-sm tracking-[-0.01em] ${
                             isSelected ? 'font-semibold text-[#0A0A0A]' : 'font-medium text-[#525252]'
                           }`}
                         >
@@ -471,17 +485,17 @@ export function PrintBookConfigurator({
                           type="button"
                           onClick={() => setBindingId(option.id)}
                           aria-pressed={isSelected}
-                          className={`group p-3 rounded-[12px] text-left transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] ${
+                          className={`group p-0 rounded-none overflow-hidden text-left transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] ${
                             isSelected
-                              ? 'bg-white border-2 border-[#0A0A0A]'
+                              ? 'bg-white border border-[#0A0A0A] shadow-[inset_0_0_0_1px_#0A0A0A]'
                               : 'bg-[#FAFAFA] hover:bg-white border border-[#E5E5E5] hover:border-[#0A0A0A]/40'
                           }`}
                         >
-                          <div className="aspect-[16/10] w-full rounded-[8px] overflow-hidden border border-[#E5E5E5]/80">
+                          <div className="aspect-[16/10] w-full rounded-none overflow-hidden bg-[#F5F5F5]">
                             <BindingThumbnail id={option.id} />
                           </div>
                           <span
-                            className={`mt-2.5 block text-xs sm:text-sm tracking-[-0.01em] ${
+                            className={`px-3 py-2.5 block text-xs sm:text-sm tracking-[-0.01em] ${
                               isSelected ? 'font-semibold text-[#0A0A0A]' : 'font-medium text-[#525252]'
                             }`}
                           >
@@ -540,17 +554,17 @@ export function PrintBookConfigurator({
                     type="button"
                     onClick={() => setInteriorId(option.id)}
                     aria-pressed={isSelected}
-                    className={`group p-3 rounded-[12px] text-left transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] ${
+                    className={`group p-0 rounded-none overflow-hidden text-left transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] ${
                       isSelected
-                        ? 'bg-white border-2 border-[#0A0A0A]'
+                        ? 'bg-white border border-[#0A0A0A] shadow-[inset_0_0_0_1px_#0A0A0A]'
                         : 'bg-[#FAFAFA] hover:bg-white border border-[#E5E5E5] hover:border-[#0A0A0A]/40'
                     }`}
                   >
-                    <div className="aspect-[16/10] w-full rounded-[8px] overflow-hidden border border-[#E5E5E5]/80">
+                    <div className="aspect-[16/10] w-full rounded-none overflow-hidden bg-[#F5F5F5]">
                       <InteriorThumbnail id={option.id} />
                     </div>
                     <span
-                      className={`mt-2.5 block text-xs sm:text-sm tracking-[-0.01em] ${
+                      className={`px-3 py-2.5 block text-xs sm:text-sm tracking-[-0.01em] ${
                         isSelected ? 'font-semibold text-[#0A0A0A]' : 'font-medium text-[#525252]'
                       }`}
                     >
@@ -606,17 +620,17 @@ export function PrintBookConfigurator({
                     type="button"
                     onClick={() => setPaperId(option.id)}
                     aria-pressed={isSelected}
-                    className={`group p-3 rounded-[12px] text-left transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] ${
+                    className={`group p-0 rounded-none overflow-hidden text-left transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] ${
                       isSelected
-                        ? 'bg-white border-2 border-[#0A0A0A]'
+                        ? 'bg-white border border-[#0A0A0A] shadow-[inset_0_0_0_1px_#0A0A0A]'
                         : 'bg-[#FAFAFA] hover:bg-white border border-[#E5E5E5] hover:border-[#0A0A0A]/40'
                     }`}
                   >
-                    <div className="aspect-[16/10] w-full rounded-[8px] overflow-hidden border border-[#E5E5E5]/80">
+                    <div className="aspect-[16/10] w-full rounded-none overflow-hidden bg-[#F0F0F0]">
                       <PaperThumbnail id={option.id} />
                     </div>
                     <span
-                      className={`mt-2.5 block text-xs sm:text-sm tracking-[-0.01em] ${
+                      className={`px-3 py-2.5 block text-xs sm:text-sm tracking-[-0.01em] ${
                         isSelected ? 'font-semibold text-[#0A0A0A]' : 'font-medium text-[#525252]'
                       }`}
                     >
@@ -672,17 +686,17 @@ export function PrintBookConfigurator({
                     type="button"
                     onClick={() => setFinishId(option.id)}
                     aria-pressed={isSelected}
-                    className={`group p-3 rounded-[12px] text-left transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] ${
+                    className={`group p-0 rounded-none overflow-hidden text-left transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] ${
                       isSelected
-                        ? 'bg-white border-2 border-[#0A0A0A]'
+                        ? 'bg-white border border-[#0A0A0A] shadow-[inset_0_0_0_1px_#0A0A0A]'
                         : 'bg-[#FAFAFA] hover:bg-white border border-[#E5E5E5] hover:border-[#0A0A0A]/40'
                     }`}
                   >
-                    <div className="aspect-[16/10] w-full rounded-[8px] overflow-hidden border border-[#E5E5E5]/80">
+                    <div className="aspect-[16/10] w-full rounded-none overflow-hidden bg-[#F5F5F5]">
                       <FinishThumbnail id={option.id} />
                     </div>
                     <span
-                      className={`mt-2.5 block text-xs sm:text-sm tracking-[-0.01em] ${
+                      className={`px-3 py-2.5 block text-xs sm:text-sm tracking-[-0.01em] ${
                         isSelected ? 'font-semibold text-[#0A0A0A]' : 'font-medium text-[#525252]'
                       }`}
                     >
@@ -790,7 +804,7 @@ export function PrintBookConfigurator({
                   stroke="#0A0A0A"
                   strokeWidth="1.2"
                 />
-                {selectedBinding?.id === 'coil-bound' &&
+                {selectedBinding?.id === 'spiral-bound' &&
                   [0, 1, 2, 3, 4, 5, 6].map((i) => (
                     <circle
                       key={i}
