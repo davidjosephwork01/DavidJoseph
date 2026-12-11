@@ -38,7 +38,23 @@ const PRINT_BOOK_SIZES = [
   { id: 'custom', label: 'Custom Trim Size', dimensions: 'Tailored dimensions on request' },
 ] as const;
 
-const PHOTO_BOOK_SIZES = STANDARD_BOOK_SIZES;
+const PHOTO_BOOK_SIZES = [
+  { id: 'pocket', label: 'Pocket Book', dimensions: '4.25 × 6.875 in / 108 × 175 mm' },
+  { id: 'digest', label: 'Digest', dimensions: '5.5 × 8.5 in / 140 × 216 mm' },
+  { id: 'a5', label: 'A5', dimensions: '5.83 × 8.27 in / 148 × 210 mm' },
+  { id: 'us-trade', label: 'US Trade', dimensions: '6 × 9 in / 152 × 229 mm' },
+  { id: 'royal', label: 'Royal', dimensions: '6.14 × 9.21 in / 156 × 234 mm' },
+  { id: 'executive', label: 'Executive', dimensions: '7 × 10 in / 178 × 254 mm' },
+  { id: 'crown-quarto', label: 'Crown Quarto', dimensions: '7.44 × 9.68 in / 189 × 246 mm' },
+  { id: 'small-square', label: 'Small Square', dimensions: '7.5 × 7.5 in / 190 × 190 mm' },
+  { id: 'a4', label: 'A4', dimensions: '8.27 × 11.69 in / 210 × 297 mm' },
+  { id: 'square', label: 'Square', dimensions: '8.5 × 8.5 in / 216 × 216 mm' },
+  { id: 'us-letter', label: 'US Letter', dimensions: '8.5 × 11 in / 216 × 279 mm' },
+  { id: 'small-landscape', label: 'Small Landscape', dimensions: '9 × 7 in / 229 × 178 mm' },
+  { id: 'us-letter-landscape', label: 'US Letter Landscape', dimensions: '11 × 8.5 in / 279 × 216 mm' },
+  { id: 'a4-landscape', label: 'A4 Landscape', dimensions: '11.69 × 8.27 in / 297 × 210 mm' },
+  { id: 'novella', label: 'Novella', dimensions: '5 × 8 in / 127 × 203 mm' },
+] as const;
 
 const COMIC_BOOK_SIZES = [
   { id: 'comic-standard', label: 'Comic Book', dimensions: '6.625 × 10.25 in / 168 × 260 mm' },
