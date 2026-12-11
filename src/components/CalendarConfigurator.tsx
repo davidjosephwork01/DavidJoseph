@@ -180,13 +180,12 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
               </h3>
               <div className="p-0 rounded-none overflow-hidden bg-white border border-[#0A0A0A] shadow-[inset_0_0_0_1px_#0A0A0A]">
                 <div className="aspect-[16/10] w-full rounded-none overflow-hidden bg-[#F0F0F0]">
-                  <svg viewBox="0 0 120 72" className="w-full h-full" aria-hidden="true">
-                    <rect width="120" height="72" fill="#F0F0F0" />
-                    <polygon points="22,42 74,16 100,26 48,54" fill="#FFFFFF" stroke="#0A0A0A" strokeWidth="1.1" />
-                    <polyline points="22,46 48,58 100,30" fill="none" stroke="#A3A3A3" strokeWidth="1" />
-                    <polyline points="22,50 48,62 100,34" fill="none" stroke="#A3A3A3" strokeWidth="1" />
-                    <polyline points="22,54 48,66 100,38" fill="none" stroke="#A3A3A3" strokeWidth="1" />
-                  </svg>
+                  <SafeImage
+                    src="/assets/aistudio/Minimalist_White_Paper_Stack_Close-Up_1045b5eb.webp"
+                    alt="100# white coated paper stack close-up"
+                    fallbackTitle="100# White — Coated"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
                 <span className="px-3 py-2.5 block text-xs sm:text-sm font-semibold text-[#0A0A0A]">
                   100# White — Coated

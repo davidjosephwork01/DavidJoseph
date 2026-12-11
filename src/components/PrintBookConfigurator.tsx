@@ -212,14 +212,34 @@ function InteriorThumbnail({ id }: { id: string }) {
 }
 
 function PaperThumbnail({ id }: { id: string }) {
-  const fill = id === '60-cream' ? '#F3EFE6' : id === '80-coated' ? '#FFFFFF' : '#FAFAFA';
+  if (id === '60-cream') {
+    return (
+      <SafeImage
+        src="/assets/aistudio/Curved_Ivory_Notebook_Edge_0ee5799a.webp"
+        alt="60# uncoated cream ivory book paper edge close-up"
+        fallbackTitle="60# Uncoated Cream"
+        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+      />
+    );
+  }
+  if (id === '60-white') {
+    return (
+      <SafeImage
+        src="/assets/aistudio/Curved_Edge_White_Paper_Stack_0541cced.webp"
+        alt="60# uncoated white paper stack close-up"
+        fallbackTitle="60# Uncoated White"
+        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+      />
+    );
+  }
+
   return (
-    <svg viewBox="0 0 120 72" className="w-full h-full" aria-hidden="true">
-      <rect width="120" height="72" fill="#F0F0F0" />
-      <path d="M 18 54 C 36 42, 46 24, 58 14 L 102 18 C 90 30, 80 46, 62 58 Z" fill={fill} stroke="#0A0A0A" strokeWidth="1.1" />
-      <path d="M 24 56 L 62 58 L 102 22" fill="none" stroke="#D4D4D4" strokeWidth="1" />
-      <path d="M 28 59 L 64 61 L 102 26" fill="none" stroke="#D4D4D4" strokeWidth="1" />
-    </svg>
+    <SafeImage
+      src="/assets/aistudio/Minimalist_White_Paper_Stack_Close-Up_1045b5eb.webp"
+      alt="Coated white book paper stack close-up"
+      fallbackTitle={id === '70-coated' ? '70# Coated' : '80# Coated'}
+      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+    />
   );
 }
 
