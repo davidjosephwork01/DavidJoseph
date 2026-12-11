@@ -35,15 +35,20 @@ export function useMobileMiniPreviewVisibility({
     }
 
     const updateScrollZone = () => {
-      const startEl = optionsStartRef.current;
       const rootEl = sectionRootRef.current;
-      if (!startEl || !rootEl) return;
+      const previewEl = mainPreviewRef.current;
+      const pricingEl = document.getElementById('pricing');
+      const anchorEl = pricingEl || optionsStartRef.current || rootEl;
+      if (!anchorEl || !rootEl) return;
 
-      const startRect = startEl.getBoundingClientRect();
+      const anchorRect = anchorEl.getBoundingClientRect();
       const rootRect = rootEl.getBoundingClientRect();
-      const enteredOptions = startRect.top <= window.innerHeight * 0.85;
-      const stillInSection = rootRect.bottom > 120;
-      setInOptionsZone(enteredOptions && stillInSection);
+      const previewRect = previewEl?.getBoundingClientRect();
+
+      // Active as soon as user enters #pricing on mobile, while staying above the main preview card
+      const inPricingSection = anchorRect.top <= window.innerHeight * 0.9 && rootRect.bottom > 100;
+      const aboveMainPreview = previewRect ? previewRect.top > window.innerHeight * 0.94 : true;
+      setInOptionsZone(inPricingSection && aboveMainPreview);
     };
 
     updateScrollZone();

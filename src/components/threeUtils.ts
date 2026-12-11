@@ -233,162 +233,68 @@ export interface BookCoverTexOptions {
 }
 
 /**
- * Builds front-cover CanvasTexture tailored to product type, binding style (Case/Linen/Paperback),
- * and cover finish (Glossy gold editorial accent vs Matte architectural frame), with live local
- * sample photo compositing when available.
+ * Builds a single clean dark grey front-cover CanvasTexture for the 3D book preview,
+ * preserving subtle spine hinge crease and woven texture for Linen Wrap.
  */
 export function createBookCoverTexture({
-  productType,
   bindingId,
   finishId,
-  sizeLabel,
-  onImageLoaded,
 }: BookCoverTexOptions): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
-  canvas.width = 768;
-  canvas.height = 1024;
+  canvas.width = 512;
+  canvas.height = 768;
   const ctx = canvas.getContext('2d')!;
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
 
   const isLinen = bindingId === 'linen-wrap';
-  const isCase = bindingId === 'case-wrap';
   const isGlossy = finishId === 'glossy';
+  const w = canvas.width;
+  const h = canvas.height;
 
-  const drawFrame = (img: HTMLImageElement | null) => {
-    const w = canvas.width;
-    const h = canvas.height;
+  // Single uniform dark grey / charcoal cover tone
+  const bgGrad = ctx.createLinearGradient(0, 0, w, h);
+  bgGrad.addColorStop(0, isGlossy ? '#2B2C2F' : '#323438');
+  bgGrad.addColorStop(1, '#26282B');
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, w, h);
 
-    if (isLinen) {
-      // Textured charcoal + grey woven cloth cover matching Hardcover_Book_Corner_in_Charcoal_and_Grey
-      ctx.fillStyle = '#2B2D30';
-      ctx.fillRect(0, 0, w, h);
+  // Subtle woven grain when Linen Wrap is selected
+  if (isLinen) {
+    ctx.fillStyle = 'rgba(255,255,255,0.03)';
+    for (let i = 0; i < w; i += 4) ctx.fillRect(i, 0, 1, h);
+    for (let j = 0; j < h; j += 4) ctx.fillRect(0, j, w, 1);
 
-      // Subtle cloth cross-grain
-      ctx.fillStyle = 'rgba(255,255,255,0.035)';
-      for (let i = 0; i < w; i += 6) ctx.fillRect(i, 0, 1, h);
-      for (let j = 0; j < h; j += 6) ctx.fillRect(0, j, w, 1);
-
-      // Spine cloth contrast band
-      ctx.fillStyle = '#3E4146';
-      ctx.fillRect(0, 0, 118, h);
-
-      // Debossed rectangular frame
-      ctx.strokeStyle = 'rgba(212, 212, 212, 0.28)';
-      ctx.lineWidth = 3;
-      ctx.strokeRect(156, 120, w - 216, h - 240);
-
-      // Clean foil-stamped title inside frame
-      ctx.fillStyle = '#E6E2D8';
-      ctx.font = '600 42px Georgia, serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(
-        productType === 'photo-book'
-          ? 'FIELD ARCHIVE'
-          : productType === 'yearbook'
-            ? 'ANNUAL EDITION'
-            : 'HARDCOVER EDITION',
-        w * 0.56,
-        360
-      );
-      ctx.fillStyle = 'rgba(230,226,216,0.65)';
-      ctx.font = '500 22px system-ui, sans-serif';
-      ctx.fillText('SMYTH-SEWN LINEN WRAP', w * 0.56, 412);
-    } else if (isCase && !img) {
-      // Deep charcoal smooth case-wrap aesthetic
-      ctx.fillStyle = '#202124';
-      ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = 'rgba(255,255,255,0.08)';
-      ctx.fillRect(54, 0, 3, h);
-      ctx.fillStyle = '#E5E5E5';
-      ctx.font = '600 44px system-ui, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(productType.replace('-', ' ').toUpperCase(), w * 0.52, 420);
-    } else if (img) {
-      drawCoverFit(ctx, img, 0, 0, w, h);
-      // Subtle edge shading near spine hinge
-      const grad = ctx.createLinearGradient(0, 0, 90, 0);
-      grad.addColorStop(0, 'rgba(0,0,0,0.42)');
-      grad.addColorStop(0.5, 'rgba(0,0,0,0.12)');
-      grad.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 90, h);
-    } else {
-      // Immediate crisp synchronous dark editorial placeholder while webp decodes
-      const bgGrad = ctx.createLinearGradient(0, 0, w, h);
-      bgGrad.addColorStop(0, isGlossy ? '#121316' : '#242528');
-      bgGrad.addColorStop(1, '#18181B');
-      ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 0, w, h);
-
-      ctx.strokeStyle = isGlossy ? 'rgba(212, 175, 55, 0.55)' : 'rgba(255,255,255,0.18)';
-      ctx.lineWidth = 3;
-      ctx.strokeRect(72, 86, w - 144, h - 172);
-
-      ctx.fillStyle = isGlossy ? '#E5C158' : '#FAFAFA';
-      ctx.font = '600 46px system-ui, sans-serif';
-      ctx.textAlign = 'center';
-      const title =
-        productType === 'photo-book'
-          ? 'PHOTO BOOK'
-          : productType === 'comic-book'
-            ? 'COMIC ISSUE'
-            : productType === 'magazine'
-              ? 'EDITORIAL'
-              : productType === 'yearbook'
-                ? 'YEARBOOK'
-                : 'DAVID.WORK PRESS';
-      ctx.fillText(title, w / 2, h * 0.44);
-
-      ctx.fillStyle = 'rgba(255,255,255,0.6)';
-      ctx.font = '500 22px system-ui, sans-serif';
-      ctx.fillText(sizeLabel.toUpperCase(), w / 2, h * 0.51);
-    }
-
-    // French groove shadow line near spine edge on hardcovers & paperbacks
-    ctx.fillStyle = 'rgba(0,0,0,0.22)';
-    ctx.fillRect(42, 0, 4, h);
-    ctx.fillStyle = 'rgba(255,255,255,0.08)';
-    ctx.fillRect(46, 0, 2, h);
-
-    // Subtle sheen/band for Matte vs Glossy clarity when user toggles finish
-    if (finishId === 'glossy' && !isLinen) {
-      const glossBand = ctx.createLinearGradient(0, 0, w, h * 0.65);
-      glossBand.addColorStop(0, 'rgba(255,255,255,0.16)');
-      glossBand.addColorStop(0.35, 'rgba(255,255,255,0.02)');
-      glossBand.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.fillStyle = glossBand;
-      ctx.fillRect(0, 0, w, h);
-    }
-
-    tex.needsUpdate = true;
-  };
-
-  drawFrame(null);
-
-  // Pick representative local image matching productType or cover finish
-  const sampleSrc = isLinen
-    ? null
-    : finishId === 'glossy' && productType === 'print-book'
-      ? '/assets/aistudio/Glossy_Black_Book_Mockup_with_Gold_Typography_2b154892.webp'
-      : finishId === 'matte' && productType === 'print-book'
-        ? '/assets/aistudio/Matte_Black_Yellow_Images_Book_Mockup_3bf57769.webp'
-        : productType === 'photo-book'
-          ? '/assets/aistudio/August_Field_Photo_Books_2ff9f624.webp'
-          : productType === 'comic-book'
-            ? '/assets/aistudio/Vivid_Open_Comic_Book_Mockup_e37e66f1.webp'
-            : '/assets/aistudio/LOR___OWL_Forest_Tales_Book_Cover__1__b632e660.webp';
-
-  if (sampleSrc) {
-    loadLocalImage(sampleSrc).then((img) => {
-      if (img) {
-        drawFrame(img);
-        onImageLoaded?.();
-      }
-    });
+    // Subtle charcoal spine band
+    ctx.fillStyle = 'rgba(0,0,0,0.16)';
+    ctx.fillRect(0, 0, 68, h);
   }
 
+  // Subtle spine hinge shadow & french groove line
+  const hingeGrad = ctx.createLinearGradient(0, 0, 56, 0);
+  hingeGrad.addColorStop(0, 'rgba(0,0,0,0.28)');
+  hingeGrad.addColorStop(0.5, 'rgba(0,0,0,0.08)');
+  hingeGrad.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = hingeGrad;
+  ctx.fillRect(0, 0, 56, h);
+
+  ctx.fillStyle = 'rgba(0,0,0,0.25)';
+  ctx.fillRect(32, 0, 3, h);
+  ctx.fillStyle = 'rgba(255,255,255,0.06)';
+  ctx.fillRect(35, 0, 1, h);
+
+  // Gentle top-left studio highlight reflection when Glossy finish is active
+  if (isGlossy && !isLinen) {
+    const glossBand = ctx.createLinearGradient(0, 0, w, h * 0.65);
+    glossBand.addColorStop(0, 'rgba(255,255,255,0.12)');
+    glossBand.addColorStop(0.35, 'rgba(255,255,255,0.02)');
+    glossBand.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = glossBand;
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  tex.needsUpdate = true;
   return tex;
 }
 

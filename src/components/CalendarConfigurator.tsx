@@ -491,15 +491,10 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
               />
             </div>
             <div className="px-2.5 py-1.5 border-t border-[#E5E5E5] bg-white text-center truncate">
-              {hasValidMonths ? (
-                <span className="text-[11px] font-semibold tracking-[-0.01em] text-[#0A0A0A]">
-                  Total: Coming Soon
-                </span>
-              ) : (
-                <span className="text-[11px] font-medium tracking-[-0.01em] text-[#737373]">
-                  Select all options
-                </span>
-              )}
+              <span className="text-[11px] font-medium text-[#737373]">Price: </span>
+              <span className="text-[11px] font-semibold tracking-[-0.01em] text-[#0A0A0A]">
+                Soon
+              </span>
             </div>
           </motion.button>
         )}
