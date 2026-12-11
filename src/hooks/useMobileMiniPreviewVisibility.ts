@@ -7,18 +7,19 @@ interface UseMobileMiniPreviewOptions {
 }
 
 /**
- * Shows the mobile bottom-right floating 3D mini preview once the user reaches
- * Step 1 (Size & Page Count) on mobile (< 1024px), and hides it automatically
- * as soon as the main preview card enters the viewport or user scrolls away.
+ * Shows the mobile bottom-right floating 3D mini preview throughout the Pricing
+ * configurator on mobile (< 1024px), and automatically hides once the main preview
+ * card enters the viewport or the user scrolls out of the Pricing section.
  */
 export function useMobileMiniPreviewVisibility({
   sectionRootRef,
-  optionsStartRef,
   mainPreviewRef,
 }: UseMobileMiniPreviewOptions): boolean {
-  const [isMobile, setIsMobile] = useState(false);
-  const [inOptionsZone, setInOptionsZone] = useState(false);
-  const [isMainPreviewVisible, setIsMainPreviewVisible] = useState(false);
+  const [isMobile, setIsMobile] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 1024 : false
+  );
+  const [inPricingZone, setInPricingZone] = useState<boolean>(false);
+  const [isMainPreviewVisible, setIsMainPreviewVisible] = useState<boolean>(false);
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 1023px)');
@@ -30,56 +31,61 @@ export function useMobileMiniPreviewVisibility({
 
   useEffect(() => {
     if (!isMobile) {
-      setInOptionsZone(false);
-      return;
-    }
-
-    const updateScrollZone = () => {
-      const rootEl = sectionRootRef.current;
-      const previewEl = mainPreviewRef.current;
-      const pricingEl = document.getElementById('pricing');
-      const anchorEl = pricingEl || optionsStartRef.current || rootEl;
-      if (!anchorEl || !rootEl) return;
-
-      const anchorRect = anchorEl.getBoundingClientRect();
-      const rootRect = rootEl.getBoundingClientRect();
-      const previewRect = previewEl?.getBoundingClientRect();
-
-      // Active as soon as user enters #pricing on mobile, while staying above the main preview card
-      const inPricingSection = anchorRect.top <= window.innerHeight * 0.9 && rootRect.bottom > 100;
-      const aboveMainPreview = previewRect ? previewRect.top > window.innerHeight * 0.94 : true;
-      setInOptionsZone(inPricingSection && aboveMainPreview);
-    };
-
-    updateScrollZone();
-    window.addEventListener('scroll', updateScrollZone, { passive: true });
-    window.addEventListener('resize', updateScrollZone, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', updateScrollZone);
-      window.removeEventListener('resize', updateScrollZone);
-    };
-  }, [isMobile, sectionRootRef, optionsStartRef]);
-
-  useEffect(() => {
-    if (!isMobile) {
+      setInPricingZone(false);
       setIsMainPreviewVisible(false);
       return;
     }
-    const previewEl = mainPreviewRef.current;
-    if (!previewEl) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          setIsMainPreviewVisible(entry.isIntersecting);
-        }
-      },
-      { threshold: 0.06 }
-    );
+    const updateVisibility = () => {
+      const rootEl = sectionRootRef.current;
+      const previewEl = mainPreviewRef.current;
+      const pricingEl = document.getElementById('pricing');
+      const anchorEl = pricingEl || rootEl;
 
-    observer.observe(previewEl);
-    return () => observer.disconnect();
-  }, [isMobile, mainPreviewRef]);
+      if (!anchorEl || !rootEl) {
+        setInPricingZone(false);
+        return;
+      }
 
-  return isMobile && inOptionsZone && !isMainPreviewVisible;
+      const anchorRect = anchorEl.getBoundingClientRect();
+      const rootRect = rootEl.getBoundingClientRect();
+
+      // Active while #pricing is in view and we haven't scrolled past the configurator bottom
+      const pricingVisible =
+        anchorRect.top <= window.innerHeight * 0.95 && rootRect.bottom > 80;
+      setInPricingZone(pricingVisible);
+
+      if (previewEl) {
+        const pRect = previewEl.getBoundingClientRect();
+        const visible = pRect.top < window.innerHeight * 0.92 && pRect.bottom > 40;
+        setIsMainPreviewVisible(visible);
+      }
+    };
+
+    updateVisibility();
+    // Re-check right after AnimatePresence enter animations / layout settle
+    const raf1 = requestAnimationFrame(updateVisibility);
+    const timer1 = window.setTimeout(updateVisibility, 180);
+    const timer2 = window.setTimeout(updateVisibility, 420);
+
+    window.addEventListener('scroll', updateVisibility, { passive: true });
+    window.addEventListener('resize', updateVisibility, { passive: true });
+
+    let ro: ResizeObserver | null = null;
+    if (sectionRootRef.current && typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(updateVisibility);
+      ro.observe(sectionRootRef.current);
+    }
+
+    return () => {
+      cancelAnimationFrame(raf1);
+      window.clearTimeout(timer1);
+      window.clearTimeout(timer2);
+      window.removeEventListener('scroll', updateVisibility);
+      window.removeEventListener('resize', updateVisibility);
+      ro?.disconnect();
+    };
+  }, [isMobile, sectionRootRef, mainPreviewRef]);
+
+  return isMobile && inPricingZone && !isMainPreviewVisible;
 }

@@ -192,10 +192,10 @@ export function PricingSection({ onContactClick, onServicesClick }: PricingSecti
                     type="button"
                     onClick={() => setSelectedId(product.id)}
                     aria-pressed={isSelected}
-                    className={`shrink-0 w-[38%] sm:w-[24%] lg:w-auto snap-start group p-0 rounded-none overflow-hidden text-center transition-all duration-200 cursor-pointer border-y border-r first:border-l border-[#E5E5E5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] ${
+                    className={`shrink-0 w-[38%] sm:w-[24%] lg:w-auto snap-start group p-0 rounded-none overflow-hidden text-center transition-colors duration-200 cursor-pointer border-y border-r first:border-l border-[#E5E5E5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] ${
                       isSelected
-                        ? 'relative z-10 bg-white shadow-[inset_0_0_0_1.5px_#0A0A0A]'
-                        : 'bg-[#FAFAFA] hover:bg-white hover:border-[#0A0A0A]/40'
+                        ? 'relative z-10 bg-white border-b-[#0A0A0A] shadow-[inset_0_-1.5px_0_0_#0A0A0A]'
+                        : 'bg-[#FAFAFA] hover:bg-white hover:border-b-[#0A0A0A]/45'
                     }`}
                   >
                     <div className="aspect-[16/10] w-full rounded-none overflow-hidden bg-[#F5F5F5]">

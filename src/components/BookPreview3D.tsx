@@ -227,14 +227,15 @@ export function BookPreview3D({
       const isLinen = bId === 'linen-wrap';
       const isGlossy = fId === 'glossy';
 
-      const maxSpine = isSaddle ? 0.08 : 0.36;
-      const minSpine = isSaddle ? 0.032 : 0.068;
+      // Normal, true-to-life book thickness proportions across binding styles
+      const minSpine = isSaddle ? 0.022 : isHardcover ? 0.062 : 0.048;
+      const maxSpine = isSaddle ? 0.056 : isHardcover ? 0.195 : 0.165;
       const normPages = THREE.MathUtils.clamp((effectivePages - 20) / 560, 0, 1);
       const stackT = THREE.MathUtils.lerp(minSpine, maxSpine, Math.pow(normPages, 0.72));
       const halfT = stackT * 0.5;
 
-      const overhang = isHardcover ? 0.038 : 0.0;
-      const boardT = isHardcover ? 0.022 : isSaddle ? 0.007 : 0.009;
+      const overhang = isHardcover ? 0.036 : 0.0;
+      const boardT = isHardcover ? 0.02 : isSaddle ? 0.006 : 0.008;
       const coverW = pageW + overhang;
       const coverH = pageH + overhang * 2;
 
@@ -296,7 +297,7 @@ export function BookPreview3D({
 
       const coverBoardMat = track(
         new THREE.MeshPhysicalMaterial({
-          color: isLinen ? 0x2c2e31 : isHardcover ? 0x1e2022 : 0x1c1c1e,
+          color: isLinen ? 0x2c2e31 : isHardcover ? 0x1e2022 : 0x282a2d,
           roughness: isLinen ? 0.88 : isGlossy ? 0.2 : 0.72,
           clearcoat: isGlossy && !isLinen ? 0.85 : 0,
           clearcoatRoughness: 0.1,
@@ -468,8 +469,8 @@ export function BookPreview3D({
       let spineMesh: THREE.Mesh | null = null;
       if (isSpiral) {
         const ringCount = 13;
-        const ringRadius = Math.max(halfT + boardT + 0.015, 0.062);
-        const tubeRadius = 0.011;
+        const ringRadius = Math.max(halfT + boardT + 0.015, 0.044);
+        const tubeRadius = 0.0085;
         const ringGeo = track(new THREE.TorusGeometry(ringRadius, tubeRadius, 12, 24));
         const ringMat = track(
           new THREE.MeshStandardMaterial({
@@ -482,22 +483,67 @@ export function BookPreview3D({
         const dummy = new THREE.Object3D();
         for (let i = 0; i < ringCount; i++) {
           const zOff = THREE.MathUtils.lerp(-pageH * 0.44, pageH * 0.44, i / (ringCount - 1));
-          dummy.position.set(-0.014, boardT + halfT, zOff);
+          dummy.position.set(-0.012, boardT + halfT, zOff);
           dummy.rotation.set(0, 0, Math.PI * 0.06);
           dummy.updateMatrix();
           inst.setMatrixAt(i, dummy.matrix);
         }
         inst.castShadow = true;
         root.add(inst);
+      } else if (isSaddle) {
+        // Saddle Stitch: smooth rounded cylindrical fold along the spine edge + arched capsule staples
+        const spineTotalT = stackT + boardT * 2;
+        const foldRadius = spineTotalT * 0.5;
+        const spineGeo = track(
+          new THREE.CylinderGeometry(
+            foldRadius,
+            foldRadius,
+            coverH,
+            24,
+            1,
+            false,
+            Math.PI,
+            Math.PI
+          )
+        );
+        const spineMat = track(
+          new THREE.MeshPhysicalMaterial({
+            color: 0x2a2c30,
+            roughness: isGlossy ? 0.18 : 0.7,
+            clearcoat: isGlossy ? 0.9 : 0.04,
+            clearcoatRoughness: 0.08,
+          })
+        );
+        spineMesh = new THREE.Mesh(spineGeo, spineMat);
+        spineMesh.rotation.x = Math.PI / 2;
+        spineMesh.position.set(0, foldRadius, 0);
+        spineMesh.castShadow = true;
+        root.add(spineMesh);
+
+        // Two slim rounded metallic silver staples seated along the curved spine crest
+        const stapleGeo = track(new THREE.CapsuleGeometry(0.0042, 0.085, 6, 12));
+        const stapleMat = track(
+          new THREE.MeshStandardMaterial({
+            color: 0xe4e4e7,
+            metalness: 0.9,
+            roughness: 0.2,
+          })
+        );
+        [-pageH * 0.24, pageH * 0.24].forEach((zPos) => {
+          const st = new THREE.Mesh(stapleGeo, stapleMat);
+          st.rotation.x = Math.PI / 2;
+          st.position.set(-foldRadius * 0.96, foldRadius, zPos);
+          root.add(st);
+        });
       } else {
-        // Spine wrap strip (Charcoal/Linen/Perfect Bound/Saddle Stitch fold)
+        // Square PUR / Hardcover Spine wrap strip
         const spineTotalT = stackT + boardT * 2;
         const spineGeo = track(
           new THREE.BoxGeometry(boardT * 1.15, spineTotalT, coverH)
         );
         const spineMat = track(
           new THREE.MeshPhysicalMaterial({
-            color: isLinen ? 0x3b3e42 : isHardcover ? 0x222427 : 0x18181a,
+            color: isLinen ? 0x3b3e42 : isHardcover ? 0x222427 : 0x242629,
             roughness: isLinen ? 0.88 : isGlossy ? 0.2 : 0.7,
             clearcoat: isGlossy && !isLinen ? 0.85 : 0,
             bumpMap: isLinen ? linenBumpTex : null,
@@ -508,23 +554,6 @@ export function BookPreview3D({
         spineMesh.position.set(-boardT * 0.55, spineTotalT * 0.5, 0);
         spineMesh.castShadow = true;
         root.add(spineMesh);
-
-        if (isSaddle) {
-          // Two shiny silver staples along the spine exterior
-          const stapleGeo = track(new THREE.BoxGeometry(0.012, 0.016, 0.09));
-          const stapleMat = track(
-            new THREE.MeshStandardMaterial({
-              color: 0xd4d4d8,
-              metalness: 0.88,
-              roughness: 0.22,
-            })
-          );
-          [-pageH * 0.24, pageH * 0.24].forEach((zPos) => {
-            const st = new THREE.Mesh(stapleGeo, stapleMat);
-            st.position.set(-boardT * 1.12, spineTotalT * 0.5, zPos);
-            root.add(st);
-          });
-        }
       }
 
       bookRoot.add(root);

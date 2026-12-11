@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Check, ChevronDown, ArrowRight, RotateCcw } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { SafeImage } from './SafeImage';
@@ -468,37 +469,41 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
         </div>
       </div>
 
-      {/* Mobile Bottom-Right Floating Corner Preview (auto-hides when main preview enters view) */}
-      <AnimatePresence>
-        {showMobileMini && (
-          <motion.button
-            type="button"
-            initial={{ opacity: 0, y: 14, scale: 0.94 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.94 }}
-            transition={{ duration: 0.22, ease: SMOOTH_EASE }}
-            onClick={() =>
-              mainPreviewRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-            }
-            aria-label="Scroll to full calendar preview"
-            className="lg:hidden fixed bottom-4 right-4 z-30 w-[142px] p-0 bg-white border border-[#0A0A0A]/20 rounded-none shadow-[0_12px_30px_rgba(10,10,10,0.16)] overflow-hidden text-left cursor-pointer"
-          >
-            <div className="h-[92px] w-full bg-[#ECECEC]">
-              <CalendarPreview3D
-                compact
-                sizeId={sizeId}
-                months={hasValidMonths ? parsedMonths : 12}
-              />
-            </div>
-            <div className="px-2.5 py-1.5 border-t border-[#E5E5E5] bg-white text-center truncate">
-              <span className="text-[11px] font-medium text-[#737373]">Price: </span>
-              <span className="text-[11px] font-semibold tracking-[-0.01em] text-[#0A0A0A]">
-                Soon
-              </span>
-            </div>
-          </motion.button>
+      {/* Mobile Bottom-Right Floating Corner Preview (portaled to body so fixed positioning stays pinned to viewport) */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {showMobileMini && (
+              <motion.button
+                type="button"
+                initial={{ opacity: 0, y: 14, scale: 0.94 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 12, scale: 0.94 }}
+                transition={{ duration: 0.22, ease: SMOOTH_EASE }}
+                onClick={() =>
+                  mainPreviewRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+                }
+                aria-label="Scroll to full calendar preview"
+                className="lg:hidden fixed bottom-4 right-4 z-30 w-[136px] p-0 bg-white border border-[#0A0A0A]/25 rounded-none shadow-[0_12px_30px_rgba(10,10,10,0.18)] overflow-hidden text-left cursor-pointer"
+              >
+                <div className="h-[92px] w-full bg-[#ECECEC]">
+                  <CalendarPreview3D
+                    compact
+                    sizeId={sizeId}
+                    months={hasValidMonths ? parsedMonths : 12}
+                  />
+                </div>
+                <div className="px-2.5 py-1.5 border-t border-[#E5E5E5] bg-white text-center truncate">
+                  <span className="text-[11px] font-medium text-[#737373]">Price: </span>
+                  <span className="text-[11px] font-semibold tracking-[-0.01em] text-[#0A0A0A]">
+                    Soon
+                  </span>
+                </div>
+              </motion.button>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </div>
   );
 }
