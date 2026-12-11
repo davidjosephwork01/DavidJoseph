@@ -14,7 +14,8 @@ export type ServiceIconKey =
   | 'visitingCards'
   | 'worksheets'
   | 'pens'
-  | 'panaflex';
+  | 'panaflex'
+  | 'yearbook';
 
 export type ServiceCategory =
   | 'Books & Publications'
@@ -81,12 +82,13 @@ export interface WorkItem {
   imageAlt: string;
 }
 
-export type PageId = 'home' | 'services' | 'works' | 'about' | 'contact';
+export type PageId = 'home' | 'services' | 'works' | 'pricing' | 'about' | 'contact';
 
 export const PAGE_DIRECTORY: { id: PageId; label: string; summary: string }[] = [
   { id: 'home', label: 'Home', summary: 'Quality-first bulk printing, delivered worldwide' },
   { id: 'services', label: 'Services', summary: 'Books, Worksheets, Notebooks, Diaries, Calendars & Cards' },
   { id: 'works', label: 'Our Works', summary: 'Finished books, notebooks, diaries, calendars, cards & press work' },
+  { id: 'pricing', label: 'Pricing', summary: 'Bulk printing rates — Coming Soon' },
   { id: 'about', label: 'About', summary: 'Craftsmanship, careful checks & worldwide service' },
   { id: 'contact', label: 'Contact', summary: 'Message our print team directly' },
 ];
@@ -115,6 +117,7 @@ export const IMAGES = {
   schoolWorksheets: '/src/assets/images/service_school_worksheets_1796640405429.jpg',
   customPens: '/src/assets/images/service_custom_pens_1796814623727.jpg',
   panaflex: '/src/assets/images/service_panaflex_1796814623917.jpg',
+  yearbook: '/src/assets/images/service_yearbook_1796974938174.jpg',
 } as const;
 
 export const CATEGORY_SHOWCASE: CategoryCardInfo[] = [
@@ -247,8 +250,23 @@ export const PRINT_SERVICES: PrintService[] = [
     imageAlt: 'Linen-bound Smyth-sewn hardcover storybooks with ribbon bookmarks',
   },
   {
-    id: 'educational-books',
+    id: 'yearbooks',
     number: '08',
+    category: 'Books & Publications',
+    title: 'Yearbooks',
+    shortDescription: 'School & university hardcover editions.',
+    subtitle: 'Full-color school, college, and commemorative yearbooks with durable Smyth-sewn bindings and protective matte or glossy covers.',
+    iconKey: 'yearbook',
+    bindingType: 'Hardcover (Linen + Dust Jacket)',
+    sizes: '8.5" x 11" (US Letter), 9" x 12", A4, or 8.5" x 8.5" square trim',
+    papers: '80lb–100lb coated silk or gloss archival art stock for sharp portraits',
+    binding: 'Case wrap hardcover, linen cloth wrap with foil stamp, or PUR paperback',
+    image: IMAGES.yearbook,
+    imageAlt: 'Hardcover school and university yearbook with monochrome linen and matte finish',
+  },
+  {
+    id: 'educational-books',
+    number: '09',
     category: 'Education & Worksheets',
     title: 'Educational Books',
     shortDescription: 'Durable textbooks & study workbooks.',
@@ -455,6 +473,14 @@ export const OUR_WORKS: WorkItem[] = [
     description: 'Crisp black line illustrations printed on thick uncoated offset pages.',
     image: IMAGES.coloringBooks,
     imageAlt: 'Open coloring book showing crisp black line-art illustrations on thick white paper',
+  },
+  {
+    id: 'work-yearbooks',
+    title: 'School & University Yearbooks',
+    category: 'Books & Publications',
+    description: 'Archival silk and gloss portrait spreads bound in sturdy case-wrap and linen hardcovers.',
+    image: IMAGES.yearbook,
+    imageAlt: 'Hardcover school and university yearbook with monochrome linen and matte finish',
   },
   {
     id: 'work-educational',

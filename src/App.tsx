@@ -9,12 +9,13 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { ServicesSection } from './components/ServicesSection';
 import { WorksSection } from './components/WorksSection';
+import { PricingSection } from './components/PricingSection';
 import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import type { PageId } from './data/printingData';
 
-const VALID_PAGES: PageId[] = ['home', 'services', 'works', 'about', 'contact'];
+const VALID_PAGES: PageId[] = ['home', 'services', 'works', 'pricing', 'about', 'contact'];
 
 function getHashPage(): PageId {
   const hash = window.location.hash.replace('#', '') as PageId;
@@ -73,6 +74,13 @@ export default function App() {
 
                 {activePage === 'works' && (
                   <WorksSection onContactClick={() => navigateTo('contact')} />
+                )}
+
+                {activePage === 'pricing' && (
+                  <PricingSection
+                    onContactClick={() => navigateTo('contact')}
+                    onServicesClick={() => navigateTo('services')}
+                  />
                 )}
 
                 {activePage === 'about' && (
