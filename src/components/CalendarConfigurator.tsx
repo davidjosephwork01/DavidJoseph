@@ -41,15 +41,9 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         {/* Left Column: Calendar Options */}
         <div className="lg:col-span-7 space-y-10">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-[#0A0A0A]">
-              Calendar
-            </h2>
-            <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-[12px] px-4 py-3 text-xs text-[#525252] max-w-sm">
-              <span className="font-semibold text-[#0A0A0A] block">Bulk Print Ready</span>
-              Twin-loop Wire-O binding with drilled hanger hole and prepress bleed verification.
-            </div>
-          </div>
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-[#0A0A0A]">
+            Calendar
+          </h2>
 
           {/* 1. Calendar Size & Page Count */}
           <div className="space-y-4">
@@ -273,7 +267,7 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
         </div>
 
         {/* Right Column: Sticky Live Preview & Configuration Summary */}
-        <div className="lg:col-span-5 lg:sticky lg:top-20">
+        <div className="lg:col-span-5 lg:sticky lg:top-[max(5.5rem,calc(50vh-17rem))]">
           <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-[20px] p-5 sm:p-6">
             {/* 3D Calendar Preview Viewport */}
             <div className="relative aspect-[16/10] w-full rounded-[14px] overflow-hidden bg-[#ECECEC] border border-[#E5E5E5] flex items-center justify-center">

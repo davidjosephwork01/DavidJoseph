@@ -52,7 +52,7 @@ export default function App() {
         <div className="hidden md:block h-[56px] bg-[#0A0A0A] shrink-0" aria-hidden="true" />
 
         <div className="flex-1 md:px-1.5">
-          <main className="bg-white rounded-t-[16px] md:rounded-[10px] overflow-hidden min-h-[72vh]">
+          <main className="bg-white rounded-t-[16px] md:rounded-[10px] overflow-x-clip min-h-[72vh]">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={activePage}

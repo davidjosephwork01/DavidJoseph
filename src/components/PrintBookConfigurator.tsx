@@ -314,23 +314,9 @@ export function PrintBookConfigurator({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         {/* Left Column: Step-by-Step Book Options */}
         <div className="lg:col-span-7 space-y-10">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-[#0A0A0A]">
-              {productTitle}
-            </h2>
-            <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-[12px] px-4 py-3 text-xs text-[#525252] max-w-sm">
-              <span className="font-semibold text-[#0A0A0A] block">Bulk Print Ready</span>
-              {isPhotoBook
-                ? 'Archival photographic color reproduction with free prepress bleed verification.'
-                : isComicBook
-                  ? 'Full-bleed sequential art registration and cover spread prepress check included.'
-                  : isMagazine
-                    ? 'Crisp editorial color spreads and full-bleed cover alignment checked before press.'
-                    : isYearbook
-                      ? 'Durable Smyth-sewn archival memory book binding and portrait color calibration included.'
-                      : 'All combinations include free prepress bleed & spine check before press.'}
-            </div>
-          </div>
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-[#0A0A0A]">
+            {productTitle}
+          </h2>
 
           {/* 1. Book Size & Page Count */}
           <div>
@@ -781,7 +767,7 @@ export function PrintBookConfigurator({
         </div>
 
         {/* Right Column: Sticky Live Preview & Configuration Summary */}
-        <div className="lg:col-span-5 lg:sticky lg:top-20">
+        <div className="lg:col-span-5 lg:sticky lg:top-[max(5.5rem,calc(50vh-17rem))]">
           <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-[20px] p-5 sm:p-6">
             {/* 3D Book Preview Viewport */}
             <div className="relative aspect-[16/10] w-full rounded-[14px] overflow-hidden bg-[#ECECEC] border border-[#E5E5E5] flex items-center justify-center">

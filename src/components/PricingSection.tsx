@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, BookOpen } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { IMAGES, PRINT_SERVICES } from '../data/printingData';
 import { SafeImage } from './SafeImage';
@@ -93,8 +93,8 @@ export function PricingSection({ onContactClick, onServicesClick }: PricingSecti
   return (
     <section id="pricing" className="bg-white py-12 sm:py-20 border-b border-[#E5E5E5]">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-        {/* Top Split Header matching reference layout in monochrome website theme */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        {/* Top Split Header */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start lg:items-center">
           <div className="lg:col-span-7">
             <motion.h1
               initial={{ opacity: 0, y: 18, filter: 'blur(14px)' }}
@@ -104,45 +104,30 @@ export function PricingSection({ onContactClick, onServicesClick }: PricingSecti
             >
               Pricing Calculator
             </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 12, filter: 'blur(8px)' }}
-              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              transition={{ duration: 0.8, delay: 0.14, ease: SMOOTH_EASE }}
-              className="mt-4 sm:mt-5 text-base sm:text-lg text-[#525252] leading-relaxed max-w-xl will-change-[transform,opacity,filter]"
-            >
-              Select your print format below to inspect paper and binding options, explore product details, or request a tailored bulk printing quote.
-            </motion.p>
           </div>
 
           <FadeIn delay={0.12} className="lg:col-span-5">
-            <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-[16px] p-6 sm:p-7 flex items-start gap-5">
-              <div className="w-12 h-12 rounded-[12px] bg-white border border-[#E5E5E5] flex items-center justify-center shrink-0">
-                <BookOpen className="w-6 h-6 text-[#0A0A0A]" strokeWidth={1.5} aria-hidden="true" />
+            <div className="space-y-4 text-sm sm:text-base">
+              <div>
+                <p className="text-[#525252]">Need details about product options?</p>
+                <button
+                  type="button"
+                  onClick={onServicesClick}
+                  className="mt-1 inline-block font-medium text-[#0A0A0A] underline underline-offset-4 decoration-[#0A0A0A]/40 hover:decoration-[#0A0A0A] transition-colors cursor-pointer"
+                >
+                  More about our products
+                </button>
               </div>
 
-              <div className="space-y-3.5 text-sm">
-                <div>
-                  <p className="text-[#525252]">Need details about product options?</p>
-                  <button
-                    type="button"
-                    onClick={onServicesClick}
-                    className="mt-0.5 font-medium text-[#0A0A0A] underline underline-offset-4 decoration-[#0A0A0A]/40 hover:decoration-[#0A0A0A] transition-colors cursor-pointer"
-                  >
-                    More about our products
-                  </button>
-                </div>
-
-                <div>
-                  <p className="text-[#525252]">Get volume pricing on bulk orders</p>
-                  <button
-                    type="button"
-                    onClick={onContactClick}
-                    className="mt-0.5 font-medium text-[#0A0A0A] underline underline-offset-4 decoration-[#0A0A0A]/40 hover:decoration-[#0A0A0A] transition-colors cursor-pointer"
-                  >
-                    Contact us
-                  </button>
-                </div>
+              <div>
+                <p className="text-[#525252]">Get volume pricing on bulk orders</p>
+                <button
+                  type="button"
+                  onClick={onContactClick}
+                  className="mt-1 inline-block font-medium text-[#0A0A0A] underline underline-offset-4 decoration-[#0A0A0A]/40 hover:decoration-[#0A0A0A] transition-colors cursor-pointer"
+                >
+                  Contact us
+                </button>
               </div>
             </div>
           </FadeIn>
@@ -150,7 +135,7 @@ export function PricingSection({ onContactClick, onServicesClick }: PricingSecti
 
         {/* Choose a Product Type Row */}
         <FadeIn delay={0.16}>
-          <div className="mt-12 sm:mt-16 flex flex-col lg:flex-row lg:items-center gap-5 lg:gap-6">
+          <div className="mt-8 sm:mt-12 flex flex-col lg:flex-row lg:items-center gap-5 lg:gap-6">
             <div className="lg:w-36 shrink-0">
               <span className="text-sm sm:text-base font-medium text-[#0A0A0A] leading-snug block">
                 Choose a product type
@@ -166,13 +151,13 @@ export function PricingSection({ onContactClick, onServicesClick }: PricingSecti
                     type="button"
                     onClick={() => setSelectedId(product.id)}
                     aria-pressed={isSelected}
-                    className={`group p-2.5 rounded-[12px] text-center transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] ${
+                    className={`group p-0 rounded-none overflow-hidden text-center transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] ${
                       isSelected
-                        ? 'bg-white border-2 border-[#0A0A0A]'
+                        ? 'bg-white border border-[#0A0A0A] shadow-[inset_0_0_0_1px_#0A0A0A]'
                         : 'bg-[#FAFAFA] hover:bg-white border border-[#E5E5E5] hover:border-[#0A0A0A]/40'
                     }`}
                   >
-                    <div className="aspect-[16/10] w-full rounded-[8px] overflow-hidden bg-[#F5F5F5] border border-[#E5E5E5]/70">
+                    <div className="aspect-[16/10] w-full rounded-none overflow-hidden bg-[#F5F5F5]">
                       <SafeImage
                         src={product.image}
                         alt={product.imageAlt}
@@ -181,7 +166,7 @@ export function PricingSection({ onContactClick, onServicesClick }: PricingSecti
                       />
                     </div>
                     <span
-                      className={`mt-2.5 block text-xs sm:text-[13px] tracking-[-0.01em] truncate ${
+                      className={`px-2 py-2.5 block text-xs sm:text-[13px] tracking-[-0.01em] truncate ${
                         isSelected ? 'font-semibold text-[#0A0A0A]' : 'font-medium text-[#525252]'
                       }`}
                     >
