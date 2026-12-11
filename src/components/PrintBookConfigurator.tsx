@@ -15,23 +15,30 @@ interface PrintBookConfiguratorProps {
   onContactClick: () => void;
 }
 
-const PRINT_BOOK_SIZES = [
+const STANDARD_BOOK_SIZES = [
   { id: 'pocket', label: 'Pocket Book', dimensions: '4.25 × 6.875 in / 108 × 175 mm' },
+  { id: 'novella', label: 'Novella', dimensions: '5 × 8 in / 127 × 203 mm' },
   { id: 'digest', label: 'Digest', dimensions: '5.5 × 8.5 in / 140 × 216 mm' },
+  { id: 'a5', label: 'A5', dimensions: '5.83 × 8.27 in / 148 × 210 mm' },
   { id: 'us-trade', label: 'US Trade', dimensions: '6 × 9 in / 152 × 229 mm' },
-  { id: 'us-letter', label: 'US Letter', dimensions: '8.5 × 11 in / 216 × 279 mm' },
+  { id: 'royal', label: 'Royal', dimensions: '6.14 × 9.21 in / 156 × 234 mm' },
+  { id: 'executive', label: 'Executive', dimensions: '7 × 10 in / 178 × 254 mm' },
+  { id: 'crown-quarto', label: 'Crown Quarto', dimensions: '7.44 × 9.68 in / 189 × 246 mm' },
+  { id: 'small-square', label: 'Small Square', dimensions: '7.5 × 7.5 in / 190 × 190 mm' },
+  { id: 'a4', label: 'A4', dimensions: '8.27 × 11.69 in / 210 × 297 mm' },
   { id: 'square', label: 'Square', dimensions: '8.5 × 8.5 in / 216 × 216 mm' },
+  { id: 'us-letter', label: 'US Letter', dimensions: '8.5 × 11 in / 216 × 279 mm' },
+  { id: 'small-landscape', label: 'Small Landscape', dimensions: '9 × 7 in / 229 × 178 mm' },
+  { id: 'us-letter-landscape', label: 'US Letter Landscape', dimensions: '11 × 8.5 in / 279 × 216 mm' },
+  { id: 'a4-landscape', label: 'A4 Landscape', dimensions: '11.69 × 8.27 in / 297 × 210 mm' },
+] as const;
+
+const PRINT_BOOK_SIZES = [
+  ...STANDARD_BOOK_SIZES,
   { id: 'custom', label: 'Custom Trim Size', dimensions: 'Tailored dimensions on request' },
 ] as const;
 
-const PHOTO_BOOK_SIZES = [
-  { id: 'small-square', label: 'Small Square', dimensions: '7.5 × 7.5 in / 191 × 191 mm' },
-  { id: 'square', label: 'Square', dimensions: '8.5 × 8.5 in / 216 × 216 mm' },
-  { id: 'small-landscape', label: 'Small Landscape', dimensions: '9 × 7 in / 229 × 178 mm' },
-  { id: 'us-letter', label: 'US Letter', dimensions: '8.5 × 11 in / 216 × 279 mm' },
-  { id: 'us-letter-landscape', label: 'US Letter Landscape', dimensions: '11 × 8.5 in / 279 × 216 mm' },
-  { id: 'a4', label: 'A4 Portrait', dimensions: '8.27 × 11.69 in / 210 × 297 mm' },
-] as const;
+const PHOTO_BOOK_SIZES = STANDARD_BOOK_SIZES;
 
 const COMIC_BOOK_SIZES = [
   { id: 'comic-standard', label: 'Comic Book', dimensions: '6.625 × 10.25 in / 168 × 260 mm' },
@@ -111,7 +118,7 @@ function BindingThumbnail({ id }: { id: string }) {
   if (id === 'perfect-bound') {
     return (
       <SafeImage
-        src="/assets/aistudio/Dark_Grey_Perfect-Bound_Book_Corner_d73ae3fc.png"
+        src="/assets/aistudio/Dark_Grey_Perfect-Bound_Book_Corner_d73ae3fc.webp"
         alt="Dark grey perfect bound book spine corner"
         fallbackTitle="Perfect Bound"
         className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
@@ -121,7 +128,7 @@ function BindingThumbnail({ id }: { id: string }) {
   if (id === 'spiral-bound') {
     return (
       <SafeImage
-        src="/assets/aistudio/Black_Spiral_Binding_on_White_Pages_7aab3ca3.png"
+        src="/assets/aistudio/Black_Spiral_Binding_on_White_Pages_7aab3ca3.webp"
         alt="Black spiral binding on white pages"
         fallbackTitle="Spiral Bound"
         className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
@@ -131,7 +138,7 @@ function BindingThumbnail({ id }: { id: string }) {
   if (id === 'saddle-stitch') {
     return (
       <SafeImage
-        src="/assets/aistudio/Dark_Gray_Stapled_Notebook_Close-Up_0eb530b0.png"
+        src="/assets/aistudio/Dark_Gray_Stapled_Notebook_Close-Up_0eb530b0.webp"
         alt="Dark grey saddle stitched folded spine with staples"
         fallbackTitle="Saddle Stitch"
         className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
@@ -157,7 +164,7 @@ function InteriorThumbnail({ id }: { id: string }) {
   if (id === 'std-bw') {
     return (
       <SafeImage
-        src="/assets/aistudio/Professional_Document_Page_Close-Up_8f5cd5c5.png"
+        src="/assets/aistudio/Professional_Document_Page_Close-Up_8f5cd5c5.webp"
         alt="Standard black and white printed text page close-up"
         fallbackTitle="Standard B&W"
         className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
@@ -167,7 +174,7 @@ function InteriorThumbnail({ id }: { id: string }) {
   if (id === 'std-color') {
     return (
       <SafeImage
-        src="/assets/aistudio/Communication_Skills_Workbook_Page__1__02b655c6.png"
+        src="/assets/aistudio/Communication_Skills_Workbook_Page__1__02b655c6.webp"
         alt="Standard color printed workbook page"
         fallbackTitle="Standard Color"
         className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
@@ -175,33 +182,24 @@ function InteriorThumbnail({ id }: { id: string }) {
     );
   }
 
-  const isColor = id === 'prem-color';
-  const isPremium = id === 'prem-bw' || id === 'prem-color';
+  if (id === 'prem-bw') {
+    return (
+      <SafeImage
+        src="/assets/aistudio/Monochrome_Waterfront_Reflections_4b9edad7.webp"
+        alt="Premium black and white photographic interior page"
+        fallbackTitle="Premium B&W"
+        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+      />
+    );
+  }
 
   return (
-    <svg viewBox="0 0 120 72" className="w-full h-full" aria-hidden="true">
-      <rect width="120" height="72" fill="#F5F5F5" />
-      <rect x="18" y="12" width="41" height="48" fill="#FFFFFF" stroke="#D4D4D4" strokeWidth="1" />
-      <rect x="61" y="12" width="41" height="48" fill="#FFFFFF" stroke="#D4D4D4" strokeWidth="1" />
-      <line x1="60" y1="12" x2="60" y2="60" stroke="#A3A3A3" strokeWidth="1" />
-      <line x1="24" y1="20" x2="52" y2="20" stroke="#0A0A0A" strokeWidth="1.6" />
-      <line x1="24" y1="26" x2="50" y2="26" stroke="#737373" strokeWidth="1.2" />
-      <line x1="24" y1="31" x2="46" y2="31" stroke="#737373" strokeWidth="1.2" />
-      <line x1="24" y1="36" x2="51" y2="36" stroke="#737373" strokeWidth="1.2" />
-      <rect
-        x="67"
-        y="19"
-        width="28"
-        height="22"
-        rx="2"
-        fill={isColor ? (isPremium ? '#262626' : '#737373') : isPremium ? '#0A0A0A' : '#D4D4D4'}
-      />
-      {isColor && (
-        <circle cx="76" cy="27" r="4" fill="#FFFFFF" fillOpacity={isPremium ? '0.9' : '0.6'} />
-      )}
-      <line x1="67" y1="47" x2="93" y2="47" stroke="#737373" strokeWidth="1.2" />
-      <line x1="67" y1="52" x2="86" y2="52" stroke="#737373" strokeWidth="1.2" />
-    </svg>
+    <SafeImage
+      src="/assets/aistudio/Vibrant_Waterfront_Village_Reflection_83ab853f.webp"
+      alt="Premium color photographic interior page"
+      fallbackTitle="Premium Color"
+      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+    />
   );
 }
 
@@ -218,18 +216,24 @@ function PaperThumbnail({ id }: { id: string }) {
 }
 
 function FinishThumbnail({ id }: { id: string }) {
-  const isGloss = id === 'glossy';
+  if (id === 'glossy') {
+    return (
+      <SafeImage
+        src="/assets/aistudio/Glossy_Black_Book_Mockup_with_Gold_Typography_2b154892.webp"
+        alt="Glossy hardcover book mockup with reflective sheen"
+        fallbackTitle="Glossy"
+        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+      />
+    );
+  }
+
   return (
-    <svg viewBox="0 0 120 72" className="w-full h-full" aria-hidden="true">
-      <rect width="120" height="72" fill="#F5F5F5" />
-      <polygon points="24,18 92,10 102,48 34,56" fill={isGloss ? '#171717' : '#262626'} stroke="#0A0A0A" strokeWidth="1.2" />
-      <polygon points="34,56 102,48 100,56 32,64" fill="#FFFFFF" stroke="#0A0A0A" strokeWidth="1.1" />
-      {isGloss && (
-        <polygon points="44,16 64,13 42,55 28,56" fill="#FFFFFF" fillOpacity="0.22" />
-      )}
-      <line x1="42" y1="28" x2="78" y2="23" stroke="#FFFFFF" strokeWidth="2" strokeOpacity="0.85" />
-      <line x1="44" y1="35" x2="68" y2="32" stroke="#FFFFFF" strokeWidth="1.4" strokeOpacity="0.55" />
-    </svg>
+    <SafeImage
+      src="/assets/aistudio/Matte_Black_Yellow_Images_Book_Mockup_3bf57769.webp"
+      alt="Matte black hardcover book mockup with smooth non-reflective finish"
+      fallbackTitle="Matte"
+      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+    />
   );
 }
 
@@ -377,14 +381,18 @@ export function PrintBookConfigurator({
                 </label>
                 <input
                   id="page-count-input"
-                  type="number"
-                  min={minPages}
-                  max={maxPages}
-                  step={1}
+                  type="text"
                   inputMode="numeric"
+                  pattern="[0-9]*"
+                  maxLength={4}
+                  aria-valuemin={minPages}
+                  aria-valuemax={maxPages}
                   placeholder="Page Count"
                   value={pageCount}
-                  onChange={(e) => setPageCount(e.target.value)}
+                  onChange={(e) => {
+                    const digitsOnly = e.target.value.replace(/\D/g, '').slice(0, 4);
+                    setPageCount(digitsOnly);
+                  }}
                   className="w-full h-11 px-3.5 bg-white border border-[#0A0A0A]/25 focus:border-[#0A0A0A] rounded-[10px] text-sm text-[#0A0A0A] tabular-nums focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]/15"
                 />
                 <div className="mt-1.5 flex justify-end">
@@ -782,10 +790,10 @@ export function PrintBookConfigurator({
 
         {/* Right Column: Sticky Live Preview & Configuration Summary */}
         <div className="lg:col-span-5 lg:sticky lg:top-[max(5.5rem,calc(50vh-17rem))]">
-          <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-[20px] p-5 sm:p-6">
+          <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-none overflow-hidden">
             {/* 3D Book Preview Viewport */}
-            <div className="relative aspect-[16/10] w-full rounded-[14px] overflow-hidden bg-[#ECECEC] border border-[#E5E5E5] flex items-center justify-center">
-              <svg viewBox="0 0 220 140" className="w-40 h-28" aria-hidden="true">
+            <div className="relative aspect-[16/10] w-full rounded-none overflow-hidden bg-[#ECECEC] border-b border-[#E5E5E5] flex items-center justify-center">
+              <svg viewBox="0 0 220 140" className="w-56 h-36" aria-hidden="true">
                 <polygon
                   points="86,18 148,26 148,116 86,106"
                   fill={selectedFinish?.id === 'glossy' ? '#262626' : '#404040'}
@@ -817,28 +825,25 @@ export function PrintBookConfigurator({
                     />
                   ))}
               </svg>
-
-              <span className="absolute inset-x-4 text-center text-xs sm:text-sm font-semibold text-[#0A0A0A] bg-white/88 backdrop-blur-sm border border-[#E5E5E5] rounded-full py-1.5 px-4 max-w-[230px] mx-auto">
-                {isComplete ? 'Options Selected · Ready' : 'Select all product options'}
-              </span>
             </div>
 
-            {/* Prepress Eligibility Note */}
-            <div className="mt-5 flex items-start gap-3">
-              <Info className="w-4 h-4 text-[#0A0A0A] shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
-              <div className="text-xs">
-                <span className="font-semibold text-[#0A0A0A] block">
-                  Print Specification Summary
-                </span>
-                <span className="text-[#737373]">
-                  {isComplete
-                    ? 'All print specifications selected for your bulk quote.'
-                    : 'Select all options to review your full configuration.'}
-                </span>
+            <div className="p-5 sm:p-6">
+              {/* Prepress Eligibility Note */}
+              <div className="flex items-start gap-3">
+                <Info className="w-4 h-4 text-[#0A0A0A] shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
+                <div className="text-xs">
+                  <span className="font-semibold text-[#0A0A0A] block">
+                    Print Specification Summary
+                  </span>
+                  <span className="text-[#737373]">
+                    {isComplete
+                      ? 'All print specifications selected for your bulk quote.'
+                      : 'Select all options to review your full configuration.'}
+                  </span>
+                </div>
               </div>
-            </div>
 
-            {/* Specs Grid */}
+              {/* Specs Grid */}
             <div className="mt-5 pt-5 border-t border-[#E5E5E5] grid grid-cols-2 gap-x-4 gap-y-4 text-xs">
               <div>
                 <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#737373]">
@@ -947,6 +952,7 @@ export function PrintBookConfigurator({
                 <span>Request {productTitle} Quote</span>
                 <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
               </button>
+            </div>
             </div>
           </div>
         </div>

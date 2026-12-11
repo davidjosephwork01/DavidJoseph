@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { IMAGES, PRINT_SERVICES } from '../data/printingData';
 import { SafeImage } from './SafeImage';
@@ -83,6 +83,7 @@ const SMOOTH_EASE = [0.22, 1, 0.36, 1] as const;
 
 export function PricingSection({ onContactClick, onServicesClick }: PricingSectionProps) {
   const [selectedId, setSelectedId] = useState<string>(CALCULATOR_PRODUCTS[0].id);
+  const carouselRef = useRef<HTMLDivElement>(null);
 
   const selectedProduct =
     CALCULATOR_PRODUCTS.find((p) => p.id === selectedId) ?? CALCULATOR_PRODUCTS[0];
@@ -90,9 +91,19 @@ export function PricingSection({ onContactClick, onServicesClick }: PricingSecti
     (s) => s.id === selectedProduct.serviceId
   );
 
+  const scrollCarousel = (direction: 'prev' | 'next') => {
+    const el = carouselRef.current;
+    if (!el) return;
+    const distance = Math.max(180, Math.round(el.clientWidth * 0.65));
+    el.scrollBy({
+      left: direction === 'next' ? distance : -distance,
+      behavior: 'smooth',
+    });
+  };
+
   return (
     <section id="pricing" className="bg-white py-12 sm:py-20 border-b border-[#E5E5E5]">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6">
         {/* Top Split Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start lg:items-center">
           <div className="lg:col-span-7">
@@ -104,6 +115,14 @@ export function PricingSection({ onContactClick, onServicesClick }: PricingSecti
             >
               Pricing Calculator
             </motion.h1>
+            <motion.p
+              initial={{ opacity: 0, y: 14, filter: 'blur(10px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              transition={{ duration: 0.75, delay: 0.08, ease: SMOOTH_EASE }}
+              className="mt-3 sm:mt-4 text-sm sm:text-base text-[#525252] leading-relaxed max-w-xl will-change-[transform,opacity,filter]"
+            >
+              Select your print format below to inspect paper and binding options, explore product details, or request a tailored bulk printing quote.
+            </motion.p>
           </div>
 
           <FadeIn delay={0.12} className="lg:col-span-5">
@@ -133,16 +152,38 @@ export function PricingSection({ onContactClick, onServicesClick }: PricingSecti
           </FadeIn>
         </div>
 
-        {/* Choose a Product Type Row */}
+        {/* Product Type Row */}
         <FadeIn delay={0.16}>
-          <div className="mt-8 sm:mt-12 flex flex-col lg:flex-row lg:items-center gap-5 lg:gap-6">
-            <div className="lg:w-36 shrink-0">
+          <div className="mt-8 sm:mt-12 flex flex-col lg:flex-row lg:items-center gap-3 sm:gap-4 lg:gap-5">
+            <div className="flex items-center justify-between lg:block lg:w-28 shrink-0">
               <span className="text-sm sm:text-base font-medium text-[#0A0A0A] leading-snug block">
-                Choose a product type
+                Product Type
               </span>
+
+              <div className="flex items-center gap-1 lg:hidden">
+                <button
+                  type="button"
+                  onClick={() => scrollCarousel('prev')}
+                  aria-label="Scroll product types left"
+                  className="w-8 h-8 flex items-center justify-center border border-[#E5E5E5] bg-[#FAFAFA] hover:bg-white hover:border-[#0A0A0A] text-[#0A0A0A] transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollCarousel('next')}
+                  aria-label="Scroll product types right"
+                  className="w-8 h-8 flex items-center justify-center border border-[#E5E5E5] bg-[#FAFAFA] hover:bg-white hover:border-[#0A0A0A] text-[#0A0A0A] transition-colors cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                </button>
+              </div>
             </div>
 
-            <div className="flex-1 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
+            <div
+              ref={carouselRef}
+              className="flex-1 flex overflow-x-auto snap-x snap-mandatory scroll-smooth gap-0 lg:grid lg:grid-cols-8 lg:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
               {CALCULATOR_PRODUCTS.map((product) => {
                 const isSelected = selectedId === product.id;
                 return (
@@ -151,10 +192,10 @@ export function PricingSection({ onContactClick, onServicesClick }: PricingSecti
                     type="button"
                     onClick={() => setSelectedId(product.id)}
                     aria-pressed={isSelected}
-                    className={`group p-0 rounded-none overflow-hidden text-center transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] ${
+                    className={`shrink-0 w-[38%] sm:w-[24%] lg:w-auto snap-start group p-0 rounded-none overflow-hidden text-center transition-all duration-200 cursor-pointer border-y border-r first:border-l border-[#E5E5E5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] ${
                       isSelected
-                        ? 'bg-white border border-[#0A0A0A] shadow-[inset_0_0_0_1px_#0A0A0A]'
-                        : 'bg-[#FAFAFA] hover:bg-white border border-[#E5E5E5] hover:border-[#0A0A0A]/40'
+                        ? 'relative z-10 bg-white shadow-[inset_0_0_0_1.5px_#0A0A0A]'
+                        : 'bg-[#FAFAFA] hover:bg-white hover:border-[#0A0A0A]/40'
                     }`}
                   >
                     <div className="aspect-[16/10] w-full rounded-none overflow-hidden bg-[#F5F5F5]">

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown, ArrowRight, Info, RotateCcw } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
+import { SafeImage } from './SafeImage';
 
 interface CalendarConfiguratorProps {
   onContactClick: () => void;
@@ -159,12 +160,12 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
               </h3>
               <div className="p-0 rounded-none overflow-hidden bg-white border border-[#0A0A0A] shadow-[inset_0_0_0_1px_#0A0A0A]">
                 <div className="aspect-[16/10] w-full rounded-none overflow-hidden bg-[#F5F5F5]">
-                  <svg viewBox="0 0 120 72" className="w-full h-full" aria-hidden="true">
-                    <rect width="120" height="72" fill="#F5F5F5" />
-                    <polygon points="20,16 96,10 102,52 26,58" fill="#262626" stroke="#0A0A0A" strokeWidth="1.2" />
-                    <circle cx="46" cy="28" r="8" fill="#FFFFFF" fillOpacity="0.85" />
-                    <polygon points="32,52 56,34 74,46 92,30 98,50" fill="#737373" />
-                  </svg>
+                  <SafeImage
+                    src="/assets/aistudio/Vibrant_Waterfront_Village_Reflection_83ab853f.webp"
+                    alt="Premium color photographic interior page"
+                    fallbackTitle="Premium Color"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
                 <span className="px-3 py-2.5 block text-xs sm:text-sm font-semibold text-[#0A0A0A]">
                   Premium Color
@@ -268,10 +269,10 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
 
         {/* Right Column: Sticky Live Preview & Configuration Summary */}
         <div className="lg:col-span-5 lg:sticky lg:top-[max(5.5rem,calc(50vh-17rem))]">
-          <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-[20px] p-5 sm:p-6">
+          <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-none overflow-hidden">
             {/* 3D Calendar Preview Viewport */}
-            <div className="relative aspect-[16/10] w-full rounded-[14px] overflow-hidden bg-[#ECECEC] border border-[#E5E5E5] flex items-center justify-center">
-              <svg viewBox="0 0 220 140" className="w-48 h-32" aria-hidden="true">
+            <div className="relative aspect-[16/10] w-full rounded-none overflow-hidden bg-[#ECECEC] border-b border-[#E5E5E5] flex items-center justify-center">
+              <svg viewBox="0 0 220 140" className="w-56 h-36" aria-hidden="true">
                 {/* Back stand tent leaf */}
                 <polygon
                   points="70,32 140,22 152,108 82,118"
@@ -305,28 +306,25 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
                   />
                 ))}
               </svg>
-
-              <span className="absolute inset-x-4 text-center text-xs sm:text-sm font-semibold text-[#0A0A0A] bg-white/88 backdrop-blur-sm border border-[#E5E5E5] rounded-full py-1.5 px-4 max-w-[230px] mx-auto">
-                {hasValidMonths ? 'Options Selected · Ready' : 'Select all product options'}
-              </span>
             </div>
 
-            {/* Summary Note */}
-            <div className="mt-5 flex items-start gap-3">
-              <Info className="w-4 h-4 text-[#0A0A0A] shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
-              <div className="text-xs">
-                <span className="font-semibold text-[#0A0A0A] block">
-                  Print Specification Summary
-                </span>
-                <span className="text-[#737373]">
-                  {hasValidMonths
-                    ? 'All calendar specifications selected for your bulk quote.'
-                    : 'Enter months count to complete your calendar specification.'}
-                </span>
+            <div className="p-5 sm:p-6">
+              {/* Summary Note */}
+              <div className="flex items-start gap-3">
+                <Info className="w-4 h-4 text-[#0A0A0A] shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
+                <div className="text-xs">
+                  <span className="font-semibold text-[#0A0A0A] block">
+                    Print Specification Summary
+                  </span>
+                  <span className="text-[#737373]">
+                    {hasValidMonths
+                      ? 'All calendar specifications selected for your bulk quote.'
+                      : 'Enter months count to complete your calendar specification.'}
+                  </span>
+                </div>
               </div>
-            </div>
 
-            {/* Specs Grid (2x3) */}
+              {/* Specs Grid (2x3) */}
             <div className="mt-5 pt-5 border-t border-[#E5E5E5] grid grid-cols-2 gap-x-4 gap-y-4 text-xs">
               <div>
                 <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#737373]">
@@ -405,6 +403,7 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
                 <span>Request Calendar Quote</span>
                 <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
               </button>
+            </div>
             </div>
           </div>
         </div>

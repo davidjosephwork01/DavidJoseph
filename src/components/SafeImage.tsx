@@ -30,6 +30,7 @@ export function SafeImage({ src, alt, className = '', fallbackTitle }: SafeImage
       alt={alt}
       referrerPolicy="no-referrer"
       loading="lazy"
+      decoding="async"
       onError={() => setHasError(true)}
       className={className}
     />
