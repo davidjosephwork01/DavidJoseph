@@ -64,19 +64,15 @@ const COMIC_BOOK_SIZES = [
 ] as const;
 
 const MAGAZINE_SIZES = [
-  { id: 'us-letter', label: 'US Letter', dimensions: '8.5 × 11 in / 216 × 279 mm' },
   { id: 'a4', label: 'A4', dimensions: '8.27 × 11.69 in / 210 × 297 mm' },
-  { id: 'executive', label: 'Executive', dimensions: '7 × 10 in / 178 × 254 mm' },
-  { id: 'digest', label: 'Digest', dimensions: '5.5 × 8.5 in / 140 × 216 mm' },
-  { id: 'custom-magazine', label: 'Custom Magazine Trim', dimensions: 'Tailored dimensions on request' },
+  { id: 'us-letter', label: 'US Letter', dimensions: '8.5 × 11 in / 216 × 279 mm' },
 ] as const;
 
 const YEARBOOK_SIZES = [
-  { id: 'us-letter', label: 'US Letter', dimensions: '8.5 × 11 in / 216 × 279 mm' },
-  { id: 'large-portrait', label: 'Large Portrait', dimensions: '9 × 12 in / 229 × 305 mm' },
   { id: 'a4', label: 'A4', dimensions: '8.27 × 11.69 in / 210 × 297 mm' },
-  { id: 'square', label: 'Square', dimensions: '8.5 × 8.5 in / 216 × 216 mm' },
-  { id: 'custom-yearbook', label: 'Custom Yearbook Trim', dimensions: 'Tailored dimensions on request' },
+  { id: 'us-letter', label: 'US Letter', dimensions: '8.5 × 11 in / 216 × 279 mm' },
+  { id: 'a4-landscape', label: 'A4 Landscape', dimensions: '11.69 × 8.27 in / 297 × 210 mm' },
+  { id: 'us-letter-landscape', label: 'US Letter Landscape', dimensions: '11 × 8.5 in / 279 × 216 mm' },
 ] as const;
 
 const PAPERBACK_BINDINGS = [
@@ -428,40 +424,46 @@ export function PrintBookConfigurator({
                     type="button"
                     disabled={isComicBook}
                     aria-labelledby="book-size-label"
-                    aria-haspopup="listbox"
-                    aria-expanded={sizeMenuOpen}
-                    onClick={() => setSizeMenuOpen((prev) => !prev)}
-                    className={`w-full h-12 pl-4 pr-11 bg-white border rounded-none text-[15px] sm:text-base text-left flex items-center justify-between gap-2 transition-colors focus:outline-none ${
+                    aria-haspopup={isComicBook ? undefined : 'listbox'}
+                    aria-expanded={isComicBook ? undefined : sizeMenuOpen}
+                    onClick={() => {
+                      if (!isComicBook) setSizeMenuOpen((prev) => !prev);
+                    }}
+                    className={`w-full h-12 pl-4 border rounded-none text-[15px] sm:text-base text-left flex items-center justify-between gap-2 transition-colors focus:outline-none ${
                       isComicBook
-                        ? 'bg-[#FAFAFA] text-[#737373] border-[#E5E5E5] cursor-default'
+                        ? 'pr-4 bg-[#FAFAFA] text-[#8A8A8A] border-[#E5E5E5] cursor-default'
                         : sizeMenuOpen
-                          ? 'border-[#0A0A0A] cursor-pointer'
-                          : 'border-[#D4D4D4] hover:border-[#0A0A0A] cursor-pointer'
+                          ? 'pr-11 bg-white border-[#0A0A0A] cursor-pointer'
+                          : 'pr-11 bg-white border-[#D4D4D4] hover:border-[#0A0A0A] cursor-pointer'
                     }`}
                   >
                     <span className="truncate">
                       {selectedSize ? (
-                        <>
-                          <span className="font-medium text-[#0A0A0A]">{selectedSize.label}</span>{' '}
-                          <span className="text-[#737373] text-sm">
-                            ({selectedSize.dimensions})
+                        isComicBook ? (
+                          <span className="font-normal text-[#8A8A8A]">
+                            {selectedSize.label} ({selectedSize.dimensions})
                           </span>
-                        </>
+                        ) : (
+                          <>
+                            <span className="font-medium text-[#0A0A0A]">{selectedSize.label}</span>{' '}
+                            <span className="text-[#737373] text-sm">
+                              ({selectedSize.dimensions})
+                            </span>
+                          </>
+                        )
                       ) : (
                         <span className="text-[#737373]">Select Book Size</span>
                       )}
                     </span>
-                    <ChevronDown
-                      className={`w-4 h-4 shrink-0 absolute right-3.5 top-1/2 -translate-y-1/2 transition-transform duration-200 ${
-                        isComicBook
-                          ? 'text-[#A3A3A3]'
-                          : sizeMenuOpen
-                            ? 'text-[#0A0A0A] rotate-180'
-                            : 'text-[#0A0A0A]'
-                      }`}
-                      strokeWidth={1.5}
-                      aria-hidden="true"
-                    />
+                    {!isComicBook && (
+                      <ChevronDown
+                        className={`w-4 h-4 shrink-0 absolute right-3.5 top-1/2 -translate-y-1/2 transition-transform duration-200 ${
+                          sizeMenuOpen ? 'text-[#0A0A0A] rotate-180' : 'text-[#0A0A0A]'
+                        }`}
+                        strokeWidth={1.5}
+                        aria-hidden="true"
+                      />
+                    )}
                   </button>
 
                   <AnimatePresence>
@@ -639,7 +641,10 @@ export function PrintBookConfigurator({
                   <button
                     key={option.id}
                     type="button"
-                    onClick={() => setInteriorId(option.id)}
+                    onClick={() => {
+                      setInteriorId(option.id);
+                      setIsBookOpen(true);
+                    }}
                     aria-pressed={isSelected}
                     className={`group p-0 rounded-none overflow-hidden text-left transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] border border-[#E5E5E5] ${
                       isSelected
@@ -951,6 +956,10 @@ export function PrintBookConfigurator({
                 <span>Request {productTitle} Quote</span>
                 <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
               </button>
+
+              <p className="mt-3 text-[11px] leading-relaxed text-[#737373] text-center">
+                Bulk orders only — further discounts are available. Contact us for custom bulk rates.
+              </p>
             </div>
             </div>
           </div>

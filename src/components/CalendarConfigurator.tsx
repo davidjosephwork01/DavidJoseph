@@ -463,6 +463,10 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
                 <span>Request Calendar Quote</span>
                 <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
               </button>
+
+              <p className="mt-3 text-[11px] leading-relaxed text-[#737373] text-center">
+                Bulk orders only — further discounts are available. Contact us for custom bulk rates.
+              </p>
             </div>
             </div>
           </div>
