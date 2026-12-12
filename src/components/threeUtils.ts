@@ -549,103 +549,153 @@ function drawStdBwSpread(
   cx: number,
   cw: number
 ) {
-  const headColor = '#3B3B40';
-  const bodyColor = '#5B5B62';
-  const mutedColor = '#8A8A93';
-  const ruleColor = '#D4D4D8';
+  const ink = '#141414';
+  const bodyInk = '#1F1F1F';
+  const ruleInk = '#2E2E2E';
 
   ctx.textAlign = 'left';
-  ctx.fillStyle = mutedColor;
-  ctx.font = '600 13px system-ui, sans-serif';
-  ctx.fillText(
-    side === 'left' ? 'CHAPTER I  ·  STANDARD MONOCHROME' : 'SECTION 02  ·  TYPE & MARGIN GRID',
-    cx,
-    84
-  );
-
-  ctx.fillStyle = ruleColor;
-  ctx.fillRect(cx, 100, cw, 1.5);
 
   if (side === 'left') {
-    ctx.fillStyle = headColor;
-    ctx.font = '700 28px Georgia, serif';
-    ctx.fillText('1. Introduction', cx, 152);
+    ctx.fillStyle = ink;
+    ctx.font = '700 30px Georgia, serif';
+    const heading = '1. Introduction';
+    ctx.fillText(heading, cx, 106);
 
-    ctx.fillStyle = '#4B4B52';
-    ctx.font = '400 17px Georgia, serif';
-    ctx.fillText('Clean monochrome ink engineered for comfortable long-form reading.', cx, 186);
+    const headingW = ctx.measureText(heading).width;
+    ctx.fillStyle = ruleInk;
+    ctx.fillRect(cx + headingW + 16, 97, Math.max(40, cw - headingW - 16), 1.5);
 
-    drawTextLines(ctx, cx, 212, cw, 7, 23, bodyColor, 0.72);
-
-    ctx.fillStyle = headColor;
-    ctx.font = '700 24px Georgia, serif';
-    ctx.fillText('2. Core Specifications', cx, 434);
-
-    const bullets = [
-      'Even ink distribution across cream and bright white uncoated paper',
-      'Sharp serif and body typography without heavy glare or ink bleed',
-      'Consistent tonal density from the opening chapter to the index',
-      'Ideal for trade novels, academic workbooks, and reference editions',
+    ctx.fillStyle = bodyInk;
+    ctx.font = '400 19.5px Georgia, serif';
+    const introLines = [
+      "In today's fast-paced world, the ability to communicate",
+      'information clearly and effectively is more important',
+      "than ever. Whether it's a report, a proposal, or a guide, a",
+      'well-structured document helps communicate ideas,',
+      'share knowledge, and drive action.',
     ];
-    let by = 474;
-    bullets.forEach((label) => {
-      ctx.fillStyle = headColor;
-      ctx.fillRect(cx + 4, by - 9, 5, 5);
-      ctx.fillStyle = '#4B4B52';
-      ctx.font = '500 15px system-ui, sans-serif';
-      ctx.fillText(label, cx + 22, by);
-      drawTextLines(ctx, cx + 22, by + 16, cw - 22, 2, 18, '#71717A', 0.68);
-      by += 74;
+    introLines.forEach((line, i) => {
+      ctx.fillText(line, cx, 162 + i * 31);
     });
 
-    // Subtle footer rule
-    ctx.fillStyle = ruleColor;
-    ctx.fillRect(cx, 854, cw, 1);
-    drawTextLines(ctx, cx, 876, cw, 2, 20, '#71717A', 0.52);
+    ctx.fillStyle = ink;
+    ctx.font = '700 29px Georgia, serif';
+    ctx.fillText('2. Key Features', cx, 356);
+
+    ctx.fillStyle = bodyInk;
+    ctx.font = '400 19.5px Georgia, serif';
+    const keyFeatures = [
+      'High-quality printing with sharp text',
+      'Professional and clean presentation',
+      'Well-organized layout with clear hierarchy',
+      'Easy to read and navigate',
+    ];
+    keyFeatures.forEach((item, i) => {
+      const y = 402 + i * 34;
+      ctx.beginPath();
+      ctx.arc(cx + 12, y - 6, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillText(item, cx + 30, y);
+    });
+
+    ctx.fillStyle = ink;
+    ctx.font = '700 29px Georgia, serif';
+    ctx.fillText('3. Benefits', cx, 574);
+
+    ctx.fillStyle = bodyInk;
+    ctx.font = '400 19.5px Georgia, serif';
+    const benefits = [
+      'Enhanced clarity and reader engagement',
+      'Streamlined communication across teams',
+      'Consistent formatting and presentation standards',
+      'Time-saving structure for regular updates',
+    ];
+    benefits.forEach((item, i) => {
+      const y = 620 + i * 34;
+      ctx.beginPath();
+      ctx.arc(cx + 12, y - 6, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillText(item, cx + 30, y);
+    });
+
+    ctx.fillStyle = ink;
+    ctx.font = '700 29px Georgia, serif';
+    ctx.fillText('4. Conclusion', cx, 794);
+
+    ctx.fillStyle = bodyInk;
+    ctx.font = '400 19.5px Georgia, serif';
+    const conclusionLines = [
+      'A thoughtful, structured document serves as a foundational',
+      'tool for effective communication, ensuring every message',
+      'reaches its audience with impact and clarity.',
+    ];
+    conclusionLines.forEach((line, i) => {
+      ctx.fillText(line, cx, 842 + i * 31);
+    });
   } else {
-    ctx.fillStyle = headColor;
-    ctx.font = '700 28px Georgia, serif';
-    ctx.fillText('3. Page Proportion & Grid', cx, 152);
+    ctx.fillStyle = ink;
+    ctx.font = '700 30px Georgia, serif';
+    const heading = '5. Print Craft';
+    ctx.fillText(heading, cx, 106);
 
-    // Upright rectangular architectural layout diagram (square & clean)
-    const boxY = 186;
-    const boxH = 340;
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.025)';
-    ctx.fillRect(cx, boxY, cw, boxH);
-    ctx.strokeStyle = '#B4B4BC';
-    ctx.lineWidth = 1.5;
-    ctx.strokeRect(cx, boxY, cw, boxH);
+    const headingW = ctx.measureText(heading).width;
+    ctx.fillStyle = ruleInk;
+    ctx.fillRect(cx + headingW + 16, 97, Math.max(40, cw - headingW - 16), 1.5);
 
-    // Inner spread blueprint inside diagram box
-    const innerPadX = 64;
-    const innerPadY = 44;
-    const innerW = cw - innerPadX * 2;
-    const innerH = boxH - innerPadY * 2;
-    ctx.fillStyle = '#FFFFFF';
-    ctx.fillRect(cx + innerPadX, boxY + innerPadY, innerW, innerH);
-    ctx.strokeStyle = '#71717A';
-    ctx.strokeRect(cx + innerPadX, boxY + innerPadY, innerW, innerH);
+    ctx.fillStyle = bodyInk;
+    ctx.font = '400 19.5px Georgia, serif';
+    const craftLines = [
+      'Balanced monochrome ink calibration delivers crisp legibility',
+      'across extended manuscripts, manuals, and study editions.',
+      'Clean margins keep attention focused directly on the text',
+      'while uncoated sheets prevent harsh overhead glare.',
+    ];
+    craftLines.forEach((line, i) => {
+      ctx.fillText(line, cx, 162 + i * 31);
+    });
 
-    // Center spine line + column guide rects
-    const midX = cx + cw * 0.5;
-    ctx.beginPath();
-    ctx.moveTo(midX, boxY + innerPadY);
-    ctx.lineTo(midX, boxY + innerPadY + innerH);
-    ctx.stroke();
+    ctx.fillStyle = ink;
+    ctx.font = '700 29px Georgia, serif';
+    ctx.fillText('6. Page Standards', cx, 344);
 
-    ctx.strokeStyle = '#A1A1AA';
-    ctx.strokeRect(cx + innerPadX + 24, boxY + innerPadY + 26, innerW * 0.5 - 48, innerH - 52);
-    ctx.strokeRect(midX + 24, boxY + innerPadY + 26, innerW * 0.5 - 48, innerH - 52);
+    ctx.fillStyle = bodyInk;
+    ctx.font = '400 19.5px Georgia, serif';
+    const standards = [
+      'Uniform black density from cover to final index',
+      'Generous inner gutter spacing for flat readability',
+      'Consistent line leading across multi-page chapters',
+      'Clean running page numbers anchored at outer footers',
+    ];
+    standards.forEach((item, i) => {
+      const y = 390 + i * 34;
+      ctx.beginPath();
+      ctx.arc(cx + 12, y - 6, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillText(item, cx + 30, y);
+    });
 
-    ctx.fillStyle = mutedColor;
-    ctx.font = '500 14px system-ui, sans-serif';
-    ctx.fillText('Fig. 1.2 — Balanced standard ink block & outer margin geometry', cx, boxY + boxH + 28);
+    ctx.fillStyle = ink;
+    ctx.font = '700 29px Georgia, serif';
+    ctx.fillText('7. Production Notes', cx, 566);
 
-    ctx.fillStyle = headColor;
-    ctx.font = '700 22px Georgia, serif';
-    ctx.fillText('Balanced Charcoal Readability', cx, 616);
+    ctx.fillStyle = bodyInk;
+    ctx.font = '400 19.5px Georgia, serif';
+    const notes = [
+      'Standard black-and-white interior printing pairs crisp',
+      'charcoal ink with smooth archival uncoated paper stock.',
+      'Each spread undergoes automated alignment and margin',
+      'verification before binding and trimming to final size.',
+    ];
+    notes.forEach((line, i) => {
+      ctx.fillText(line, cx, 616 + i * 31);
+    });
 
-    drawTextLines(ctx, cx, 646, cw, 11, 24, bodyColor, 0.58);
+    ctx.fillStyle = ruleInk;
+    ctx.fillRect(cx, 782, cw, 1);
+
+    ctx.fillStyle = '#404040';
+    ctx.font = 'italic 400 18px Georgia, serif';
+    ctx.fillText('Designed for clear communication and everyday reading.', cx, 826);
   }
 }
 
@@ -655,219 +705,332 @@ function drawStdColorSpread(
   cx: number,
   cw: number
 ) {
-  // Decent, calm, balanced standard CMYK palette
-  const blue = '#5B86B0';
-  const amber = '#C89B4E';
-  const sage = '#709665';
-  const coral = '#BF7A64';
-  const textDark = '#3F3F46';
-  const textBody = '#5B5B62';
-  const borderLight = '#D4D4D8';
-
-  ctx.textAlign = 'left';
-  ctx.fillStyle = '#71717A';
-  ctx.font = '600 13px system-ui, sans-serif';
-  ctx.fillText(
-    side === 'left' ? 'WORKBOOK UNIT 02  ·  STANDARD COLOR' : 'DATA GRAPHICS  ·  BALANCED CMYK',
-    cx,
-    84
-  );
-  ctx.fillStyle = borderLight;
-  ctx.fillRect(cx, 100, cw, 1.5);
+  const slateBlue = '#6488AC';
+  const headingNavy = '#1E293B';
+  const bodyInk = '#111827';
+  const gridStroke = '#475569';
+  const blueCard = '#CFE2F3';
+  const amberBubble = '#F6C951';
+  const sageGreen = '#9BC462';
+  const spiralBlue = '#5F779B';
+  const coralHands = '#EB9B7D';
 
   if (side === 'left') {
-    ctx.fillStyle = textDark;
-    ctx.font = '700 30px system-ui, sans-serif';
-    ctx.fillText('Communication Skills', cx, 152);
+    // Centered title & slate-blue divider
+    ctx.textAlign = 'center';
+    ctx.fillStyle = headingNavy;
+    ctx.font = '700 28px system-ui, sans-serif';
+    ctx.fillText('Communication Skills', cx + cw * 0.5, 92);
 
-    drawTextLines(ctx, cx, 178, cw, 3, 21, textBody, 0.78);
+    ctx.fillStyle = slateBlue;
+    ctx.fillRect(cx + 16, 114, cw - 32, 1.5);
 
-    // 3 upright weekday columns cleanly aligned
-    const colGap = 16;
-    const colW = (cw - colGap * 2) / 3;
-    const gridY = 264;
-    const gridH = 382;
-    const cols = [
-      { title: 'MONDAY', accent: blue, kind: 'check' as const },
-      { title: 'TUESDAY', accent: amber, kind: 'chat' as const },
-      { title: 'WEDNESDAY', accent: sage, kind: 'team' as const },
+    // Intro paragraph
+    ctx.textAlign = 'left';
+    ctx.fillStyle = bodyInk;
+    ctx.font = '400 18.5px system-ui, sans-serif';
+    const intro = [
+      'Effective communication is the key to success in both personal',
+      'and professional life. It involves not only speaking clearly but',
+      'also listening actively, understanding others, and expressing',
+      'your ideas with confidence and respect.',
     ];
+    intro.forEach((line, i) => {
+      ctx.fillText(line, cx, 166 + i * 28);
+    });
 
-    cols.forEach((col, i) => {
-      const x0 = cx + i * (colW + colGap);
-      ctx.fillStyle = '#FFFFFF';
-      drawRoundedRect(ctx, x0, gridY, colW, gridH, 8);
-      ctx.fill();
-      ctx.strokeStyle = borderLight;
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
+    // Crisp 5-Column Weekday Workbook Table
+    const tableY = 304;
+    const headerH = 50;
+    const iconRowH = 166;
+    const listRowH = 210;
+    const tableH = headerH + iconRowH + listRowH;
+    const colW = cw / 5;
 
-      // Column header bar
-      ctx.fillStyle = col.accent;
-      drawRoundedRect(ctx, x0, gridY, colW, 44, 8);
-      ctx.fill();
-      ctx.fillRect(x0, gridY + 26, colW, 18);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(cx, tableY, cw, tableH);
 
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '700 13px system-ui, sans-serif';
+    // Outer border & horizontal dividers
+    ctx.strokeStyle = gridStroke;
+    ctx.lineWidth = 1.6;
+    ctx.strokeRect(cx, tableY, cw, tableH);
+
+    ctx.beginPath();
+    ctx.moveTo(cx, tableY + headerH);
+    ctx.lineTo(cx + cw, tableY + headerH);
+    ctx.moveTo(cx, tableY + headerH + iconRowH);
+    ctx.lineTo(cx + cw, tableY + headerH + iconRowH);
+    for (let c = 1; c < 5; c++) {
+      ctx.moveTo(cx + c * colW, tableY);
+      ctx.lineTo(cx + c * colW, tableY + tableH);
+    }
+    ctx.stroke();
+
+    const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+    days.forEach((day, idx) => {
+      const colX = cx + idx * colW;
+      const midX = colX + colW * 0.5;
+
+      // Day header
       ctx.textAlign = 'center';
-      ctx.fillText(col.title, x0 + colW * 0.5, gridY + 28);
+      ctx.fillStyle = headingNavy;
+      ctx.font = 'italic 500 18px Georgia, serif';
+      ctx.fillText(day, midX, tableY + 32);
 
-      // Upright geometric icon inside cell
-      const iconCx = x0 + colW * 0.5;
-      const iconCy = gridY + 114;
-      if (col.kind === 'check') {
-        ctx.fillStyle = col.accent;
+      // Middle icon row
+      const iconTop = tableY + headerH;
+      if (idx === 0) {
+        // Light blue rounded checklist card + 3 yellow burst rays
+        ctx.strokeStyle = '#EAB308';
+        ctx.lineWidth = 2.5;
         ctx.beginPath();
-        ctx.arc(iconCx, iconCy, 32, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = '#FFFFFF';
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.moveTo(iconCx - 13, iconCy + 1);
-        ctx.lineTo(iconCx - 3, iconCy + 11);
-        ctx.lineTo(iconCx + 15, iconCy - 10);
+        ctx.moveTo(colX + 10, iconTop + 26);
+        ctx.lineTo(colX + 18, iconTop + 34);
+        ctx.moveTo(colX + 18, iconTop + 16);
+        ctx.lineTo(colX + 22, iconTop + 28);
+        ctx.moveTo(colX + 6, iconTop + 40);
+        ctx.lineTo(colX + 16, iconTop + 42);
         ctx.stroke();
-      } else if (col.kind === 'chat') {
-        ctx.fillStyle = col.accent;
-        drawRoundedRect(ctx, iconCx - 34, iconCy - 24, 46, 32, 8);
+
+        ctx.fillStyle = blueCard;
+        drawRoundedRect(ctx, colX + 16, iconTop + 36, colW - 28, 78, 8);
         ctx.fill();
-        ctx.fillStyle = '#E4C792';
-        drawRoundedRect(ctx, iconCx - 10, iconCy - 4, 44, 28, 8);
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#0F172A';
+        ctx.font = 'italic 500 11.5px system-ui, sans-serif';
+        ctx.fillText('✓  Be Clear', colX + 22, iconTop + 57);
+        ctx.fillText('✓  Be Polite', colX + 22, iconTop + 79);
+        ctx.fillText('✓  Be Confident', colX + 22, iconTop + 101);
+      } else if (idx === 1) {
+        // Warm yellow speech bubble + rays
+        const bx = midX - 4;
+        const by = iconTop + 72;
+        ctx.fillStyle = amberBubble;
+        drawRoundedRect(ctx, bx - 34, by - 24, 64, 44, 12);
         ctx.fill();
-      } else {
-        ctx.fillStyle = col.accent;
-        [-22, 0, 22].forEach((dx) => {
+        ctx.beginPath();
+        ctx.moveTo(bx - 16, by + 18);
+        ctx.lineTo(bx - 24, by + 31);
+        ctx.lineTo(bx - 2, by + 18);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#FFFFFF';
+        [-16, -2, 12].forEach((dx) => {
           ctx.beginPath();
-          ctx.arc(iconCx + dx, iconCy - 12, 9, 0, Math.PI * 2);
-          ctx.fill();
-          drawRoundedRect(ctx, iconCx + dx - 10, iconCy + 2, 20, 22, 6);
+          ctx.arc(bx + dx, by - 2, 4, 0, Math.PI * 2);
           ctx.fill();
         });
+
+        ctx.strokeStyle = '#EAB308';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(bx + 36, by - 12);
+        ctx.lineTo(bx + 46, by - 18);
+        ctx.moveTo(bx + 38, by);
+        ctx.lineTo(bx + 49, by);
+        ctx.moveTo(bx + 36, by + 12);
+        ctx.lineTo(bx + 46, by + 18);
+        ctx.stroke();
+      } else if (idx === 2) {
+        // Sage green trio of people + "Listen Actively"
+        const gy = iconTop + 56;
+        ctx.fillStyle = '#B5D687';
+        [-22, 22].forEach((dx) => {
+          ctx.beginPath();
+          ctx.arc(midX + dx, gy - 10, 7.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(midX + dx, gy + 14, 13, Math.PI, 0);
+          ctx.fill();
+        });
+        ctx.fillStyle = sageGreen;
+        ctx.beginPath();
+        ctx.arc(midX, gy - 15, 9.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(midX, gy + 14, 16, Math.PI, 0);
+        ctx.fill();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = bodyInk;
+        ctx.font = '500 14.5px system-ui, sans-serif';
+        ctx.fillText('Listen', midX, iconTop + 108);
+        ctx.fillText('Actively', midX, iconTop + 126);
+      } else if (idx === 3) {
+        // Slate spiral notebook with checkmarks
+        const nx = midX - 24;
+        const ny = iconTop + 32;
+        ctx.fillStyle = '#E2ECF7';
+        drawRoundedRect(ctx, nx, ny, 50, 72, 6);
+        ctx.fill();
+        ctx.strokeStyle = spiralBlue;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        for (let r = 0; r < 4; r++) {
+          ctx.beginPath();
+          ctx.arc(nx + 10 + r * 10, ny, 3.5, Math.PI, 0);
+          ctx.stroke();
+        }
+        ctx.lineWidth = 2;
+        for (let row = 0; row < 4; row++) {
+          const ry = ny + 18 + row * 13;
+          ctx.strokeStyle = spiralBlue;
+          ctx.beginPath();
+          ctx.moveTo(nx + 7, ry);
+          ctx.lineTo(nx + 10, ry + 3);
+          ctx.lineTo(nx + 15, ry - 3);
+          ctx.stroke();
+          ctx.fillStyle = '#94A3B8';
+          ctx.fillRect(nx + 20, ry - 1.5, 22, 3);
+        }
+      } else {
+        // Soft coral handshake + "Review & Reflect"
+        const hx = midX;
+        const hy = iconTop + 56;
+        ctx.fillStyle = coralHands;
+        drawRoundedRect(ctx, hx - 22, hy - 14, 30, 20, 6);
+        ctx.fill();
+        ctx.fillStyle = '#F3B49B';
+        drawRoundedRect(ctx, hx - 8, hy - 8, 30, 20, 6);
+        ctx.fill();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = bodyInk;
+        ctx.font = '500 14.5px system-ui, sans-serif';
+        ctx.fillText('Review &', midX, iconTop + 108);
+        ctx.fillText('Reflect', midX, iconTop + 126);
       }
-
-      // Structured content bars inside column
-      drawTextLines(ctx, x0 + 18, gridY + 176, colW - 36, 5, 22, '#71717A', 0.65);
-
-      // Colored indicator strip at bottom of column
-      ctx.fillStyle = col.accent;
-      drawRoundedRect(ctx, x0 + 18, gridY + gridH - 46, colW - 36, 20, 4);
-      ctx.fill();
     });
 
+    // Bottom bullets row inside the 5 columns
+    const columnBullets: string[][][] = [
+      [['Prepare your', 'message'], ['Know your', 'audience'], ['Keep it simple']],
+      [['Use simple', 'language'], ['Show respect'], ['Pause and', 'reflect']],
+      [['Listen more'], ['Ask questions'], ['Give', 'feedback']],
+      [['Be', 'empathetic'], ['Stay', 'engaged'], ['Clarify', 'details']],
+      [['Review', 'progress'], ['Summarize', 'points'], ['Continuous', 'practice']],
+    ];
+
     ctx.textAlign = 'left';
-    ctx.fillStyle = textDark;
-    ctx.font = '700 22px system-ui, sans-serif';
-    ctx.fillText('Key Takeaways', cx, 704);
-    drawTextLines(ctx, cx, 732, cw, 6, 23, textBody, 0.6);
+    ctx.font = '400 12.5px system-ui, sans-serif';
+    columnBullets.forEach((colItems, cIdx) => {
+      const colX = cx + cIdx * colW + 10;
+      let y = tableY + headerH + iconRowH + 28;
+      colItems.forEach((lines) => {
+        ctx.fillStyle = bodyInk;
+        ctx.beginPath();
+        ctx.arc(colX + 3, y - 4, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+        lines.forEach((line, lIdx) => {
+          ctx.fillText(line, colX + 11, y + lIdx * 16);
+        });
+        y += lines.length * 16 + 18;
+      });
+    });
+
+    // Footer horizontal divider & Key Takeaway
+    ctx.fillStyle = '#B8C9DC';
+    ctx.fillRect(cx + 16, 774, cw - 32, 1.5);
+
+    ctx.fillStyle = headingNavy;
+    ctx.font = '700 20px system-ui, sans-serif';
+    ctx.fillText('Key Takeaway', cx, 826);
+
+    ctx.fillStyle = bodyInk;
+    ctx.font = '400 18.5px system-ui, sans-serif';
+    ctx.fillText('Communication is a two-way street. Practice every day to build', cx, 862);
+    ctx.fillText('stronger connections.', cx, 892);
   } else {
-    ctx.fillStyle = textDark;
-    ctx.font = '700 28px system-ui, sans-serif';
-    ctx.fillText('Balanced Chart Reproduction', cx, 152);
-
-    // Card 1: Clean upright Bar Chart
-    const chartY = 186;
-    const chartH = 300;
-    ctx.fillStyle = '#FFFFFF';
-    drawRoundedRect(ctx, cx, chartY, cw, chartH, 8);
-    ctx.fill();
-    ctx.strokeStyle = borderLight;
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    // Horizontal chart grid lines
-    for (let g = 0; g < 4; g++) {
-      const gy = chartY + 56 + g * 50;
-      ctx.fillStyle = '#EFEFF1';
-      ctx.fillRect(cx + 36, gy, cw - 72, 1.5);
-    }
-
-    const bars = [
-      { h: 120, color: blue, label: 'Q1' },
-      { h: 165, color: sage, label: 'Q2' },
-      { h: 138, color: amber, label: 'Q3' },
-      { h: 185, color: blue, label: 'Q4' },
-      { h: 150, color: coral, label: 'Q5' },
-      { h: 196, color: sage, label: 'Q6' },
-    ];
-    const barGap = 24;
-    const barW = (cw - 96 - barGap * (bars.length - 1)) / bars.length;
-    const baseY = chartY + 236;
-    bars.forEach((b, idx) => {
-      const bx = cx + 48 + idx * (barW + barGap);
-      ctx.fillStyle = b.color;
-      drawRoundedRect(ctx, bx, baseY - b.h, barW, b.h, 4);
-      ctx.fill();
-      ctx.fillStyle = '#71717A';
-      ctx.font = '600 13px system-ui, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(b.label, bx + barW * 0.5, baseY + 24);
-    });
-
-    // Lower 2 side-by-side clean cards
-    const cardY = 516;
-    const cardW = (cw - 18) / 2;
-    const cardH = 260;
-
-    // Donut card
-    ctx.fillStyle = '#FFFFFF';
-    drawRoundedRect(ctx, cx, cardY, cardW, cardH, 8);
-    ctx.fill();
-    ctx.strokeStyle = borderLight;
-    ctx.stroke();
-
-    const dCx = cx + cardW * 0.5;
-    const dCy = cardY + 124;
-    const slices = [
-      { start: 0, end: Math.PI * 0.72, color: blue },
-      { start: Math.PI * 0.72, end: Math.PI * 1.35, color: amber },
-      { start: Math.PI * 1.35, end: Math.PI * 1.85, color: sage },
-      { start: Math.PI * 1.85, end: Math.PI * 2, color: coral },
-    ];
-    slices.forEach((s) => {
-      ctx.beginPath();
-      ctx.moveTo(dCx, dCy);
-      ctx.arc(dCx, dCy, 66, s.start, s.end);
-      ctx.closePath();
-      ctx.fillStyle = s.color;
-      ctx.fill();
-    });
-    ctx.beginPath();
-    ctx.arc(dCx, dCy, 34, 0, Math.PI * 2);
-    ctx.fillStyle = '#FFFFFF';
-    ctx.fill();
-
+    // Companion Right Workbook Page in the exact same soft balanced workbook palette
     ctx.textAlign = 'center';
-    ctx.fillStyle = textDark;
-    ctx.font = '600 14px system-ui, sans-serif';
-    ctx.fillText('Balanced Distribution', dCx, cardY + 226);
+    ctx.fillStyle = headingNavy;
+    ctx.font = '700 26px system-ui, sans-serif';
+    ctx.fillText('Weekly Practice & Reflection', cx + cw * 0.5, 92);
 
-    // Checklist card
-    const c2X = cx + cardW + 18;
-    ctx.fillStyle = '#FFFFFF';
-    drawRoundedRect(ctx, c2X, cardY, cardW, cardH, 8);
-    ctx.fill();
-    ctx.strokeStyle = borderLight;
-    ctx.stroke();
+    ctx.fillStyle = slateBlue;
+    ctx.fillRect(cx + 16, 114, cw - 32, 1.5);
 
     ctx.textAlign = 'left';
-    ctx.fillStyle = textDark;
-    ctx.font = '700 16px system-ui, sans-serif';
-    ctx.fillText('Metric Checklist', c2X + 24, cardY + 38);
+    ctx.fillStyle = bodyInk;
+    ctx.font = '400 17.5px system-ui, sans-serif';
+    ctx.fillText('Track daily speaking, listening, and collaboration habits across', cx, 162);
+    ctx.fillText('each session to turn principles into consistent teamwork.', cx, 189);
 
-    [blue, sage, amber, coral].forEach((dotColor, idx) => {
-      const ry = cardY + 76 + idx * 42;
-      ctx.fillStyle = dotColor;
-      ctx.beginPath();
-      ctx.arc(c2X + 32, ry, 7, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = textBody;
-      ctx.fillRect(c2X + 52, ry - 4, cardW - 80, 7);
-      ctx.fillStyle = '#A1A1AA';
-      ctx.fillRect(c2X + 52, ry + 9, (cardW - 80) * 0.65, 5);
+    // 3 structured horizontal workbook cards
+    const cards = [
+      {
+        title: '1. Active Listening Focus',
+        desc: 'Pause after key points and confirm mutual understanding.',
+        badge: sageGreen,
+      },
+      {
+        title: '2. Clear Message Structure',
+        desc: 'Lead with your core takeaway and tailor tone to listeners.',
+        badge: amberBubble,
+      },
+      {
+        title: '3. Constructive Review',
+        desc: 'Summarize agreed action items cleanly after every meeting.',
+        badge: coralHands,
+      },
+    ];
+
+    cards.forEach((card, i) => {
+      const cy = 232 + i * 124;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(cx, cy, cw, 106);
+      ctx.strokeStyle = gridStroke;
+      ctx.lineWidth = 1.4;
+      ctx.strokeRect(cx, cy, cw, 106);
+
+      ctx.fillStyle = card.badge;
+      ctx.fillRect(cx, cy, 10, 106);
+
+      ctx.fillStyle = headingNavy;
+      ctx.font = '700 17px system-ui, sans-serif';
+      ctx.fillText(card.title, cx + 26, cy + 36);
+
+      ctx.fillStyle = '#334155';
+      ctx.font = '400 15.5px system-ui, sans-serif';
+      ctx.fillText(card.desc, cx + 26, cy + 68);
     });
 
-    drawTextLines(ctx, cx, 810, cw, 5, 22, textBody, 0.56);
+    // Bottom 2-column summary table matching standard workbook tone
+    const boxY = 616;
+    const halfW = (cw - 18) / 2;
+    [
+      { heading: 'Weekly Strengths', color: slateBlue, items: ['Clear opening agenda', 'Respectful feedback', 'Active eye contact'] },
+      { heading: 'Next Goals', color: sageGreen, items: ['Brief status updates', 'Earlier follow-up notes', 'Balanced speaking time'] },
+    ].forEach((col, i) => {
+      const bx = cx + i * (halfW + 18);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(bx, boxY, halfW, 210);
+      ctx.strokeStyle = gridStroke;
+      ctx.lineWidth = 1.4;
+      ctx.strokeRect(bx, boxY, halfW, 210);
+
+      ctx.fillStyle = col.color;
+      ctx.fillRect(bx, boxY, halfW, 40);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '600 15px system-ui, sans-serif';
+      ctx.fillText(col.heading, bx + 16, boxY + 26);
+
+      ctx.fillStyle = bodyInk;
+      ctx.font = '400 14.5px system-ui, sans-serif';
+      col.items.forEach((item, idx) => {
+        ctx.fillText(`•  ${item}`, bx + 18, boxY + 78 + idx * 38);
+      });
+    });
+
+    ctx.fillStyle = '#B8C9DC';
+    ctx.fillRect(cx + 16, 854, cw - 32, 1.5);
+    ctx.fillStyle = '#475569';
+    ctx.font = 'italic 400 15px system-ui, sans-serif';
+    ctx.fillText('Workbook Unit 02 · Balanced Standard Color Print Proof', cx, 892);
   }
 }
 
@@ -875,63 +1038,58 @@ function drawPremBwSpread(
   ctx: CanvasRenderingContext2D,
   side: 'left' | 'right',
   cx: number,
-  cw: number
+  cw: number,
+  img?: HTMLImageElement | null
 ) {
   const obsidian = '#050505';
   const deepInk = '#18181B';
   const slateInk = '#3F3F46';
 
   ctx.textAlign = 'left';
-  ctx.fillStyle = slateInk;
-  ctx.font = '600 13px system-ui, sans-serif';
-  ctx.fillText(
-    side === 'left' ? 'ARCHIVE PROOF  ·  PREMIUM B&W' : 'EDITORIAL PLATE  ·  HIGH CONTRAST',
-    cx,
-    78
-  );
 
   if (side === 'left') {
-    const frameY = 96;
-    const frameH = 576;
-    drawWaterfrontScene(ctx, cx, frameY, cw, frameH, false);
+    const frameY = 64;
+    const frameH = 820;
+    if (img) {
+      drawCoverFit(ctx, img, cx, frameY, cw, frameH);
+    } else {
+      drawWaterfrontScene(ctx, cx, frameY, cw, frameH, false);
+    }
     ctx.strokeStyle = obsidian;
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 1.5;
     ctx.strokeRect(cx, frameY, cw, frameH);
 
     ctx.fillStyle = obsidian;
-    ctx.font = '700 23px Georgia, serif';
-    ctx.fillText('PLATE I  ·  ARCHIVAL MONOCHROME', cx, 722);
+    ctx.font = '700 22px Georgia, serif';
+    ctx.fillText('PLATE I  ·  ARCHIVAL MONOCHROME', cx, 922);
 
     ctx.fillStyle = slateInk;
-    ctx.font = '400 16px system-ui, sans-serif';
-    ctx.fillText('Deep carbon black density · Razor-sharp highlight separation', cx, 754);
-
-    // 4-step monochrome density calibration strip
-    ['#050505', '#27272A', '#71717A', '#D4D4D8'].forEach((hex, idx) => {
-      ctx.fillStyle = hex;
-      ctx.fillRect(cx + idx * 46, 784, 38, 18);
-      ctx.strokeStyle = '#050505';
-      ctx.lineWidth = 1;
-      ctx.strokeRect(cx + idx * 46, 784, 38, 18);
-    });
-
-    drawTextLines(ctx, cx, 834, cw, 3, 22, deepInk, 0.64);
+    ctx.font = '400 15px system-ui, sans-serif';
+    ctx.fillText('Deep carbon black density · Razor-sharp highlight separation', cx, 950);
   } else {
-    const frameY = 96;
-    const frameH = 382;
-    drawLandscapePlate(ctx, cx, frameY, cw, frameH, false);
+    ctx.fillStyle = slateInk;
+    ctx.font = '600 13px system-ui, sans-serif';
+    ctx.fillText('EDITORIAL PLATE  ·  PREMIUM MONOCHROME', cx, 72);
+
+    const frameY = 92;
+    const frameH = 420;
+    if (img) {
+      drawCoverFit(ctx, img, cx, frameY, cw, frameH);
+    } else {
+      drawLandscapePlate(ctx, cx, frameY, cw, frameH, false);
+    }
     ctx.strokeStyle = obsidian;
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 1.5;
     ctx.strokeRect(cx, frameY, cw, frameH);
 
     ctx.fillStyle = obsidian;
     ctx.font = '700 28px Georgia, serif';
-    ctx.fillText('Chapter One · Print Craft', cx, 530);
+    ctx.fillText('Chapter One · Print Craft', cx, 560);
 
     ctx.fillStyle = obsidian;
-    ctx.fillRect(cx, 548, 92, 3.5);
+    ctx.fillRect(cx, 578, 92, 3.5);
 
-    drawTextLines(ctx, cx, 578, cw, 13, 24, deepInk, 0.6);
+    drawTextLines(ctx, cx, 608, cw, 12, 24, deepInk, 0.62);
   }
 }
 
@@ -939,60 +1097,58 @@ function drawPremColorSpread(
   ctx: CanvasRenderingContext2D,
   side: 'left' | 'right',
   cx: number,
-  cw: number
+  cw: number,
+  img?: HTMLImageElement | null
 ) {
   const obsidian = '#09090B';
   const deepInk = '#18181B';
   const accentMagenta = '#E11D48';
 
   ctx.textAlign = 'left';
-  ctx.fillStyle = '#3F3F46';
-  ctx.font = '600 13px system-ui, sans-serif';
-  ctx.fillText(
-    side === 'left' ? 'GALLERY EDITION  ·  PREMIUM COLOR' : 'VIVID PRESS PROOF  ·  FULL CMYK',
-    cx,
-    78
-  );
 
   if (side === 'left') {
-    const frameY = 96;
-    const frameH = 576;
-    drawWaterfrontScene(ctx, cx, frameY, cw, frameH, true);
+    const frameY = 64;
+    const frameH = 820;
+    if (img) {
+      drawCoverFit(ctx, img, cx, frameY, cw, frameH);
+    } else {
+      drawWaterfrontScene(ctx, cx, frameY, cw, frameH, true);
+    }
     ctx.strokeStyle = obsidian;
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 1.5;
     ctx.strokeRect(cx, frameY, cw, frameH);
 
     ctx.fillStyle = obsidian;
-    ctx.font = '700 23px Georgia, serif';
-    ctx.fillText('PLATE IV  ·  VIVID CMYK ARCHIVAL', cx, 722);
+    ctx.font = '700 22px Georgia, serif';
+    ctx.fillText('PLATE IV  ·  VIVID CMYK ARCHIVAL', cx, 922);
 
     ctx.fillStyle = '#3F3F46';
-    ctx.font = '400 16px system-ui, sans-serif';
-    ctx.fillText('Sharp pigment saturation · Wide-gamut luminous color reproduction', cx, 754);
-
-    // Vivid CMYK calibration blocks
-    ['#0284C7', '#E11D48', '#FACC15', '#09090B'].forEach((hex, idx) => {
-      ctx.fillStyle = hex;
-      ctx.fillRect(cx + idx * 46, 784, 38, 18);
-    });
-
-    drawTextLines(ctx, cx, 834, cw, 3, 22, deepInk, 0.64);
+    ctx.font = '400 15px system-ui, sans-serif';
+    ctx.fillText('Sharp pigment saturation · Wide-gamut luminous color reproduction', cx, 950);
   } else {
-    const frameY = 96;
-    const frameH = 382;
-    drawLandscapePlate(ctx, cx, frameY, cw, frameH, true);
+    ctx.fillStyle = '#3F3F46';
+    ctx.font = '600 13px system-ui, sans-serif';
+    ctx.fillText('VIVID PRESS PROOF  ·  PREMIUM COLOR', cx, 72);
+
+    const frameY = 92;
+    const frameH = 420;
+    if (img) {
+      drawCoverFit(ctx, img, cx, frameY, cw, frameH);
+    } else {
+      drawLandscapePlate(ctx, cx, frameY, cw, frameH, true);
+    }
     ctx.strokeStyle = obsidian;
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 1.5;
     ctx.strokeRect(cx, frameY, cw, frameH);
 
     ctx.fillStyle = obsidian;
     ctx.font = '700 28px Georgia, serif';
-    ctx.fillText('Vibrant Full-Spectrum Spread', cx, 530);
+    ctx.fillText('Vibrant Full-Spectrum Spread', cx, 560);
 
     ctx.fillStyle = accentMagenta;
-    ctx.fillRect(cx, 548, 96, 4);
+    ctx.fillRect(cx, 578, 96, 4);
 
-    drawTextLines(ctx, cx, 578, cw, 13, 24, deepInk, 0.6);
+    drawTextLines(ctx, cx, 608, cw, 12, 24, deepInk, 0.62);
   }
 }
 
@@ -1106,21 +1262,25 @@ function drawComicSpread(
 /**
  * Builds left/right interior page spread CanvasTextures so opening the 3D book reveals
  * crisp, square-aligned printed spreads matching Standard (decent balanced tones) vs
- * Premium (sharp, deep contrast / vibrant color) and accurate Paper Type warmth.
+ * Premium (sharp high-res archival photographs & deep contrast) and accurate Paper Type warmth.
  */
 export function createBookInteriorTexture({
   productType,
   interiorId,
   paperId,
   side,
+  onImageLoaded,
 }: BookInteriorTexOptions): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
-  canvas.width = 768;
-  canvas.height = 1024;
+  canvas.width = 1024;
+  canvas.height = 1365;
   const ctx = canvas.getContext('2d')!;
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
+  tex.anisotropy = 8;
 
   const isCream = paperId === '60-cream';
   const isCoated = paperId === '70-coated' || paperId === '80-coated';
@@ -1129,61 +1289,91 @@ export function createBookInteriorTexture({
     interiorId || (productType === 'comic-book' || productType === 'photo-book' ? 'prem-color' : 'std-bw');
   const isComic = productType === 'comic-book';
 
-  const w = canvas.width;
-  const h = canvas.height;
-  ctx.fillStyle = paperBg;
-  ctx.fillRect(0, 0, w, h);
+  const drawCanvas = (img: HTMLImageElement | null) => {
+    const logicalW = 768;
+    const logicalH = 1024;
+    const scaleX = canvas.width / logicalW;
+    const scaleY = canvas.height / logicalH;
 
-  // Keep page content balanced away from the spine gutter shadow
-  const outerMargin = 62;
-  const innerMargin = 76;
-  const cx = side === 'left' ? outerMargin : innerMargin;
-  const cw = w - outerMargin - innerMargin;
+    ctx.save();
+    ctx.setTransform(scaleX, 0, 0, scaleY, 0, 0);
 
-  if (isComic) {
-    drawComicSpread(ctx, side, cx, cw, h, effectiveInterior);
-  } else if (effectiveInterior === 'prem-bw') {
-    drawPremBwSpread(ctx, side, cx, cw);
-  } else if (effectiveInterior === 'std-color') {
-    drawStdColorSpread(ctx, side, cx, cw);
-  } else if (effectiveInterior === 'prem-color') {
-    drawPremColorSpread(ctx, side, cx, cw);
-  } else {
-    drawStdBwSpread(ctx, side, cx, cw);
+    ctx.fillStyle = paperBg;
+    ctx.fillRect(0, 0, logicalW, logicalH);
+
+    // Keep page content balanced away from the spine gutter shadow
+    const outerMargin = 62;
+    const innerMargin = 76;
+    const cx = side === 'left' ? outerMargin : innerMargin;
+    const cw = logicalW - outerMargin - innerMargin;
+
+    if (isComic) {
+      drawComicSpread(ctx, side, cx, cw, logicalH, effectiveInterior);
+    } else if (effectiveInterior === 'prem-bw') {
+      drawPremBwSpread(ctx, side, cx, cw, img);
+    } else if (effectiveInterior === 'std-color') {
+      drawStdColorSpread(ctx, side, cx, cw);
+    } else if (effectiveInterior === 'prem-color') {
+      drawPremColorSpread(ctx, side, cx, cw, img);
+    } else {
+      drawStdBwSpread(ctx, side, cx, cw);
+    }
+
+    // Subtle paper warmth veil when 60# Uncoated Cream is selected
+    if (isCream) {
+      ctx.fillStyle = 'rgba(236, 218, 182, 0.14)';
+      ctx.fillRect(0, 0, logicalW, logicalH);
+    }
+
+    // Realistic spine gutter shadow gradient on the inner fold edge
+    const gutterWidth = 64;
+    const gx0 = side === 'left' ? logicalW - gutterWidth : 0;
+    const gx1 = side === 'left' ? logicalW : gutterWidth;
+    const gutterGrad = ctx.createLinearGradient(gx0, 0, gx1, 0);
+    if (side === 'left') {
+      gutterGrad.addColorStop(0, 'rgba(0,0,0,0)');
+      gutterGrad.addColorStop(0.68, 'rgba(0,0,0,0.06)');
+      gutterGrad.addColorStop(1, 'rgba(0,0,0,0.24)');
+      ctx.fillStyle = gutterGrad;
+      ctx.fillRect(logicalW - gutterWidth, 0, gutterWidth, logicalH);
+    } else {
+      gutterGrad.addColorStop(0, 'rgba(0,0,0,0.24)');
+      gutterGrad.addColorStop(0.32, 'rgba(0,0,0,0.06)');
+      gutterGrad.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = gutterGrad;
+      ctx.fillRect(0, 0, gutterWidth, logicalH);
+    }
+
+    // Running page footer folio number
+    ctx.fillStyle = effectiveInterior === 'prem-bw' || effectiveInterior === 'prem-color' ? '#27272A' : '#737373';
+    ctx.font = '500 16px system-ui, sans-serif';
+    ctx.textAlign = side === 'left' ? 'left' : 'right';
+    ctx.fillText(
+      side === 'left' ? '14' : '15',
+      side === 'left' ? outerMargin : logicalW - outerMargin,
+      logicalH - 36
+    );
+
+    ctx.restore();
+    tex.needsUpdate = true;
+  };
+
+  drawCanvas(null);
+
+  if (!isComic && (effectiveInterior === 'prem-color' || effectiveInterior === 'prem-bw')) {
+    const sampleSrc =
+      effectiveInterior === 'prem-bw'
+        ? '/assets/aistudio/Gemini_Generated_Image_4iwnbw4iwnbw4iwn_a3b72f2b.jpeg'
+        : '/assets/aistudio/Gemini_Generated_Image_2zdfr22zdfr22zdf_77be61c8.jpeg';
+
+    loadLocalImage(sampleSrc).then((img) => {
+      if (img) {
+        drawCanvas(img);
+        onImageLoaded?.();
+      }
+    });
   }
 
-  // Subtle paper warmth veil when 60# Uncoated Cream is selected
-  if (isCream) {
-    ctx.fillStyle = 'rgba(236, 218, 182, 0.14)';
-    ctx.fillRect(0, 0, w, h);
-  }
-
-  // Realistic spine gutter shadow gradient on the inner fold edge
-  const gutterWidth = 68;
-  const gx0 = side === 'left' ? w - gutterWidth : 0;
-  const gx1 = side === 'left' ? w : gutterWidth;
-  const gutterGrad = ctx.createLinearGradient(gx0, 0, gx1, 0);
-  if (side === 'left') {
-    gutterGrad.addColorStop(0, 'rgba(0,0,0,0)');
-    gutterGrad.addColorStop(0.68, 'rgba(0,0,0,0.07)');
-    gutterGrad.addColorStop(1, 'rgba(0,0,0,0.28)');
-    ctx.fillStyle = gutterGrad;
-    ctx.fillRect(w - gutterWidth, 0, gutterWidth, h);
-  } else {
-    gutterGrad.addColorStop(0, 'rgba(0,0,0,0.28)');
-    gutterGrad.addColorStop(0.32, 'rgba(0,0,0,0.07)');
-    gutterGrad.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = gutterGrad;
-    ctx.fillRect(0, 0, gutterWidth, h);
-  }
-
-  // Running page footer folio number
-  ctx.fillStyle = effectiveInterior === 'prem-bw' || effectiveInterior === 'prem-color' ? '#27272A' : '#737373';
-  ctx.font = '500 17px system-ui, sans-serif';
-  ctx.textAlign = side === 'left' ? 'left' : 'right';
-  ctx.fillText(side === 'left' ? '14' : '15', side === 'left' ? outerMargin : w - outerMargin, h - 42);
-
-  tex.needsUpdate = true;
   return tex;
 }
 

@@ -375,6 +375,7 @@ export function BookPreview3D({
           map: rightTex,
           roughness: paperRoughness,
           metalness: 0.0,
+          envMapIntensity: 0.22,
         })
       );
       const rightSpreadMesh = new THREE.Mesh(rightSpreadGeo, rightSpreadMat);
@@ -415,6 +416,7 @@ export function BookPreview3D({
           map: leftTex,
           roughness: paperRoughness,
           metalness: 0.0,
+          envMapIntensity: 0.22,
         })
       );
       const leftSpreadMesh = new THREE.Mesh(leftSpreadGeo, leftSpreadMat);
