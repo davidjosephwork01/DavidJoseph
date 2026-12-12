@@ -91,8 +91,8 @@ export function BookPreview3D({
     );
     renderer.setSize(initW, initH);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.04;
+    renderer.toneMapping = THREE.NeutralToneMapping;
+    renderer.toneMappingExposure = 0.96;
     if (!softwareGl && !compact) {
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -132,10 +132,10 @@ export function BookPreview3D({
     controls.update();
 
     // Soft editorial three-point studio lighting + studio floor
-    const hemi = new THREE.HemisphereLight(0xffffff, 0xd4d4d4, 0.65);
+    const hemi = new THREE.HemisphereLight(0xffffff, 0xd4d4d4, 0.45);
     scene.add(hemi);
 
-    const keyLight = new THREE.DirectionalLight(0xfffaf2, 1.35);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 0.95);
     keyLight.position.set(2.4, 3.8, 2.2);
     if (!softwareGl && !compact) {
       keyLight.castShadow = true;
@@ -152,7 +152,7 @@ export function BookPreview3D({
     }
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xeef4ff, 0.42);
+    const rimLight = new THREE.DirectionalLight(0xf4f7ff, 0.3);
     rimLight.position.set(-2.5, 1.8, -2.2);
     scene.add(rimLight);
 
@@ -373,16 +373,16 @@ export function BookPreview3D({
       const rightSpreadMat = track(
         new THREE.MeshStandardMaterial({
           map: rightTex,
-          roughness: paperRoughness,
+          roughness: 0.92,
           metalness: 0.0,
-          envMapIntensity: 0.22,
+          envMapIntensity: 0.05,
         })
       );
       const rightSpreadMesh = new THREE.Mesh(rightSpreadGeo, rightSpreadMat);
       rightSpreadMesh.rotation.order = 'XYZ';
       rightSpreadMesh.rotation.set(-Math.PI / 2, 0, 0);
-      rightSpreadMesh.position.set(pageW * 0.5, boardT + halfT + 0.0025, 0);
-      rightSpreadMesh.receiveShadow = true;
+      rightSpreadMesh.position.set(pageW * 0.5, boardT + halfT + 0.004, 0);
+      rightSpreadMesh.receiveShadow = false;
       root.add(rightSpreadMesh);
 
       // 4. Front Cover + Left Half Page Stack Pivot at Spine (x = 0, y = boardT + halfT)
@@ -414,16 +414,16 @@ export function BookPreview3D({
       const leftSpreadMat = track(
         new THREE.MeshStandardMaterial({
           map: leftTex,
-          roughness: paperRoughness,
+          roughness: 0.92,
           metalness: 0.0,
-          envMapIntensity: 0.22,
+          envMapIntensity: 0.05,
         })
       );
       const leftSpreadMesh = new THREE.Mesh(leftSpreadGeo, leftSpreadMat);
       leftSpreadMesh.rotation.order = 'ZYX';
       leftSpreadMesh.rotation.set(-Math.PI / 2, 0, Math.PI);
-      leftSpreadMesh.position.set(pageW * 0.5, -0.0025, 0);
-      leftSpreadMesh.receiveShadow = true;
+      leftSpreadMesh.position.set(pageW * 0.5, -0.004, 0);
+      leftSpreadMesh.receiveShadow = false;
       frontPivot.add(leftSpreadMesh);
 
       // Front Cover Board attached at top of leftStack inside frontPivot
@@ -624,16 +624,18 @@ export function BookPreview3D({
           rPos.setZ(i, rig.rightBaseZ[i] + arch);
         }
         rPos.needsUpdate = true;
+        rGeo.computeVertexNormals();
 
         const lGeo = rig.leftSpreadMesh.geometry as THREE.PlaneGeometry;
         const lPos = lGeo.attributes.position as THREE.BufferAttribute;
         for (let i = 0; i < lPos.count; i++) {
           const u = THREE.MathUtils.clamp((lPos.getX(i) / rig.width) + 0.5, 0, 1);
-          // For left spread, spine is at u = 1
+          // For left spread, spine is at u = 1 and local +Z flips to world +Y
           const arch = Math.sin(Math.pow(1 - u, 0.72) * Math.PI) * archAmp;
-          lPos.setZ(i, rig.leftBaseZ[i] - arch);
+          lPos.setZ(i, rig.leftBaseZ[i] + arch);
         }
         lPos.needsUpdate = true;
+        lGeo.computeVertexNormals();
       }
     };
 

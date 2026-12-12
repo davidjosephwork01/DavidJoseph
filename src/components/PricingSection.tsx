@@ -31,8 +31,8 @@ const CALCULATOR_PRODUCTS: CalculatorProduct[] = [
   {
     id: 'photo-book',
     label: 'Photo Book',
-    serviceId: 'storybook',
-    image: IMAGES.storybook,
+    serviceId: 'photo-books',
+    image: IMAGES.photoBooks,
     imageAlt: 'Linen-bound Smyth-sewn hardcover photo books',
   },
   {
@@ -46,14 +46,14 @@ const CALCULATOR_PRODUCTS: CalculatorProduct[] = [
     id: 'magazine',
     label: 'Magazine',
     serviceId: 'magazines',
-    image: '/assets/aistudio/Vogue_Fashion_Covers_Fan_Spread_96aecd44.png',
+    image: IMAGES.magazines,
     imageAlt: 'Printed fashion and editorial magazine issues fanned on stone',
   },
   {
     id: 'yearbook',
     label: 'Yearbook',
     serviceId: 'yearbooks',
-    image: '/assets/aistudio/Oak_Valley_2025_Yearbook_Cover_6d0759e9.png',
+    image: IMAGES.yearbook,
     imageAlt: 'Hardcover 2025 school yearbook edition',
   },
   {
@@ -67,14 +67,14 @@ const CALCULATOR_PRODUCTS: CalculatorProduct[] = [
     id: 'calendar',
     label: 'Calendar',
     serviceId: 'custom-calendars',
-    image: '/assets/aistudio/August_2024_Family_Calendar_Mockup_262bb043.png',
+    image: IMAGES.customCalendars,
     imageAlt: 'Custom printed monthly wall calendar edition',
   },
   {
     id: 'diary-pen',
     label: 'Diary & Pen',
     serviceId: 'custom-diary',
-    image: '/assets/aistudio/Luxury_Black_Journal_and_Pen_Gift_Set_92309f26.png',
+    image: IMAGES.customDiary,
     imageAlt: 'Black leather hardcover custom diary and pen gift box set',
   },
 ];
