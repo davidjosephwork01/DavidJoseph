@@ -46,13 +46,13 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="never">
-      <div className="min-h-screen flex flex-col bg-[#0A0A0A] text-[#0A0A0A] overflow-x-clip">
+      <div className="min-h-screen flex flex-col bg-[#5B4632] text-[#5B4632] overflow-x-clip">
         <Navbar activePage={activePage} onNavigate={navigateTo} />
 
-        <div className="hidden md:block h-[56px] bg-[#0A0A0A] shrink-0" aria-hidden="true" />
+        <div className="hidden md:block h-[56px] bg-[#5B4632] shrink-0" aria-hidden="true" />
 
         <div className="flex-1 md:px-1.5">
-          <main className="bg-white rounded-t-[16px] md:rounded-[10px] overflow-x-clip min-h-[72vh]">
+          <main className="bg-[#FFFDF9] rounded-t-[16px] md:rounded-[10px] overflow-x-clip min-h-[72vh]">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={activePage}

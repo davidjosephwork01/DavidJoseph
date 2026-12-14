@@ -400,17 +400,17 @@ export function PrintBookConfigurator({
   };
 
   return (
-    <div ref={sectionRootRef} className="mt-10 sm:mt-14 pt-10 sm:pt-12 border-t border-[#E5E5E5]">
+    <div ref={sectionRootRef} className="mt-10 sm:mt-14 pt-10 sm:pt-12 border-t border-[#E8D5B7]">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         {/* Left Column: Step-by-Step Book Options */}
         <div className="lg:col-span-7 space-y-10">
-          <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-[#0A0A0A]">
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-[#5B4632]">
             {productTitle}
           </h2>
 
           {/* 1. Book Size & Page Count */}
           <div ref={optionsStartRef}>
-            <h3 className="text-base sm:text-lg font-semibold tracking-[-0.02em] text-[#0A0A0A] mb-4">
+            <h3 className="text-base sm:text-lg font-semibold tracking-[-0.02em] text-[#5B4632] mb-4">
               Book Size &amp; Page Count
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-start">
@@ -431,34 +431,34 @@ export function PrintBookConfigurator({
                     }}
                     className={`w-full h-12 pl-4 border rounded-none text-[15px] sm:text-base text-left flex items-center justify-between gap-2 transition-colors focus:outline-none ${
                       isComicBook
-                        ? 'pr-4 bg-[#FAFAFA] text-[#8A8A8A] border-[#E5E5E5] cursor-default'
+                        ? 'pr-4 bg-[#F5E7CF] text-[#7A634C] border-[#E8D5B7] cursor-default'
                         : sizeMenuOpen
-                          ? 'pr-11 bg-white border-[#0A0A0A] cursor-pointer'
-                          : 'pr-11 bg-white border-[#D4D4D4] hover:border-[#0A0A0A] cursor-pointer'
+                          ? 'pr-11 bg-[#FFFDF9] border-[#C86B28] cursor-pointer'
+                          : 'pr-11 bg-[#FFFDF9] border-[#DEC7A3] hover:border-[#C86B28] cursor-pointer'
                     }`}
                   >
                     <span className="truncate">
                       {selectedSize ? (
                         isComicBook ? (
-                          <span className="font-normal text-[#8A8A8A]">
+                          <span className="font-normal text-[#7A634C]">
                             {selectedSize.label} ({selectedSize.dimensions})
                           </span>
                         ) : (
                           <>
-                            <span className="font-medium text-[#0A0A0A]">{selectedSize.label}</span>{' '}
-                            <span className="text-[#737373] text-sm">
+                            <span className="font-medium text-[#5B4632]">{selectedSize.label}</span>{' '}
+                            <span className="text-[#7A634C] text-sm">
                               ({selectedSize.dimensions})
                             </span>
                           </>
                         )
                       ) : (
-                        <span className="text-[#737373]">Select Book Size</span>
+                        <span className="text-[#7A634C]">Select Book Size</span>
                       )}
                     </span>
                     {!isComicBook && (
                       <ChevronDown
                         className={`w-4 h-4 shrink-0 absolute right-3.5 top-1/2 -translate-y-1/2 transition-transform duration-200 ${
-                          sizeMenuOpen ? 'text-[#0A0A0A] rotate-180' : 'text-[#0A0A0A]'
+                          sizeMenuOpen ? 'text-[#C86B28] rotate-180' : 'text-[#5B4632]'
                         }`}
                         strokeWidth={1.5}
                         aria-hidden="true"
@@ -475,7 +475,7 @@ export function PrintBookConfigurator({
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -4 }}
                         transition={{ duration: 0.16, ease: SMOOTH_EASE }}
-                        className="absolute left-0 right-0 top-[calc(100%+4px)] z-40 bg-white border border-[#0A0A0A]/20 rounded-none shadow-[0_12px_30px_rgba(10,10,10,0.08)] max-h-[55vh] sm:max-h-80 overflow-y-auto divide-y divide-[#F0F0F0]"
+                        className="absolute left-0 right-0 top-[calc(100%+4px)] z-40 bg-[#FFFDF9] border border-[#DEC7A3] rounded-none shadow-[0_12px_30px_rgba(91,70,50,0.12)] max-h-[55vh] sm:max-h-80 overflow-y-auto divide-y divide-[#F0E2CA]"
                       >
                         {bookSizes.map((size) => {
                           const isSelected = size.id === bookSizeId;
@@ -491,25 +491,25 @@ export function PrintBookConfigurator({
                               }}
                               className={`w-full px-4 py-3 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
                                 isSelected
-                                  ? 'bg-[#F5F5F5] text-[#0A0A0A]'
-                                  : 'bg-white hover:bg-[#FAFAFA] text-[#0A0A0A]'
+                                  ? 'bg-[#FBF3E4] text-[#5B4632]'
+                                  : 'bg-[#FFFDF9] hover:bg-[#FBF3E4]/65 text-[#5B4632]'
                               }`}
                             >
                               <div className="min-w-0 flex flex-col sm:flex-row sm:items-baseline sm:gap-2.5">
                                 <span
                                   className={`text-[15px] sm:text-base tracking-[-0.01em] ${
-                                    isSelected ? 'font-semibold text-[#0A0A0A]' : 'font-medium text-[#0A0A0A]'
+                                    isSelected ? 'font-semibold text-[#C86B28]' : 'font-medium text-[#5B4632]'
                                   }`}
                                 >
                                   {size.label}
                                 </span>
-                                <span className="text-[13px] sm:text-sm text-[#737373] tabular-nums">
+                                <span className="text-[13px] sm:text-sm text-[#7A634C] tabular-nums">
                                   {size.dimensions}
                                 </span>
                               </div>
                               {isSelected && (
                                 <Check
-                                  className="w-4 h-4 text-[#0A0A0A] shrink-0"
+                                  className="w-4 h-4 text-[#C86B28] shrink-0"
                                   strokeWidth={2}
                                   aria-hidden="true"
                                 />
@@ -541,7 +541,7 @@ export function PrintBookConfigurator({
                     const digitsOnly = e.target.value.replace(/\D/g, '').slice(0, 4);
                     setPageCount(digitsOnly);
                   }}
-                  className="w-full h-12 px-4 bg-white border border-[#D4D4D4] focus:border-[#0A0A0A] rounded-none text-[15px] sm:text-base text-[#0A0A0A] tabular-nums focus:outline-none"
+                  className="w-full h-12 px-4 bg-[#FFFDF9] border border-[#DEC7A3] focus:border-[#C86B28] rounded-none text-[15px] sm:text-base text-[#5B4632] placeholder:text-[#7A634C] tabular-nums focus:outline-none"
                 />
               </div>
             </div>
@@ -549,13 +549,13 @@ export function PrintBookConfigurator({
 
           {/* 2. Binding Type */}
           <div>
-            <h3 className="text-base sm:text-lg font-semibold tracking-[-0.02em] text-[#0A0A0A] mb-4">
+            <h3 className="text-base sm:text-lg font-semibold tracking-[-0.02em] text-[#5B4632] mb-4">
               Binding Type
             </h3>
 
             <div className="space-y-5">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#737373] mb-2.5">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#7A634C] mb-2.5">
                   Paperback Options
                 </p>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
@@ -567,18 +567,18 @@ export function PrintBookConfigurator({
                         type="button"
                         onClick={() => setBindingId(option.id)}
                         aria-pressed={isSelected}
-                        className={`group p-0 rounded-none overflow-hidden text-left transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] border border-[#E5E5E5] ${
+                        className={`group p-0 rounded-none overflow-hidden text-left transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C86B28] border border-[#E8D5B7] ${
                           isSelected
-                            ? 'bg-white border-b-[#0A0A0A] shadow-[inset_0_-1.5px_0_0_#0A0A0A]'
-                            : 'bg-[#FAFAFA] hover:bg-white hover:border-b-[#0A0A0A]/45'
+                            ? 'bg-[#FFFDF9] border-b-[#C86B28] shadow-[inset_0_-2px_0_0_#C86B28]'
+                            : 'bg-[#FBF3E4] hover:bg-[#FFFDF9] hover:border-b-[#C86B28]/55'
                         }`}
                       >
-                        <div className="aspect-[16/10] w-full rounded-none overflow-hidden bg-[#F5F5F5]">
+                        <div className="aspect-[16/10] w-full rounded-none overflow-hidden bg-[#FBF3E4]">
                           <BindingThumbnail id={option.id} />
                         </div>
                         <span
                           className={`px-3 py-2.5 block text-xs sm:text-sm tracking-[-0.01em] ${
-                            isSelected ? 'font-semibold text-[#0A0A0A]' : 'font-medium text-[#525252]'
+                            isSelected ? 'font-semibold text-[#C86B28]' : 'font-medium text-[#7A634C]'
                           }`}
                         >
                           {option.label}
@@ -591,7 +591,7 @@ export function PrintBookConfigurator({
 
               {availableHardcoverBindings.length > 0 && (
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#737373] mb-2.5">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#7A634C] mb-2.5">
                     Hardcover Options
                   </p>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
@@ -603,18 +603,18 @@ export function PrintBookConfigurator({
                           type="button"
                           onClick={() => setBindingId(option.id)}
                           aria-pressed={isSelected}
-                          className={`group p-0 rounded-none overflow-hidden text-left transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] border border-[#E5E5E5] ${
+                          className={`group p-0 rounded-none overflow-hidden text-left transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C86B28] border border-[#E8D5B7] ${
                             isSelected
-                              ? 'bg-white border-b-[#0A0A0A] shadow-[inset_0_-1.5px_0_0_#0A0A0A]'
-                              : 'bg-[#FAFAFA] hover:bg-white hover:border-b-[#0A0A0A]/45'
+                              ? 'bg-[#FFFDF9] border-b-[#C86B28] shadow-[inset_0_-2px_0_0_#C86B28]'
+                              : 'bg-[#FBF3E4] hover:bg-[#FFFDF9] hover:border-b-[#C86B28]/55'
                           }`}
                         >
-                          <div className="aspect-[16/10] w-full rounded-none overflow-hidden bg-[#F5F5F5]">
+                          <div className="aspect-[16/10] w-full rounded-none overflow-hidden bg-[#FBF3E4]">
                             <BindingThumbnail id={option.id} />
                           </div>
                           <span
                             className={`px-3 py-2.5 block text-xs sm:text-sm tracking-[-0.01em] ${
-                              isSelected ? 'font-semibold text-[#0A0A0A]' : 'font-medium text-[#525252]'
+                              isSelected ? 'font-semibold text-[#C86B28]' : 'font-medium text-[#7A634C]'
                             }`}
                           >
                             {option.label}
@@ -630,7 +630,7 @@ export function PrintBookConfigurator({
 
           {/* 3. Interior Color */}
           <div>
-            <h3 className="text-base sm:text-lg font-semibold tracking-[-0.02em] text-[#0A0A0A] mb-4">
+            <h3 className="text-base sm:text-lg font-semibold tracking-[-0.02em] text-[#5B4632] mb-4">
               Interior Color
             </h3>
 
@@ -646,18 +646,18 @@ export function PrintBookConfigurator({
                       setIsBookOpen(true);
                     }}
                     aria-pressed={isSelected}
-                    className={`group p-0 rounded-none overflow-hidden text-left transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] border border-[#E5E5E5] ${
+                    className={`group p-0 rounded-none overflow-hidden text-left transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C86B28] border border-[#E8D5B7] ${
                       isSelected
-                        ? 'bg-white border-b-[#0A0A0A] shadow-[inset_0_-1.5px_0_0_#0A0A0A]'
-                        : 'bg-[#FAFAFA] hover:bg-white hover:border-b-[#0A0A0A]/45'
+                        ? 'bg-[#FFFDF9] border-b-[#C86B28] shadow-[inset_0_-2px_0_0_#C86B28]'
+                        : 'bg-[#FBF3E4] hover:bg-[#FFFDF9] hover:border-b-[#C86B28]/55'
                     }`}
                   >
-                    <div className="aspect-[16/10] w-full rounded-none overflow-hidden bg-[#F5F5F5]">
+                    <div className="aspect-[16/10] w-full rounded-none overflow-hidden bg-[#FBF3E4]">
                       <InteriorThumbnail id={option.id} />
                     </div>
                     <span
                       className={`px-3 py-2.5 block text-xs sm:text-sm tracking-[-0.01em] ${
-                        isSelected ? 'font-semibold text-[#0A0A0A]' : 'font-medium text-[#525252]'
+                        isSelected ? 'font-semibold text-[#C86B28]' : 'font-medium text-[#7A634C]'
                       }`}
                     >
                       {option.label}
@@ -670,7 +670,7 @@ export function PrintBookConfigurator({
 
           {/* 4. Paper Type */}
           <div>
-            <h3 className="text-base sm:text-lg font-semibold tracking-[-0.02em] text-[#0A0A0A] mb-4">
+            <h3 className="text-base sm:text-lg font-semibold tracking-[-0.02em] text-[#5B4632] mb-4">
               Paper Type
             </h3>
 
@@ -683,18 +683,18 @@ export function PrintBookConfigurator({
                     type="button"
                     onClick={() => setPaperId(option.id)}
                     aria-pressed={isSelected}
-                    className={`group p-0 rounded-none overflow-hidden text-left transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] border border-[#E5E5E5] ${
+                    className={`group p-0 rounded-none overflow-hidden text-left transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C86B28] border border-[#E8D5B7] ${
                       isSelected
-                        ? 'bg-white border-b-[#0A0A0A] shadow-[inset_0_-1.5px_0_0_#0A0A0A]'
-                        : 'bg-[#FAFAFA] hover:bg-white hover:border-b-[#0A0A0A]/45'
+                        ? 'bg-[#FFFDF9] border-b-[#C86B28] shadow-[inset_0_-2px_0_0_#C86B28]'
+                        : 'bg-[#FBF3E4] hover:bg-[#FFFDF9] hover:border-b-[#C86B28]/55'
                     }`}
                   >
-                    <div className="aspect-[16/10] w-full rounded-none overflow-hidden bg-[#F0F0F0]">
+                    <div className="aspect-[16/10] w-full rounded-none overflow-hidden bg-[#FBF3E4]">
                       <PaperThumbnail id={option.id} />
                     </div>
                     <span
                       className={`px-3 py-2.5 block text-xs sm:text-sm tracking-[-0.01em] ${
-                        isSelected ? 'font-semibold text-[#0A0A0A]' : 'font-medium text-[#525252]'
+                        isSelected ? 'font-semibold text-[#C86B28]' : 'font-medium text-[#7A634C]'
                       }`}
                     >
                       {option.label}
@@ -707,7 +707,7 @@ export function PrintBookConfigurator({
 
           {/* 5. Cover Finish */}
           <div>
-            <h3 className="text-base sm:text-lg font-semibold tracking-[-0.02em] text-[#0A0A0A] mb-4">
+            <h3 className="text-base sm:text-lg font-semibold tracking-[-0.02em] text-[#5B4632] mb-4">
               Cover Finish
             </h3>
 
@@ -720,18 +720,18 @@ export function PrintBookConfigurator({
                     type="button"
                     onClick={() => setFinishId(option.id)}
                     aria-pressed={isSelected}
-                    className={`group p-0 rounded-none overflow-hidden text-left transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] border border-[#E5E5E5] ${
+                    className={`group p-0 rounded-none overflow-hidden text-left transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C86B28] border border-[#E8D5B7] ${
                       isSelected
-                        ? 'bg-white border-b-[#0A0A0A] shadow-[inset_0_-1.5px_0_0_#0A0A0A]'
-                        : 'bg-[#FAFAFA] hover:bg-white hover:border-b-[#0A0A0A]/45'
+                        ? 'bg-[#FFFDF9] border-b-[#C86B28] shadow-[inset_0_-2px_0_0_#C86B28]'
+                        : 'bg-[#FBF3E4] hover:bg-[#FFFDF9] hover:border-b-[#C86B28]/55'
                     }`}
                   >
-                    <div className="aspect-[16/10] w-full rounded-none overflow-hidden bg-[#F5F5F5]">
+                    <div className="aspect-[16/10] w-full rounded-none overflow-hidden bg-[#FBF3E4]">
                       <FinishThumbnail id={option.id} />
                     </div>
                     <span
                       className={`px-3 py-2.5 block text-xs sm:text-sm tracking-[-0.01em] ${
-                        isSelected ? 'font-semibold text-[#0A0A0A]' : 'font-medium text-[#525252]'
+                        isSelected ? 'font-semibold text-[#C86B28]' : 'font-medium text-[#7A634C]'
                       }`}
                     >
                       {option.label}
@@ -743,7 +743,7 @@ export function PrintBookConfigurator({
           </div>
 
           {/* Collapsible Estimate Rows */}
-          <div className="border-t border-[#E5E5E5] divide-y divide-[#E5E5E5]">
+          <div className="border-t border-[#E8D5B7] divide-y divide-[#E8D5B7]">
             <div>
               <button
                 type="button"
@@ -751,12 +751,12 @@ export function PrintBookConfigurator({
                   setOpenEstimate((prev) => (prev === 'bulk' ? null : 'bulk'))
                 }
                 aria-expanded={openEstimate === 'bulk'}
-                className="w-full py-4 flex items-center justify-between text-left text-base font-medium text-[#525252] hover:text-[#0A0A0A] transition-colors cursor-pointer"
+                className="w-full py-4 flex items-center justify-between text-left text-base font-medium text-[#7A634C] hover:text-[#5B4632] transition-colors cursor-pointer"
               >
                 <span>Bulk Order &amp; Production Estimates</span>
                 <ChevronDown
                   className={`w-4 h-4 transition-transform duration-300 ${
-                    openEstimate === 'bulk' ? 'rotate-180 text-[#0A0A0A]' : ''
+                    openEstimate === 'bulk' ? 'rotate-180 text-[#C86B28]' : ''
                   }`}
                   strokeWidth={1.5}
                 />
@@ -770,7 +770,7 @@ export function PrintBookConfigurator({
                     transition={{ duration: 0.3, ease: SMOOTH_EASE }}
                     className="overflow-hidden"
                   >
-                    <p className="pb-4 text-sm text-[#737373] leading-relaxed">
+                    <p className="pb-4 text-sm text-[#7A634C] leading-relaxed">
                       Instant unit pricing tiers are coming soon. Share your print quantity and selected specs via our Contact form for an exact itemized bulk quote.
                     </p>
                   </motion.div>
@@ -785,12 +785,12 @@ export function PrintBookConfigurator({
                   setOpenEstimate((prev) => (prev === 'shipping' ? null : 'shipping'))
                 }
                 aria-expanded={openEstimate === 'shipping'}
-                className="w-full py-4 flex items-center justify-between text-left text-base font-medium text-[#525252] hover:text-[#0A0A0A] transition-colors cursor-pointer"
+                className="w-full py-4 flex items-center justify-between text-left text-base font-medium text-[#7A634C] hover:text-[#5B4632] transition-colors cursor-pointer"
               >
                 <span>Quantity &amp; Shipping Estimates</span>
                 <ChevronDown
                   className={`w-4 h-4 transition-transform duration-300 ${
-                    openEstimate === 'shipping' ? 'rotate-180 text-[#0A0A0A]' : ''
+                    openEstimate === 'shipping' ? 'rotate-180 text-[#C86B28]' : ''
                   }`}
                   strokeWidth={1.5}
                 />
@@ -804,7 +804,7 @@ export function PrintBookConfigurator({
                     transition={{ duration: 0.3, ease: SMOOTH_EASE }}
                     className="overflow-hidden"
                   >
-                    <p className="pb-4 text-sm text-[#737373] leading-relaxed">
+                    <p className="pb-4 text-sm text-[#7A634C] leading-relaxed">
                       Orders pack in moisture-protected double-walled export cartons with tracked door-to-door worldwide courier delivery included in your quote.
                     </p>
                   </motion.div>
@@ -819,9 +819,9 @@ export function PrintBookConfigurator({
           ref={mainPreviewRef}
           className="lg:col-span-5 lg:sticky lg:top-[max(5.5rem,calc(50vh-17rem))]"
         >
-          <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-none overflow-hidden">
+          <div className="bg-[#FBF3E4] border border-[#E8D5B7] rounded-none overflow-hidden">
             {/* Interactive 3D Book Preview Viewport */}
-            <div className="relative aspect-[16/11] w-full rounded-none overflow-hidden bg-[#ECECEC] border-b border-[#E5E5E5]">
+            <div className="relative aspect-[16/11] w-full rounded-none overflow-hidden bg-[#F5D292]/30 border-b border-[#E8D5B7]">
               <BookPreview3D
                 productType={productType}
                 sizeId={selectedSize?.id || bookSizeId || 'us-trade'}
@@ -850,114 +850,114 @@ export function PrintBookConfigurator({
               {/* Specs Grid */}
             <div className="grid grid-cols-2 gap-x-4 gap-y-4 text-xs">
               <div>
-                <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#737373]">
+                <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#7A634C]">
                   Book Size
                 </div>
-                <div className="mt-0.5 font-semibold text-[#0A0A0A]">
+                <div className="mt-0.5 font-semibold text-[#5B4632]">
                   {selectedSize?.label ?? '—'}
                 </div>
               </div>
 
               <div>
-                <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#737373]">
+                <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#7A634C]">
                   {hasSeparateCoverCount ? 'Interior Page Count' : 'Page Count'}
                 </div>
-                <div className="mt-0.5 font-semibold text-[#0A0A0A] tabular-nums">
+                <div className="mt-0.5 font-semibold text-[#5B4632] tabular-nums">
                   {hasValidPages ? `${parsedPages} pages` : '—'}
                 </div>
               </div>
 
               <div>
-                <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#737373]">
+                <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#7A634C]">
                   Binding Type
                 </div>
-                <div className="mt-0.5 font-semibold text-[#0A0A0A]">
+                <div className="mt-0.5 font-semibold text-[#5B4632]">
                   {selectedBinding?.label ?? '—'}
                 </div>
               </div>
 
               {hasSeparateCoverCount ? (
                 <div>
-                  <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#737373]">
+                  <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#7A634C]">
                     Cover Page Count
                   </div>
-                  <div className="mt-0.5 font-semibold text-[#0A0A0A]">1 or 2</div>
+                  <div className="mt-0.5 font-semibold text-[#5B4632]">1 or 2</div>
                 </div>
               ) : (
                 <div>
-                  <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#737373]">
+                  <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#7A634C]">
                     Interior Color
                   </div>
-                  <div className="mt-0.5 font-semibold text-[#0A0A0A]">
+                  <div className="mt-0.5 font-semibold text-[#5B4632]">
                     {selectedInterior?.label ?? '—'}
                   </div>
                 </div>
               )}
 
               <div>
-                <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#737373]">
+                <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#7A634C]">
                   Paper Type
                 </div>
-                <div className="mt-0.5 font-semibold text-[#0A0A0A]">
+                <div className="mt-0.5 font-semibold text-[#5B4632]">
                   {selectedPaper?.label ?? '—'}
                 </div>
               </div>
 
               {hasSeparateCoverCount ? (
                 <div>
-                  <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#737373]">
+                  <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#7A634C]">
                     Interior Color
                   </div>
-                  <div className="mt-0.5 font-semibold text-[#0A0A0A]">
+                  <div className="mt-0.5 font-semibold text-[#5B4632]">
                     {selectedInterior?.label ?? '—'}
                   </div>
                 </div>
               ) : null}
 
               <div>
-                <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#737373]">
+                <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#7A634C]">
                   Cover Finish
                 </div>
-                <div className="mt-0.5 font-semibold text-[#0A0A0A]">
+                <div className="mt-0.5 font-semibold text-[#5B4632]">
                   {selectedFinish?.label ?? '—'}
                 </div>
               </div>
             </div>
 
             {/* Reset & Specs Actions */}
-            <div className="mt-5 pt-5 border-t border-[#E5E5E5] flex items-center justify-between gap-3">
+            <div className="mt-5 pt-5 border-t border-[#E8D5B7] flex items-center justify-between gap-3">
               <button
                 type="button"
                 onClick={resetAll}
-                className="inline-flex items-center justify-center gap-1.5 h-9 px-4 text-xs font-medium text-[#0A0A0A] bg-white hover:bg-[#F5F5F5] border border-[#E5E5E5] rounded-full transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 h-9 px-4 text-xs font-medium text-[#5B4632] bg-[#FFFDF9] hover:bg-[#F5D292]/35 border border-[#E8D5B7] rounded-full transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
                 <span>Reset Options</span>
               </button>
-              <span className="text-xs font-medium text-[#737373]">
+              <span className="text-xs font-medium text-[#7A634C]">
                 Free File Check
               </span>
             </div>
 
             {/* Coming Soon Price + Primary CTA */}
-            <div className="mt-5 pt-5 border-t border-[#E5E5E5]">
+            <div className="mt-5 pt-5 border-t border-[#E8D5B7]">
               <div className="flex items-baseline justify-between gap-3 mb-4">
-                <span className="text-xl font-semibold tracking-[-0.03em] text-[#0A0A0A]">
+                <span className="text-xl font-semibold tracking-[-0.03em] text-[#5B4632]">
                   Coming Soon
                 </span>
-                <span className="text-xs text-[#737373]">per {productTitle}</span>
+                <span className="text-xs text-[#7A634C]">per {productTitle}</span>
               </div>
 
               <button
                 type="button"
                 onClick={onContactClick}
-                className="w-full inline-flex items-center justify-center gap-2 h-11 px-6 text-sm font-medium text-white bg-[#0A0A0A] hover:bg-[#0A0A0A]/85 rounded-full transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 h-11 px-6 text-sm font-medium text-white bg-[#C86B28] hover:bg-[#5B4632] rounded-full transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C86B28]"
               >
                 <span>Request {productTitle} Quote</span>
                 <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
               </button>
 
-              <p className="mt-3 text-[11px] leading-relaxed text-[#737373] text-center">
+              <p className="mt-3 text-[11px] leading-relaxed text-[#7A634C] text-center">
                 Bulk orders only — further discounts are available. Contact us for custom bulk rates.
               </p>
             </div>
@@ -981,9 +981,9 @@ export function PrintBookConfigurator({
                   mainPreviewRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
                 }
                 aria-label="Scroll to full book preview"
-                className="lg:hidden fixed bottom-4 right-4 z-30 w-[136px] p-0 bg-white border border-[#0A0A0A]/25 rounded-none shadow-[0_12px_30px_rgba(10,10,10,0.18)] overflow-hidden text-left cursor-pointer"
+                className="lg:hidden fixed bottom-4 right-4 z-30 w-[136px] p-0 bg-[#FFFDF9] border border-[#C86B28]/45 rounded-none shadow-[0_12px_30px_rgba(91,70,50,0.2)] overflow-hidden text-left cursor-pointer"
               >
-                <div className="h-[92px] w-full bg-[#ECECEC]">
+                <div className="h-[92px] w-full bg-[#F5D292]/30">
                   <BookPreview3D
                     compact
                     productType={productType}
@@ -1007,9 +1007,9 @@ export function PrintBookConfigurator({
                     isOpen={isBookOpen}
                   />
                 </div>
-                <div className="px-2.5 py-1.5 border-t border-[#E5E5E5] bg-white text-center truncate">
-                  <span className="text-[11px] font-medium text-[#737373]">Price: </span>
-                  <span className="text-[11px] font-semibold tracking-[-0.01em] text-[#0A0A0A]">
+                <div className="px-2.5 py-1.5 border-t border-[#E8D5B7] bg-[#FFFDF9] text-center truncate">
+                  <span className="text-[11px] font-medium text-[#7A634C]">Price: </span>
+                  <span className="text-[11px] font-semibold tracking-[-0.01em] text-[#5B4632]">
                     Soon
                   </span>
                 </div>

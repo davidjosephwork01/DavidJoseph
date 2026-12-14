@@ -25,7 +25,6 @@ export type ServiceCategory =
 
 export const SERVICE_CATEGORIES: ServiceCategory[] = [
   'Books & Publications',
-  'Education & Worksheets',
   'Notebooks, Diaries, Pens & Calendars',
   'Cards, Panaflex & Print Identity',
 ];
@@ -129,11 +128,6 @@ export const CATEGORY_SHOWCASE: CategoryCardInfo[] = [
     imageAlt: 'Smyth-sewn cloth hardcovers and printed book editions',
   },
   {
-    category: 'Education & Worksheets',
-    image: IMAGES.educationalBooks,
-    imageAlt: 'Printed educational textbooks, study workbooks, and school worksheets',
-  },
-  {
     category: 'Notebooks, Diaries, Pens & Calendars',
     image: IMAGES.customDiary,
     imageAlt: 'Custom hardcover diaries, pens, Wire-O notebooks, and printed calendars',
@@ -222,38 +216,8 @@ export const PRINT_SERVICES: PrintService[] = [
     imageAlt: 'Hardcover 2025 school yearbook edition',
   },
   {
-    id: 'educational-books',
-    number: '06',
-    category: 'Education & Worksheets',
-    title: 'Educational Books',
-    shortDescription: 'Durable textbooks & study workbooks.',
-    subtitle: 'Textbooks, study workbooks, and training manuals built for daily classroom and desk use.',
-    iconKey: 'educational',
-    bindingType: 'Paperback (Perfect Bound)',
-    sizes: '6" x 9", 7" x 10", 8.5" x 11" standard workbook & textbook trim',
-    papers: '55lb–70lb high-opacity uncoated stock easy to write on with pen or pencil',
-    binding: 'Heavy-duty PUR perfect bound, Smyth-sewn textbook, or spiral workbook',
-    image: IMAGES.educationalBooks,
-    imageAlt: 'Stack of printed educational textbooks and study workbooks with crisp spines',
-  },
-  {
-    id: 'school-worksheets',
-    number: '07',
-    category: 'Education & Worksheets',
-    title: 'School Worksheets',
-    shortDescription: 'Crisp write-friendly classroom sheets.',
-    subtitle: 'Crisp classroom practice sheets, exam packets, and activity sets printed on write-friendly uncoated paper.',
-    iconKey: 'worksheets',
-    bindingType: 'Paperback (Perfect Bound)',
-    sizes: '8.5" x 11", A4, or custom classroom packet sizes',
-    papers: '70lb–80lb bright white uncoated offset paper',
-    binding: 'Loose-leaf bulk stacks, padded sets, or stapled packets',
-    image: IMAGES.schoolWorksheets,
-    imageAlt: 'Neatly stacked educational school practice worksheets on bright white paper',
-  },
-  {
     id: 'notebooks',
-    number: '08',
+    number: '06',
     category: 'Notebooks, Diaries, Pens & Calendars',
     title: 'Notebooks',
     shortDescription: 'Lay-flat Wire-O, spiral & stitched.',
@@ -268,7 +232,7 @@ export const PRINT_SERVICES: PrintService[] = [
   },
   {
     id: 'custom-diary',
-    number: '09',
+    number: '07',
     category: 'Notebooks, Diaries, Pens & Calendars',
     title: 'Custom Diary & Pen Sets',
     shortDescription: 'Hardcover planners paired with custom pens.',
@@ -283,7 +247,7 @@ export const PRINT_SERVICES: PrintService[] = [
   },
   {
     id: 'custom-pen',
-    number: '10',
+    number: '08',
     category: 'Notebooks, Diaries, Pens & Calendars',
     title: 'Custom Pen',
     shortDescription: 'Engraved metal & matte branded pens.',
@@ -298,7 +262,7 @@ export const PRINT_SERVICES: PrintService[] = [
   },
   {
     id: 'custom-calendars',
-    number: '11',
+    number: '09',
     category: 'Notebooks, Diaries, Pens & Calendars',
     title: 'Custom Calendars',
     shortDescription: 'Desk tent & wall Wire-O calendars.',
@@ -313,7 +277,7 @@ export const PRINT_SERVICES: PrintService[] = [
   },
   {
     id: 'custom-id-cards',
-    number: '12',
+    number: '10',
     category: 'Cards, Panaflex & Print Identity',
     title: 'Custom ID Cards & Ribbons',
     shortDescription: 'Laminated badges & printed lanyard ribbons.',
@@ -328,7 +292,7 @@ export const PRINT_SERVICES: PrintService[] = [
   },
   {
     id: 'custom-visiting-cards',
-    number: '13',
+    number: '11',
     category: 'Cards, Panaflex & Print Identity',
     title: 'Custom Visiting Cards',
     shortDescription: 'Heavy matte & textured cotton cards.',
@@ -343,7 +307,7 @@ export const PRINT_SERVICES: PrintService[] = [
   },
   {
     id: 'panaflex',
-    number: '14',
+    number: '12',
     category: 'Cards, Panaflex & Print Identity',
     title: 'Panaflex',
     shortDescription: 'Weatherproof large-format vinyl signage.',

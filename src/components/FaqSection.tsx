@@ -14,24 +14,24 @@ export function FaqSection() {
   };
 
   return (
-    <section id="faq" className="bg-white py-16 sm:py-24">
+    <section id="faq" className="bg-[#FFFDF9] py-16 sm:py-24">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <FadeIn>
           <div className="mb-10 sm:mb-12">
-            <h2 className="text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-[-0.04em] leading-none text-[#0A0A0A]">
+            <h2 className="text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-[-0.04em] leading-none text-[#5B4632]">
               FAQ
             </h2>
           </div>
         </FadeIn>
 
-        <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-[16px] divide-y divide-[#E5E5E5] overflow-hidden">
+        <div className="bg-[#FBF3E4] border border-[#E8D5B7] rounded-[16px] divide-y divide-[#E8D5B7] overflow-hidden">
           {FAQ_ITEMS.map((item, index) => {
             const isOpen = openId === item.id;
             return (
               <FadeIn key={item.id} delay={index * 0.04}>
                 <div
                   className={`transition-colors duration-300 ${
-                    isOpen ? 'bg-white' : 'bg-[#FAFAFA] hover:bg-white/70'
+                    isOpen ? 'bg-[#FFFDF9]' : 'bg-[#FBF3E4] hover:bg-[#FFFDF9]/75'
                   }`}
                 >
                   <h3>
@@ -41,9 +41,9 @@ export function FaqSection() {
                       aria-expanded={isOpen}
                       aria-controls={`panel-${item.id}`}
                       onClick={() => toggleItem(item.id)}
-                      className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#0A0A0A]"
+                      className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#C86B28]"
                     >
-                      <span className="text-base sm:text-lg font-semibold tracking-[-0.02em] text-[#0A0A0A]">
+                      <span className="text-base sm:text-lg font-semibold tracking-[-0.02em] text-[#5B4632]">
                         {item.question}
                       </span>
                       <motion.span
@@ -54,7 +54,7 @@ export function FaqSection() {
                       >
                         <ChevronDown
                           className={`w-5 h-5 transition-colors duration-200 ${
-                            isOpen ? 'text-[#0A0A0A]' : 'text-[#737373]'
+                            isOpen ? 'text-[#C86B28]' : 'text-[#7A634C]'
                           }`}
                           strokeWidth={1.5}
                         />
@@ -78,7 +78,7 @@ export function FaqSection() {
                           animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                           exit={{ opacity: 0, y: -4, filter: 'blur(4px)' }}
                           transition={{ duration: 0.38, ease: SMOOTH_EASE }}
-                          className="px-6 pb-6 pt-1 text-sm sm:text-base text-[#737373] leading-relaxed max-w-3xl"
+                          className="px-6 pb-6 pt-1 text-sm sm:text-base text-[#7A634C] leading-relaxed max-w-3xl"
                         >
                           {item.answer}
                         </motion.div>

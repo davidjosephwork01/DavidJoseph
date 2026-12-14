@@ -418,14 +418,14 @@ export function CalendarPreview3D({
 
       {!compact && (
         <div className="pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-between gap-2">
-          <span className="px-2.5 py-1 bg-white/95 border border-[#E5E5E5] text-[11px] font-medium text-[#525252] tracking-[-0.01em]">
+          <span className="px-2.5 py-1 bg-[#FFFDF9]/95 border border-[#E8D5B7] text-[11px] font-medium text-[#7A634C] tracking-[-0.01em]">
             Drag to rotate · Scroll to zoom
           </span>
 
           <button
             type="button"
             onClick={handleFlipMonth}
-            className="pointer-events-auto inline-flex items-center gap-1.5 h-8 px-3.5 bg-[#0A0A0A] hover:bg-[#262626] text-white text-xs font-medium rounded-full shadow-sm transition-colors cursor-pointer"
+            className="pointer-events-auto inline-flex items-center gap-1.5 h-8 px-3.5 bg-[#C86B28] hover:bg-[#5B4632] text-white text-xs font-medium rounded-full shadow-sm transition-colors cursor-pointer"
           >
             <CalendarIcon className="w-3.5 h-3.5" strokeWidth={1.6} aria-hidden="true" />
             <span>Flip Month</span>

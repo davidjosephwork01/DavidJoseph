@@ -42,7 +42,7 @@ function WorkCard({ work, index, total, onContactClick }: WorkCardProps) {
   return (
     <article
       ref={cardRef}
-      className={`border-[#D4D4D4] border-dashed ${
+      className={`border-[#DEC7A3] border-dashed ${
         isLeftColumn ? 'md:border-r' : ''
       } ${!isLastRow ? 'border-b' : ''}`}
     >
@@ -51,7 +51,7 @@ function WorkCard({ work, index, total, onContactClick }: WorkCardProps) {
           style={{
             rotateX: frameRotateX,
           }}
-          className="group relative aspect-[16/10] w-full overflow-hidden rounded-none bg-[#F5F5F5] border-b border-[#E5E5E5] will-change-transform"
+          className="group relative aspect-[16/10] w-full overflow-hidden rounded-none bg-[#FBF3E4] border-b border-[#E8D5B7] will-change-transform"
         >
           <motion.div
             style={{
@@ -82,19 +82,19 @@ function WorkCard({ work, index, total, onContactClick }: WorkCardProps) {
         className="px-5 py-6 sm:px-8 sm:py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-start"
       >
         <div className="sm:col-span-5">
-          <h2 className="text-lg sm:text-[21px] font-medium tracking-[-0.025em] leading-[1.25] text-[#0A0A0A] [text-wrap:balance]">
+          <h2 className="text-lg sm:text-[21px] font-medium tracking-[-0.025em] leading-[1.25] text-[#5B4632] [text-wrap:balance]">
             {work.title}
           </h2>
         </div>
 
         <div className="sm:col-span-7">
-          <p className="text-sm sm:text-[15px] text-[#525252] leading-relaxed">
+          <p className="text-sm sm:text-[15px] text-[#7A634C] leading-relaxed">
             {work.description}
           </p>
           <button
             type="button"
             onClick={onContactClick}
-            className="mt-4 inline-block text-xs font-medium text-[#0A0A0A] hover:text-[#737373] transition-colors underline underline-offset-4 decoration-[#D4D4D4] hover:decoration-[#0A0A0A] cursor-pointer"
+            className="mt-4 inline-block text-xs font-medium text-[#C86B28] hover:text-[#5B4632] transition-colors underline underline-offset-4 decoration-[#F5D292] hover:decoration-[#5B4632] cursor-pointer"
           >
             Request quote for similar print
           </button>
@@ -106,15 +106,15 @@ function WorkCard({ work, index, total, onContactClick }: WorkCardProps) {
 
 export function WorksSection({ onContactClick }: WorksSectionProps) {
   return (
-    <section id="works" className="bg-white">
+    <section id="works" className="bg-[#FFFDF9]">
       {/* Centered Page Hero Title */}
-      <div className="bg-white pt-10 pb-8 sm:pt-16 sm:pb-12 border-b border-dashed border-[#D4D4D4]">
+      <div className="bg-[#FFFDF9] pt-10 pb-8 sm:pt-16 sm:pb-12 border-b border-dashed border-[#DEC7A3]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 text-center">
           <motion.h1
             initial={{ opacity: 0, y: 22, filter: 'blur(16px)' }}
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             transition={{ duration: 0.88, ease: SMOOTH_EASE }}
-            className="text-[52px] sm:text-[84px] lg:text-[112px] font-medium uppercase leading-[0.94] tracking-[-0.04em] text-[#0A0A0A] will-change-[transform,opacity,filter]"
+            className="text-[52px] sm:text-[84px] lg:text-[112px] font-medium uppercase leading-[0.94] tracking-[-0.04em] text-[#5B4632] will-change-[transform,opacity,filter]"
           >
             Our Works
           </motion.h1>

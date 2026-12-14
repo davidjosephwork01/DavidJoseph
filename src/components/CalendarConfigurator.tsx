@@ -76,17 +76,17 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
   };
 
   return (
-    <div ref={sectionRootRef} className="mt-10 sm:mt-14 pt-10 sm:pt-12 border-t border-[#E5E5E5]">
+    <div ref={sectionRootRef} className="mt-10 sm:mt-14 pt-10 sm:pt-12 border-t border-[#E8D5B7]">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         {/* Left Column: Calendar Options */}
         <div className="lg:col-span-7 space-y-10">
-          <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-[#0A0A0A]">
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-[#5B4632]">
             Calendar
           </h2>
 
           {/* 1. Calendar Size & Page Count */}
           <div ref={optionsStartRef} className="space-y-4">
-            <h3 className="text-base sm:text-lg font-semibold tracking-[-0.02em] text-[#0A0A0A]">
+            <h3 className="text-base sm:text-lg font-semibold tracking-[-0.02em] text-[#5B4632]">
               Calendar Size &amp; Page Count
             </h3>
 
@@ -94,7 +94,7 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
               <div className="sm:col-span-4">
                 <label
                   htmlFor="calendar-months-input"
-                  className="block text-xs font-medium text-[#525252] mb-1.5"
+                  className="block text-xs font-medium text-[#7A634C] mb-1.5"
                 >
                   Months
                 </label>
@@ -108,14 +108,14 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
                   placeholder="12"
                   value={months}
                   onChange={(e) => setMonths(e.target.value)}
-                  className="w-full h-12 px-4 bg-white border border-[#D4D4D4] focus:border-[#0A0A0A] rounded-none text-[15px] sm:text-base text-[#0A0A0A] tabular-nums focus:outline-none"
+                  className="w-full h-12 px-4 bg-[#FFFDF9] border border-[#DEC7A3] focus:border-[#C86B28] rounded-none text-[15px] sm:text-base text-[#5B4632] placeholder:text-[#7A634C] tabular-nums focus:outline-none"
                 />
               </div>
 
               <div className="sm:col-span-4">
                 <label
                   htmlFor="calendar-total-pages"
-                  className="block text-xs font-medium text-[#525252] mb-1.5"
+                  className="block text-xs font-medium text-[#7A634C] mb-1.5"
                 >
                   Total Page Count
                 </label>
@@ -126,7 +126,7 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
                   tabIndex={-1}
                   value={computedTotalPages !== null ? String(computedTotalPages) : ''}
                   placeholder="—"
-                  className="w-full h-12 px-4 bg-[#EDEDED] border border-[#E5E5E5] rounded-none text-[15px] sm:text-base text-[#525252] tabular-nums cursor-default focus:outline-none"
+                  className="w-full h-12 px-4 bg-[#F5E7CF] border border-[#E8D5B7] rounded-none text-[15px] sm:text-base text-[#7A634C] tabular-nums cursor-default focus:outline-none"
                 />
               </div>
             </div>
@@ -134,7 +134,7 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
             <div ref={sizeDropdownRef}>
               <span
                 id="calendar-size-label"
-                className="block text-xs font-medium text-[#525252] mb-1.5"
+                className="block text-xs font-medium text-[#7A634C] mb-1.5"
               >
                 Calendar Size
               </span>
@@ -146,21 +146,21 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
                   aria-haspopup="listbox"
                   aria-expanded={sizeMenuOpen}
                   onClick={() => setSizeMenuOpen((prev) => !prev)}
-                  className={`w-full h-12 pl-4 pr-11 bg-white border rounded-none text-[15px] sm:text-base text-left flex items-center justify-between gap-2 transition-colors cursor-pointer focus:outline-none ${
+                  className={`w-full h-12 pl-4 pr-11 bg-[#FFFDF9] border rounded-none text-[15px] sm:text-base text-left flex items-center justify-between gap-2 transition-colors cursor-pointer focus:outline-none ${
                     sizeMenuOpen
-                      ? 'border-[#0A0A0A]'
-                      : 'border-[#D4D4D4] hover:border-[#0A0A0A]'
+                      ? 'border-[#C86B28]'
+                      : 'border-[#DEC7A3] hover:border-[#C86B28]'
                   }`}
                 >
                   <span className="truncate">
-                    <span className="font-medium text-[#0A0A0A]">{selectedSize.label}</span>{' '}
-                    <span className="text-[#737373] text-sm">
+                    <span className="font-medium text-[#5B4632]">{selectedSize.label}</span>{' '}
+                    <span className="text-[#7A634C] text-sm">
                       ({selectedSize.dimensions})
                     </span>
                   </span>
                   <ChevronDown
-                    className={`w-4 h-4 text-[#0A0A0A] shrink-0 absolute right-3.5 top-1/2 -translate-y-1/2 transition-transform duration-200 ${
-                      sizeMenuOpen ? 'rotate-180' : ''
+                    className={`w-4 h-4 shrink-0 absolute right-3.5 top-1/2 -translate-y-1/2 transition-transform duration-200 ${
+                      sizeMenuOpen ? 'text-[#C86B28] rotate-180' : 'text-[#5B4632]'
                     }`}
                     strokeWidth={1.5}
                     aria-hidden="true"
@@ -176,7 +176,7 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -4 }}
                       transition={{ duration: 0.16, ease: SMOOTH_EASE }}
-                      className="absolute left-0 right-0 top-[calc(100%+4px)] z-40 bg-white border border-[#0A0A0A]/20 rounded-none shadow-[0_12px_30px_rgba(10,10,10,0.08)] max-h-[55vh] overflow-y-auto divide-y divide-[#F0F0F0]"
+                      className="absolute left-0 right-0 top-[calc(100%+4px)] z-40 bg-[#FFFDF9] border border-[#DEC7A3] rounded-none shadow-[0_12px_30px_rgba(91,70,50,0.12)] max-h-[55vh] overflow-y-auto divide-y divide-[#F0E2CA]"
                     >
                       {CALENDAR_SIZES.map((size) => {
                         const isSelected = size.id === sizeId;
@@ -192,25 +192,25 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
                             }}
                             className={`w-full px-4 py-3 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
                               isSelected
-                                ? 'bg-[#F5F5F5] text-[#0A0A0A]'
-                                : 'bg-white hover:bg-[#FAFAFA] text-[#0A0A0A]'
+                                ? 'bg-[#FBF3E4] text-[#5B4632]'
+                                : 'bg-[#FFFDF9] hover:bg-[#FBF3E4]/65 text-[#5B4632]'
                             }`}
                           >
                             <div className="min-w-0 flex flex-col sm:flex-row sm:items-baseline sm:gap-2.5">
                               <span
                                 className={`text-[15px] sm:text-base tracking-[-0.01em] ${
-                                  isSelected ? 'font-semibold text-[#0A0A0A]' : 'font-medium text-[#0A0A0A]'
+                                  isSelected ? 'font-semibold text-[#C86B28]' : 'font-medium text-[#5B4632]'
                                 }`}
                               >
                                 {size.label}
                               </span>
-                              <span className="text-[13px] sm:text-sm text-[#737373] tabular-nums">
+                              <span className="text-[13px] sm:text-sm text-[#7A634C] tabular-nums">
                                 {size.dimensions}
                               </span>
                             </div>
                             {isSelected && (
                               <Check
-                                className="w-4 h-4 text-[#0A0A0A] shrink-0"
+                                className="w-4 h-4 text-[#C86B28] shrink-0"
                                 strokeWidth={2}
                                 aria-hidden="true"
                               />
@@ -229,28 +229,28 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
             {/* Binding Type */}
             <div>
-              <h3 className="text-base font-semibold tracking-[-0.02em] text-[#0A0A0A] mb-3">
+              <h3 className="text-base font-semibold tracking-[-0.02em] text-[#5B4632] mb-3">
                 Binding Type
               </h3>
-              <div className="p-0 rounded-none overflow-hidden bg-white border border-[#E5E5E5] border-b-[#0A0A0A] shadow-[inset_0_-1.5px_0_0_#0A0A0A]">
-                <div className="aspect-[16/10] w-full rounded-none overflow-hidden bg-[#F5F5F5]">
+              <div className="p-0 rounded-none overflow-hidden bg-[#FFFDF9] border border-[#E8D5B7] border-b-[#C86B28] shadow-[inset_0_-2px_0_0_#C86B28]">
+                <div className="aspect-[16/10] w-full rounded-none overflow-hidden bg-[#FBF3E4]">
                   <svg viewBox="0 0 120 72" className="w-full h-full" aria-hidden="true">
-                    <rect width="120" height="72" fill="#F5F5F5" />
-                    <polygon points="22,22 96,12 104,48 30,58" fill="#171717" stroke="#0A0A0A" strokeWidth="1.2" />
-                    <polygon points="30,58 104,48 102,56 28,66" fill="#FFFFFF" stroke="#0A0A0A" strokeWidth="1.2" />
+                    <rect width="120" height="72" fill="#FBF3E4" />
+                    <polygon points="22,22 96,12 104,48 30,58" fill="#5B4632" stroke="#5B4632" strokeWidth="1.2" />
+                    <polygon points="30,58 104,48 102,56 28,66" fill="#FFFDF9" stroke="#5B4632" strokeWidth="1.2" />
                     {[0, 1, 2, 3, 4, 5].map((i) => (
                       <path
                         key={i}
                         d={`M ${24 + i * 11} 18 C ${20 + i * 11} 10, ${28 + i * 11} 10, ${27 + i * 11} 23`}
                         fill="none"
-                        stroke="#0A0A0A"
-                        strokeWidth="1.5"
+                        stroke="#C86B28"
+                        strokeWidth="1.6"
                         strokeLinecap="round"
                       />
                     ))}
                   </svg>
                 </div>
-                <span className="px-3 py-2.5 block text-xs sm:text-sm font-semibold text-[#0A0A0A]">
+                <span className="px-3 py-2.5 block text-xs sm:text-sm font-semibold text-[#C86B28]">
                   Wire-O
                 </span>
               </div>
@@ -258,11 +258,11 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
 
             {/* Interior Color */}
             <div>
-              <h3 className="text-base font-semibold tracking-[-0.02em] text-[#0A0A0A] mb-3">
+              <h3 className="text-base font-semibold tracking-[-0.02em] text-[#5B4632] mb-3">
                 Interior Color
               </h3>
-              <div className="p-0 rounded-none overflow-hidden bg-white border border-[#E5E5E5] border-b-[#0A0A0A] shadow-[inset_0_-1.5px_0_0_#0A0A0A]">
-                <div className="aspect-[16/10] w-full rounded-none overflow-hidden bg-[#F5F5F5]">
+              <div className="p-0 rounded-none overflow-hidden bg-[#FFFDF9] border border-[#E8D5B7] border-b-[#C86B28] shadow-[inset_0_-2px_0_0_#C86B28]">
+                <div className="aspect-[16/10] w-full rounded-none overflow-hidden bg-[#FBF3E4]">
                   <SafeImage
                     src="/assets/aistudio/Vibrant_Waterfront_Village_Reflection_83ab853f.webp"
                     alt="Premium color photographic interior page"
@@ -270,7 +270,7 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <span className="px-3 py-2.5 block text-xs sm:text-sm font-semibold text-[#0A0A0A]">
+                <span className="px-3 py-2.5 block text-xs sm:text-sm font-semibold text-[#C86B28]">
                   Premium Color
                 </span>
               </div>
@@ -278,11 +278,11 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
 
             {/* Paper Type */}
             <div>
-              <h3 className="text-base font-semibold tracking-[-0.02em] text-[#0A0A0A] mb-3">
+              <h3 className="text-base font-semibold tracking-[-0.02em] text-[#5B4632] mb-3">
                 Paper Type
               </h3>
-              <div className="p-0 rounded-none overflow-hidden bg-white border border-[#E5E5E5] border-b-[#0A0A0A] shadow-[inset_0_-1.5px_0_0_#0A0A0A]">
-                <div className="aspect-[16/10] w-full rounded-none overflow-hidden bg-[#F0F0F0]">
+              <div className="p-0 rounded-none overflow-hidden bg-[#FFFDF9] border border-[#E8D5B7] border-b-[#C86B28] shadow-[inset_0_-2px_0_0_#C86B28]">
+                <div className="aspect-[16/10] w-full rounded-none overflow-hidden bg-[#FBF3E4]">
                   <SafeImage
                     src="/assets/aistudio/Curved_Edge_White_Paper_Stack_0541cced.webp"
                     alt="100# white coated paper stack close-up"
@@ -290,7 +290,7 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <span className="px-3 py-2.5 block text-xs sm:text-sm font-semibold text-[#0A0A0A]">
+                <span className="px-3 py-2.5 block text-xs sm:text-sm font-semibold text-[#C86B28]">
                   100# White — Coated
                 </span>
               </div>
@@ -298,7 +298,7 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
           </div>
 
           {/* Collapsible Estimate Rows */}
-          <div className="border-t border-[#E5E5E5] divide-y divide-[#E5E5E5]">
+          <div className="border-t border-[#E8D5B7] divide-y divide-[#E8D5B7]">
             <div>
               <button
                 type="button"
@@ -306,12 +306,12 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
                   setOpenEstimate((prev) => (prev === 'bulk' ? null : 'bulk'))
                 }
                 aria-expanded={openEstimate === 'bulk'}
-                className="w-full py-4 flex items-center justify-between text-left text-base font-medium text-[#525252] hover:text-[#0A0A0A] transition-colors cursor-pointer"
+                className="w-full py-4 flex items-center justify-between text-left text-base font-medium text-[#7A634C] hover:text-[#5B4632] transition-colors cursor-pointer"
               >
                 <span>Bulk Order &amp; Production Estimates</span>
                 <ChevronDown
                   className={`w-4 h-4 transition-transform duration-300 ${
-                    openEstimate === 'bulk' ? 'rotate-180 text-[#0A0A0A]' : ''
+                    openEstimate === 'bulk' ? 'rotate-180 text-[#C86B28]' : ''
                   }`}
                   strokeWidth={1.5}
                 />
@@ -325,7 +325,7 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
                     transition={{ duration: 0.3, ease: SMOOTH_EASE }}
                     className="overflow-hidden"
                   >
-                    <p className="pb-4 text-sm text-[#737373] leading-relaxed">
+                    <p className="pb-4 text-sm text-[#7A634C] leading-relaxed">
                       Instant unit pricing tiers are coming soon. Share your calendar run quantity and selected layout via our Contact form for an exact bulk quote.
                     </p>
                   </motion.div>
@@ -340,12 +340,12 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
                   setOpenEstimate((prev) => (prev === 'shipping' ? null : 'shipping'))
                 }
                 aria-expanded={openEstimate === 'shipping'}
-                className="w-full py-4 flex items-center justify-between text-left text-base font-medium text-[#525252] hover:text-[#0A0A0A] transition-colors cursor-pointer"
+                className="w-full py-4 flex items-center justify-between text-left text-base font-medium text-[#7A634C] hover:text-[#5B4632] transition-colors cursor-pointer"
               >
                 <span>Quantity &amp; Shipping Estimates</span>
                 <ChevronDown
                   className={`w-4 h-4 transition-transform duration-300 ${
-                    openEstimate === 'shipping' ? 'rotate-180 text-[#0A0A0A]' : ''
+                    openEstimate === 'shipping' ? 'rotate-180 text-[#C86B28]' : ''
                   }`}
                   strokeWidth={1.5}
                 />
@@ -359,7 +359,7 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
                     transition={{ duration: 0.3, ease: SMOOTH_EASE }}
                     className="overflow-hidden"
                   >
-                    <p className="pb-4 text-sm text-[#737373] leading-relaxed">
+                    <p className="pb-4 text-sm text-[#7A634C] leading-relaxed">
                       Every calendar order is flat-packed with corner protection in moisture-sealed export cartons for tracked worldwide courier delivery.
                     </p>
                   </motion.div>
@@ -374,9 +374,9 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
           ref={mainPreviewRef}
           className="lg:col-span-5 lg:sticky lg:top-[max(5.5rem,calc(50vh-17rem))]"
         >
-          <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-none overflow-hidden">
+          <div className="bg-[#FBF3E4] border border-[#E8D5B7] rounded-none overflow-hidden">
             {/* Interactive 3D Calendar Preview Viewport */}
-            <div className="relative aspect-[16/11] w-full rounded-none overflow-hidden bg-[#ECECEC] border-b border-[#E5E5E5]">
+            <div className="relative aspect-[16/11] w-full rounded-none overflow-hidden bg-[#F5D292]/30 border-b border-[#E8D5B7]">
               <CalendarPreview3D
                 sizeId={sizeId}
                 months={hasValidMonths ? parsedMonths : 12}
@@ -387,84 +387,84 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
               {/* Specs Grid (2x3) */}
             <div className="grid grid-cols-2 gap-x-4 gap-y-4 text-xs">
               <div>
-                <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#737373]">
+                <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#7A634C]">
                   Months
                 </div>
-                <div className="mt-0.5 font-semibold text-[#0A0A0A] tabular-nums">
+                <div className="mt-0.5 font-semibold text-[#5B4632] tabular-nums">
                   {hasValidMonths ? `${parsedMonths} months` : '—'}
                 </div>
               </div>
 
               <div>
-                <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#737373]">
+                <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#7A634C]">
                   Total Page Count
                 </div>
-                <div className="mt-0.5 font-semibold text-[#0A0A0A] tabular-nums">
+                <div className="mt-0.5 font-semibold text-[#5B4632] tabular-nums">
                   {computedTotalPages !== null ? `${computedTotalPages} pages` : '—'}
                 </div>
               </div>
 
               <div>
-                <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#737373]">
+                <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#7A634C]">
                   Calendar Size
                 </div>
-                <div className="mt-0.5 font-semibold text-[#0A0A0A]">{selectedSize.label}</div>
+                <div className="mt-0.5 font-semibold text-[#5B4632]">{selectedSize.label}</div>
               </div>
 
               <div>
-                <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#737373]">
+                <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#7A634C]">
                   Interior Color
                 </div>
-                <div className="mt-0.5 font-semibold text-[#0A0A0A]">Premium Color</div>
+                <div className="mt-0.5 font-semibold text-[#5B4632]">Premium Color</div>
               </div>
 
               <div>
-                <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#737373]">
+                <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#7A634C]">
                   Binding Type
                 </div>
-                <div className="mt-0.5 font-semibold text-[#0A0A0A]">Calendar Wire-O</div>
+                <div className="mt-0.5 font-semibold text-[#5B4632]">Calendar Wire-O</div>
               </div>
 
               <div>
-                <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#737373]">
+                <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#7A634C]">
                   Paper Type
                 </div>
-                <div className="mt-0.5 font-semibold text-[#0A0A0A]">100# White — Coated</div>
+                <div className="mt-0.5 font-semibold text-[#5B4632]">100# White — Coated</div>
               </div>
             </div>
 
             {/* Reset & Free Check Row */}
-            <div className="mt-5 pt-5 border-t border-[#E5E5E5] flex items-center justify-between gap-3">
+            <div className="mt-5 pt-5 border-t border-[#E8D5B7] flex items-center justify-between gap-3">
               <button
                 type="button"
                 onClick={resetAll}
-                className="inline-flex items-center justify-center gap-1.5 h-9 px-4 text-xs font-medium text-[#0A0A0A] bg-white hover:bg-[#F5F5F5] border border-[#E5E5E5] rounded-full transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 h-9 px-4 text-xs font-medium text-[#5B4632] bg-[#FFFDF9] hover:bg-[#F5D292]/35 border border-[#E8D5B7] rounded-full transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
                 <span>Reset Options</span>
               </button>
-              <span className="text-xs font-medium text-[#737373]">Free File Check</span>
+              <span className="text-xs font-medium text-[#7A634C]">Free File Check</span>
             </div>
 
             {/* Coming Soon Price + Primary CTA */}
-            <div className="mt-5 pt-5 border-t border-[#E5E5E5]">
+            <div className="mt-5 pt-5 border-t border-[#E8D5B7]">
               <div className="flex items-baseline justify-between gap-3 mb-4">
-                <span className="text-xl font-semibold tracking-[-0.03em] text-[#0A0A0A]">
+                <span className="text-xl font-semibold tracking-[-0.03em] text-[#5B4632]">
                   Coming Soon
                 </span>
-                <span className="text-xs text-[#737373]">per Calendar</span>
+                <span className="text-xs text-[#7A634C]">per Calendar</span>
               </div>
 
               <button
                 type="button"
                 onClick={onContactClick}
-                className="w-full inline-flex items-center justify-center gap-2 h-11 px-6 text-sm font-medium text-white bg-[#0A0A0A] hover:bg-[#0A0A0A]/85 rounded-full transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 h-11 px-6 text-sm font-medium text-white bg-[#C86B28] hover:bg-[#5B4632] rounded-full transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C86B28]"
               >
                 <span>Request Calendar Quote</span>
                 <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
               </button>
 
-              <p className="mt-3 text-[11px] leading-relaxed text-[#737373] text-center">
+              <p className="mt-3 text-[11px] leading-relaxed text-[#7A634C] text-center">
                 Bulk orders only — further discounts are available. Contact us for custom bulk rates.
               </p>
             </div>
@@ -488,18 +488,18 @@ export function CalendarConfigurator({ onContactClick }: CalendarConfiguratorPro
                   mainPreviewRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
                 }
                 aria-label="Scroll to full calendar preview"
-                className="lg:hidden fixed bottom-4 right-4 z-30 w-[136px] p-0 bg-white border border-[#0A0A0A]/25 rounded-none shadow-[0_12px_30px_rgba(10,10,10,0.18)] overflow-hidden text-left cursor-pointer"
+                className="lg:hidden fixed bottom-4 right-4 z-30 w-[136px] p-0 bg-[#FFFDF9] border border-[#C86B28]/45 rounded-none shadow-[0_12px_30px_rgba(91,70,50,0.2)] overflow-hidden text-left cursor-pointer"
               >
-                <div className="h-[92px] w-full bg-[#ECECEC]">
+                <div className="h-[92px] w-full bg-[#F5D292]/30">
                   <CalendarPreview3D
                     compact
                     sizeId={sizeId}
                     months={hasValidMonths ? parsedMonths : 12}
                   />
                 </div>
-                <div className="px-2.5 py-1.5 border-t border-[#E5E5E5] bg-white text-center truncate">
-                  <span className="text-[11px] font-medium text-[#737373]">Price: </span>
-                  <span className="text-[11px] font-semibold tracking-[-0.01em] text-[#0A0A0A]">
+                <div className="px-2.5 py-1.5 border-t border-[#E8D5B7] bg-[#FFFDF9] text-center truncate">
+                  <span className="text-[11px] font-medium text-[#7A634C]">Price: </span>
+                  <span className="text-[11px] font-semibold tracking-[-0.01em] text-[#5B4632]">
                     Soon
                   </span>
                 </div>

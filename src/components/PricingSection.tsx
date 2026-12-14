@@ -102,7 +102,7 @@ export function PricingSection({ onContactClick, onServicesClick }: PricingSecti
   };
 
   return (
-    <section id="pricing" className="bg-white py-12 sm:py-20 border-b border-[#E5E5E5]">
+    <section id="pricing" className="bg-[#FFFDF9] py-12 sm:py-20 border-b border-[#E8D5B7]">
       <div className="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6">
         {/* Top Split Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start lg:items-center">
@@ -111,7 +111,7 @@ export function PricingSection({ onContactClick, onServicesClick }: PricingSecti
               initial={{ opacity: 0, y: 18, filter: 'blur(14px)' }}
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
               transition={{ duration: 0.85, ease: SMOOTH_EASE }}
-              className="text-4xl sm:text-5xl lg:text-[60px] font-semibold tracking-[-0.04em] leading-[1.02] text-[#0A0A0A] [text-wrap:balance] will-change-[transform,opacity,filter]"
+              className="text-4xl sm:text-5xl lg:text-[60px] font-semibold tracking-[-0.04em] leading-[1.02] text-[#5B4632] [text-wrap:balance] will-change-[transform,opacity,filter]"
             >
               Pricing Calculator
             </motion.h1>
@@ -119,7 +119,7 @@ export function PricingSection({ onContactClick, onServicesClick }: PricingSecti
               initial={{ opacity: 0, y: 14, filter: 'blur(10px)' }}
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
               transition={{ duration: 0.75, delay: 0.08, ease: SMOOTH_EASE }}
-              className="mt-3 sm:mt-4 text-sm sm:text-base text-[#525252] leading-relaxed max-w-xl will-change-[transform,opacity,filter]"
+              className="mt-3 sm:mt-4 text-sm sm:text-base text-[#7A634C] leading-relaxed max-w-xl will-change-[transform,opacity,filter]"
             >
               Select your print format below to inspect paper and binding options, explore product details, or request a tailored bulk printing quote.
             </motion.p>
@@ -128,22 +128,22 @@ export function PricingSection({ onContactClick, onServicesClick }: PricingSecti
           <FadeIn delay={0.12} className="lg:col-span-5">
             <div className="space-y-4 text-sm sm:text-base">
               <div>
-                <p className="text-[#525252]">Need details about product options?</p>
+                <p className="text-[#7A634C]">Need details about product options?</p>
                 <button
                   type="button"
                   onClick={onServicesClick}
-                  className="mt-1 inline-block font-medium text-[#0A0A0A] underline underline-offset-4 decoration-[#0A0A0A]/40 hover:decoration-[#0A0A0A] transition-colors cursor-pointer"
+                  className="mt-1 inline-block font-medium text-[#C86B28] underline underline-offset-4 decoration-[#F5D292] hover:text-[#5B4632] hover:decoration-[#C86B28] transition-colors cursor-pointer"
                 >
                   More about our products
                 </button>
               </div>
 
               <div>
-                <p className="text-[#525252]">Get volume pricing on bulk orders</p>
+                <p className="text-[#7A634C]">Get volume pricing on bulk orders</p>
                 <button
                   type="button"
                   onClick={onContactClick}
-                  className="mt-1 inline-block font-medium text-[#0A0A0A] underline underline-offset-4 decoration-[#0A0A0A]/40 hover:decoration-[#0A0A0A] transition-colors cursor-pointer"
+                  className="mt-1 inline-block font-medium text-[#C86B28] underline underline-offset-4 decoration-[#F5D292] hover:text-[#5B4632] hover:decoration-[#C86B28] transition-colors cursor-pointer"
                 >
                   Contact us
                 </button>
@@ -156,7 +156,7 @@ export function PricingSection({ onContactClick, onServicesClick }: PricingSecti
         <FadeIn delay={0.16}>
           <div className="mt-8 sm:mt-12 flex flex-col lg:flex-row lg:items-center gap-3 sm:gap-4 lg:gap-5">
             <div className="flex items-center justify-between lg:block lg:w-28 shrink-0">
-              <span className="text-sm sm:text-base font-medium text-[#0A0A0A] leading-snug block">
+              <span className="text-sm sm:text-base font-medium text-[#5B4632] leading-snug block">
                 Product Type
               </span>
 
@@ -165,7 +165,7 @@ export function PricingSection({ onContactClick, onServicesClick }: PricingSecti
                   type="button"
                   onClick={() => scrollCarousel('prev')}
                   aria-label="Scroll product types left"
-                  className="w-8 h-8 flex items-center justify-center border border-[#E5E5E5] bg-[#FAFAFA] hover:bg-white hover:border-[#0A0A0A] text-[#0A0A0A] transition-colors cursor-pointer"
+                  className="w-8 h-8 flex items-center justify-center border border-[#E8D5B7] bg-[#FBF3E4] hover:bg-[#FFFDF9] hover:border-[#C86B28] text-[#5B4632] transition-colors cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                 </button>
@@ -173,7 +173,7 @@ export function PricingSection({ onContactClick, onServicesClick }: PricingSecti
                   type="button"
                   onClick={() => scrollCarousel('next')}
                   aria-label="Scroll product types right"
-                  className="w-8 h-8 flex items-center justify-center border border-[#E5E5E5] bg-[#FAFAFA] hover:bg-white hover:border-[#0A0A0A] text-[#0A0A0A] transition-colors cursor-pointer"
+                  className="w-8 h-8 flex items-center justify-center border border-[#E8D5B7] bg-[#FBF3E4] hover:bg-[#FFFDF9] hover:border-[#C86B28] text-[#5B4632] transition-colors cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                 </button>
@@ -192,13 +192,13 @@ export function PricingSection({ onContactClick, onServicesClick }: PricingSecti
                     type="button"
                     onClick={() => setSelectedId(product.id)}
                     aria-pressed={isSelected}
-                    className={`shrink-0 w-[38%] sm:w-[24%] lg:w-auto snap-start group p-0 rounded-none overflow-hidden text-center transition-colors duration-200 cursor-pointer border-y border-r first:border-l border-[#E5E5E5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] ${
+                    className={`shrink-0 w-[38%] sm:w-[24%] lg:w-auto snap-start group p-0 rounded-none overflow-hidden text-center transition-colors duration-200 cursor-pointer border-y border-r first:border-l border-[#E8D5B7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C86B28] ${
                       isSelected
-                        ? 'relative z-10 bg-white border-b-[#0A0A0A] shadow-[inset_0_-1.5px_0_0_#0A0A0A]'
-                        : 'bg-[#FAFAFA] hover:bg-white hover:border-b-[#0A0A0A]/45'
+                        ? 'relative z-10 bg-[#FFFDF9] border-b-[#C86B28] shadow-[inset_0_-2px_0_0_#C86B28]'
+                        : 'bg-[#FBF3E4] hover:bg-[#FFFDF9] hover:border-b-[#C86B28]/55'
                     }`}
                   >
-                    <div className="aspect-[16/10] w-full rounded-none overflow-hidden bg-[#F5F5F5]">
+                    <div className="aspect-[16/10] w-full rounded-none overflow-hidden bg-[#FBF3E4]">
                       <SafeImage
                         src={product.image}
                         alt={product.imageAlt}
@@ -208,7 +208,7 @@ export function PricingSection({ onContactClick, onServicesClick }: PricingSecti
                     </div>
                     <span
                       className={`px-2 py-2.5 block text-xs sm:text-[13px] tracking-[-0.01em] truncate ${
-                        isSelected ? 'font-semibold text-[#0A0A0A]' : 'font-medium text-[#525252]'
+                        isSelected ? 'font-semibold text-[#C86B28]' : 'font-medium text-[#7A634C]'
                       }`}
                     >
                       {product.label}
@@ -256,24 +256,24 @@ export function PricingSection({ onContactClick, onServicesClick }: PricingSecti
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
               exit={{ opacity: 0, y: -6, filter: 'blur(4px)' }}
               transition={{ duration: 0.32, ease: SMOOTH_EASE }}
-              className="mt-8 sm:mt-10 bg-[#FAFAFA] border border-[#E5E5E5] rounded-[20px] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+              className="mt-8 sm:mt-10 bg-[#FBF3E4] border border-[#E8D5B7] rounded-[20px] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
             >
               <div className="lg:col-span-7">
-                <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#737373]">
+                <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#C86B28]">
                   {selectedProduct.label} · Instant Cost Calculator
                 </p>
-                <h2 className="mt-2 text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#0A0A0A]">
+                <h2 className="mt-2 text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#5B4632]">
                   Coming Soon
                 </h2>
-                <p className="mt-3 text-sm sm:text-base text-[#525252] leading-relaxed max-w-xl">
-                  Automated pricing for <span className="font-medium text-[#0A0A0A]">{selectedProduct.label}</span> bulk orders is currently being finalized. Share your quantity and specs for a fast, itemized quote including worldwide delivery.
+                <p className="mt-3 text-sm sm:text-base text-[#7A634C] leading-relaxed max-w-xl">
+                  Automated pricing for <span className="font-medium text-[#5B4632]">{selectedProduct.label}</span> bulk orders is currently being finalized. Share your quantity and specs for a fast, itemized quote including worldwide delivery.
                 </p>
 
                 <div className="mt-6">
                   <button
                     type="button"
                     onClick={onContactClick}
-                    className="inline-flex items-center justify-center gap-2.5 h-9 px-11 text-sm font-medium text-white bg-[#0A0A0A] hover:bg-[#0A0A0A]/85 rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
+                    className="inline-flex items-center justify-center gap-2.5 h-9 px-11 text-sm font-medium text-white bg-[#C86B28] hover:bg-[#5B4632] rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C86B28]"
                   >
                     <span>Request Quote</span>
                     <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
@@ -282,24 +282,24 @@ export function PricingSection({ onContactClick, onServicesClick }: PricingSecti
               </div>
 
               {matchedService && (
-                <div className="lg:col-span-5 bg-white border border-[#E5E5E5] rounded-[16px] p-5 sm:p-6 space-y-4">
+                <div className="lg:col-span-5 bg-[#FFFDF9] border border-[#E8D5B7] rounded-[16px] p-5 sm:p-6 space-y-4">
                   <div>
-                    <div className="text-xs font-medium uppercase tracking-[0.06em] text-[#737373]">
+                    <div className="text-xs font-medium uppercase tracking-[0.06em] text-[#7A634C]">
                       Available Trim Sizes
                     </div>
-                    <p className="mt-1 text-sm text-[#0A0A0A]">{matchedService.sizes}</p>
+                    <p className="mt-1 text-sm text-[#5B4632]">{matchedService.sizes}</p>
                   </div>
-                  <div className="border-t border-[#E5E5E5] pt-3">
-                    <div className="text-xs font-medium uppercase tracking-[0.06em] text-[#737373]">
+                  <div className="border-t border-[#E8D5B7] pt-3">
+                    <div className="text-xs font-medium uppercase tracking-[0.06em] text-[#7A634C]">
                       Paper Options
                     </div>
-                    <p className="mt-1 text-sm text-[#0A0A0A]">{matchedService.papers}</p>
+                    <p className="mt-1 text-sm text-[#5B4632]">{matchedService.papers}</p>
                   </div>
-                  <div className="border-t border-[#E5E5E5] pt-3">
-                    <div className="text-xs font-medium uppercase tracking-[0.06em] text-[#737373]">
+                  <div className="border-t border-[#E8D5B7] pt-3">
+                    <div className="text-xs font-medium uppercase tracking-[0.06em] text-[#7A634C]">
                       Binding &amp; Finish
                     </div>
-                    <p className="mt-1 text-sm text-[#0A0A0A]">{matchedService.binding}</p>
+                    <p className="mt-1 text-sm text-[#5B4632]">{matchedService.binding}</p>
                   </div>
                 </div>
               )}

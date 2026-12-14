@@ -94,25 +94,25 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="bg-white py-10 sm:py-14">
+    <section id="contact" className="bg-[#FFFDF9] py-10 sm:py-14">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start">
           <div className="md:col-span-5 min-w-0">
             <FadeIn>
-              <h1 className="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#0A0A0A] [text-wrap:balance]">
+              <h1 className="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#5B4632] [text-wrap:balance]">
                 Contact
               </h1>
             </FadeIn>
 
             <FadeIn delay={0.08}>
-              <div className="mt-6 space-y-5 border-t border-[#E5E5E5] pt-5">
+              <div className="mt-6 space-y-5 border-t border-[#E8D5B7] pt-5">
                 <div className="flex items-start gap-3.5">
-                  <Mail className="w-5 h-5 text-[#0A0A0A] shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
+                  <Mail className="w-5 h-5 text-[#C86B28] shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
                   <div className="min-w-0">
-                    <div className="text-xs font-medium text-[#737373]">Email</div>
+                    <div className="text-xs font-medium text-[#7A634C]">Email</div>
                     <a
                       href={`mailto:${CONTACT_EMAIL}`}
-                      className="text-base font-medium text-[#0A0A0A] hover:underline break-all"
+                      className="text-base font-medium text-[#5B4632] hover:text-[#C86B28] hover:underline break-all transition-colors"
                     >
                       {CONTACT_EMAIL}
                     </a>
@@ -125,22 +125,22 @@ export function ContactSection() {
           <div className="md:col-span-7 min-w-0">
             <FadeIn delay={0.1}>
               {deliveryState === 'sent' ? (
-                <div className="bg-white border border-[#E5E5E5] rounded-[16px] p-6 sm:p-8">
+                <div className="bg-[#FBF3E4] border border-[#E8D5B7] rounded-[16px] p-6 sm:p-8">
                   <div className="flex items-start gap-3">
-                    <CheckCircle2 className="w-6 h-6 text-[#0A0A0A] shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
+                    <CheckCircle2 className="w-6 h-6 text-[#C86B28] shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
                     <div>
-                      <h2 className="text-xl font-semibold tracking-[-0.02em] text-[#0A0A0A]">
+                      <h2 className="text-xl font-semibold tracking-[-0.02em] text-[#5B4632]">
                         Message Sent
                       </h2>
-                      <p className="mt-2 text-sm text-[#737373] leading-relaxed">
-                        Thank you, <span className="font-medium text-[#0A0A0A]">{name}</span>. Your message has been emailed to{' '}
-                        <span className="font-medium text-[#0A0A0A] break-all">{CONTACT_EMAIL}</span>, and our print team will reply to{' '}
-                        <span className="font-medium text-[#0A0A0A] break-all">{email}</span>.
+                      <p className="mt-2 text-sm text-[#7A634C] leading-relaxed">
+                        Thank you, <span className="font-medium text-[#5B4632]">{name}</span>. Your message has been emailed to{' '}
+                        <span className="font-medium text-[#5B4632] break-all">{CONTACT_EMAIL}</span>, and our print team will reply to{' '}
+                        <span className="font-medium text-[#5B4632] break-all">{email}</span>.
                       </p>
                       <button
                         type="button"
                         onClick={resetForm}
-                        className="mt-6 inline-flex items-center justify-center h-11 px-6 text-sm font-medium text-white bg-[#0A0A0A] hover:bg-[#0A0A0A]/85 rounded-full transition-colors cursor-pointer"
+                        className="mt-6 inline-flex items-center justify-center h-11 px-6 text-sm font-medium text-white bg-[#C86B28] hover:bg-[#5B4632] rounded-full transition-colors cursor-pointer"
                       >
                         Send Another Message
                       </button>
@@ -148,21 +148,21 @@ export function ContactSection() {
                   </div>
                 </div>
               ) : deliveryState === 'mailto_fallback' ? (
-                <div className="bg-white border border-[#E5E5E5] rounded-[16px] p-6 sm:p-8">
+                <div className="bg-[#FBF3E4] border border-[#E8D5B7] rounded-[16px] p-6 sm:p-8">
                   <div className="flex items-start gap-3">
-                    <Mail className="w-6 h-6 text-[#0A0A0A] shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
+                    <Mail className="w-6 h-6 text-[#C86B28] shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
                     <div>
-                      <h2 className="text-xl font-semibold tracking-[-0.02em] text-[#0A0A0A]">
+                      <h2 className="text-xl font-semibold tracking-[-0.02em] text-[#5B4632]">
                         Complete Sending via Email
                       </h2>
-                      <p className="mt-2 text-sm text-[#737373] leading-relaxed">
+                      <p className="mt-2 text-sm text-[#7A634C] leading-relaxed">
                         Direct server mail delivery requires SMTP or Resend credentials in your server secrets. You can send your pre-filled inquiry directly to{' '}
-                        <span className="font-medium text-[#0A0A0A] break-all">{CONTACT_EMAIL}</span> below:
+                        <span className="font-medium text-[#5B4632] break-all">{CONTACT_EMAIL}</span> below:
                       </p>
                       <div className="mt-6 flex flex-wrap items-center gap-3">
                         <a
                           href={mailtoHref}
-                          className="inline-flex items-center justify-center gap-2 h-11 px-6 text-sm font-medium text-white bg-[#0A0A0A] hover:bg-[#0A0A0A]/85 rounded-full transition-colors whitespace-nowrap"
+                          className="inline-flex items-center justify-center gap-2 h-11 px-6 text-sm font-medium text-white bg-[#C86B28] hover:bg-[#5B4632] rounded-full transition-colors whitespace-nowrap"
                         >
                           <span>Open in Email App</span>
                           <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
@@ -170,7 +170,7 @@ export function ContactSection() {
                         <button
                           type="button"
                           onClick={resetForm}
-                          className="inline-flex items-center justify-center h-11 px-6 text-sm font-medium text-[#0A0A0A] bg-[#F5F5F5] hover:bg-[#E5E5E5] rounded-full transition-colors cursor-pointer"
+                          className="inline-flex items-center justify-center h-11 px-6 text-sm font-medium text-[#5B4632] bg-[#FFFDF9] border border-[#E8D5B7] hover:bg-[#F5D292]/35 rounded-full transition-colors cursor-pointer"
                         >
                           Edit Message
                         </button>
@@ -180,12 +180,12 @@ export function ContactSection() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                  <h2 className="text-xl font-semibold tracking-[-0.02em] text-[#0A0A0A]">
+                  <h2 className="text-xl font-semibold tracking-[-0.02em] text-[#5B4632]">
                     Send a Message
                   </h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label htmlFor="contact-name" className="block text-sm font-medium text-[#0A0A0A] mb-1.5">
+                      <label htmlFor="contact-name" className="block text-sm font-medium text-[#5B4632] mb-1.5">
                         Full Name
                       </label>
                       <input
@@ -195,11 +195,11 @@ export function ContactSection() {
                         placeholder="Your name"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        className="w-full h-11 px-3.5 bg-white border border-[#E5E5E5] rounded-[12px] text-sm text-[#0A0A0A] focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
+                        className="w-full h-11 px-3.5 bg-[#FFFDF9] border border-[#DEC7A3] rounded-[12px] text-sm text-[#5B4632] placeholder:text-[#7A634C] focus:outline-none focus:ring-2 focus:ring-[#C86B28]"
                       />
                     </div>
                     <div>
-                      <label htmlFor="contact-email" className="block text-sm font-medium text-[#0A0A0A] mb-1.5">
+                      <label htmlFor="contact-email" className="block text-sm font-medium text-[#5B4632] mb-1.5">
                         Email Address
                       </label>
                       <input
@@ -209,13 +209,13 @@ export function ContactSection() {
                         placeholder="you@example.com"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full h-11 px-3.5 bg-white border border-[#E5E5E5] rounded-[12px] text-sm text-[#0A0A0A] focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
+                        className="w-full h-11 px-3.5 bg-[#FFFDF9] border border-[#DEC7A3] rounded-[12px] text-sm text-[#5B4632] placeholder:text-[#7A634C] focus:outline-none focus:ring-2 focus:ring-[#C86B28]"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label htmlFor="contact-phone" className="block text-sm font-medium text-[#0A0A0A] mb-1.5">
+                    <label htmlFor="contact-phone" className="block text-sm font-medium text-[#5B4632] mb-1.5">
                       Phone
                     </label>
                     <input
@@ -224,12 +224,12 @@ export function ContactSection() {
                       placeholder="+00 000 000 0000"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="w-full h-11 px-3.5 bg-white border border-[#E5E5E5] rounded-[12px] text-sm text-[#0A0A0A] focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
+                      className="w-full h-11 px-3.5 bg-[#FFFDF9] border border-[#DEC7A3] rounded-[12px] text-sm text-[#5B4632] placeholder:text-[#7A634C] focus:outline-none focus:ring-2 focus:ring-[#C86B28]"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="contact-message" className="block text-sm font-medium text-[#0A0A0A] mb-1.5">
+                    <label htmlFor="contact-message" className="block text-sm font-medium text-[#5B4632] mb-1.5">
                       Details
                     </label>
                     <textarea
@@ -239,16 +239,16 @@ export function ContactSection() {
                       placeholder="Message"
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      className="w-full p-3.5 bg-white border border-[#E5E5E5] rounded-[12px] text-sm text-[#0A0A0A] focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
+                      className="w-full p-3.5 bg-[#FFFDF9] border border-[#DEC7A3] rounded-[12px] text-sm text-[#5B4632] placeholder:text-[#7A634C] focus:outline-none focus:ring-2 focus:ring-[#C86B28]"
                     />
                   </div>
 
                   {error && (
                     <div
                       role="alert"
-                      className="flex items-start gap-2.5 text-sm font-medium text-[#0A0A0A] bg-[#F5F5F5] border border-[#0A0A0A] rounded-[12px] px-4 py-3"
+                      className="flex items-start gap-2.5 text-sm font-medium text-[#5B4632] bg-[#F5D292]/35 border border-[#C86B28] rounded-[12px] px-4 py-3"
                     >
-                      <AlertCircle className="w-4 h-4 text-[#0A0A0A] shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
+                      <AlertCircle className="w-4 h-4 text-[#C86B28] shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
                       <span>{error}</span>
                     </div>
                   )}
@@ -257,7 +257,7 @@ export function ContactSection() {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="inline-flex items-center justify-center gap-2 h-11 px-6 text-sm font-medium text-white bg-[#0A0A0A] hover:bg-[#0A0A0A]/85 disabled:opacity-60 rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:cursor-not-allowed"
+                      className="inline-flex items-center justify-center gap-2 h-11 px-6 text-sm font-medium text-white bg-[#C86B28] hover:bg-[#5B4632] disabled:opacity-60 rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C86B28]"
                     >
                       {isSubmitting ? (
                         <>
