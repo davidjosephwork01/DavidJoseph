@@ -106,14 +106,14 @@ export function AboutSection({ onContactClick }: AboutSectionProps) {
           <FadeIn delay={0.08}>
             <div className="pt-8 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#C86B28]">
+                <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.12em] text-[#C86B28]">
                   Step-by-Step Journey
                 </p>
-                <h2 className="mt-2 text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-[#5B4632]">
+                <h2 className="mt-2 text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#5B4632]">
                   How Every Edition Travels Through Our Press
                 </h2>
               </div>
-              <p className="text-sm text-[#7A634C] max-w-sm">
+              <p className="text-base sm:text-lg text-[#7A634C] max-w-md leading-relaxed">
                 Five disciplined stages from file verification to global doorstep delivery.
               </p>
             </div>
@@ -122,23 +122,23 @@ export function AboutSection({ onContactClick }: AboutSectionProps) {
           <div className="mt-6 divide-y divide-[#E8D5B7] border-y border-[#E8D5B7]">
             {JOURNEY_MILESTONES.map((milestone, index) => (
               <FadeIn key={milestone.step} delay={0.06 + index * 0.04}>
-                <div className="py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start">
-                  <div className="md:col-span-4 flex items-baseline gap-4">
-                    <span className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-[#C86B28] tabular-nums">
+                <div className="py-10 sm:py-12 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-10 items-start">
+                  <div className="md:col-span-5 flex items-baseline gap-4 sm:gap-5">
+                    <span className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#C86B28] tabular-nums">
                       {milestone.step}
                     </span>
                     <div>
-                      <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7A634C]">
+                      <span className="block text-xs sm:text-[13px] font-semibold uppercase tracking-[0.12em] text-[#7A634C]">
                         {milestone.phase}
                       </span>
-                      <h3 className="mt-1 text-lg sm:text-xl font-semibold tracking-[-0.02em] text-[#5B4632]">
+                      <h3 className="mt-1.5 text-xl sm:text-2xl font-semibold tracking-[-0.02em] leading-[1.25] text-[#5B4632]">
                         {milestone.title}
                       </h3>
                     </div>
                   </div>
 
-                  <div className="md:col-span-8">
-                    <p className="text-sm sm:text-base text-[#7A634C] leading-relaxed">
+                  <div className="md:col-span-7">
+                    <p className="text-base sm:text-lg lg:text-[19px] text-[#7A634C] leading-[1.7]">
                       {milestone.story}
                     </p>
                   </div>
