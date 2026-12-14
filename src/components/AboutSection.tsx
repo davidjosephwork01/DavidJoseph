@@ -187,21 +187,21 @@ export function AboutSection({ onContactClick }: AboutSectionProps) {
           </div>
         </div>
 
-        {/* Closing Journey CTA Banner */}
+        {/* Closing Journey CTA */}
         <FadeIn delay={0.18}>
-          <div className="mt-12 sm:mt-16 bg-[#FBF3E4] border border-[#E8D5B7] rounded-[20px] p-7 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div className="mt-14 sm:mt-20 pt-10 sm:pt-12 border-t border-[#E8D5B7] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div className="max-w-xl">
               <h2 className="text-xl sm:text-2xl font-semibold tracking-[-0.03em] text-[#5B4632]">
                 Ready to Start Your Next Print Run?
               </h2>
               <p className="mt-2 text-sm sm:text-base text-[#7A634C] leading-relaxed">
-                Share your page count, trim format, and quantity—our team will guide you from print specs to delivery.
+                Share your page count, trim format, and quantity, and our team will guide you from print specs to delivery.
               </p>
             </div>
             <button
               type="button"
               onClick={onContactClick}
-              className="inline-flex items-center justify-center gap-2.5 h-11 px-8 text-sm font-medium text-white bg-[#C86B28] hover:bg-[#5B4632] rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C86B28]"
+              className="inline-flex items-center justify-center gap-2.5 h-11 px-8 text-sm font-medium text-white bg-[#C86B28] hover:bg-[#5B4632] rounded-[6px] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C86B28]"
             >
               <span>Contact Us</span>
               <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
