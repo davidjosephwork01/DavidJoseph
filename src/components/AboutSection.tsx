@@ -151,23 +151,38 @@ export function AboutSection({ onContactClick }: AboutSectionProps) {
         {/* Supporting Craft Pillars */}
         <div className="mt-14 sm:mt-20">
           <FadeIn delay={0.06}>
-            <h2 className="text-xl sm:text-2xl font-semibold tracking-[-0.025em] text-[#5B4632] mb-6">
+            <h2 className="text-xl sm:text-2xl font-semibold tracking-[-0.025em] text-[#5B4632] mb-10 sm:mb-12">
               Our Production Commitments
             </h2>
           </FadeIn>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-16 gap-y-10 sm:gap-y-12">
             {FACILITY_DETAILS.map((item, index) => (
-              <FadeIn key={item.title} delay={0.08 + index * 0.05}>
-                <div className="h-full bg-[#FBF3E4] border border-[#E8D5B7] rounded-[18px] p-6">
-                  <h3 className="text-base font-semibold tracking-[-0.02em] text-[#5B4632]">
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 20, filter: 'blur(8px)' }}
+                whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{
+                  duration: 0.78,
+                  delay: index * 0.05,
+                  ease: [0.19, 1, 0.22, 1],
+                }}
+                className="will-change-[transform,opacity,filter]"
+              >
+                <div className="flex items-start gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="w-2 h-2 bg-[#C86B28] shrink-0 mt-[0.42em]"
+                  />
+                  <h3 className="text-base sm:text-[18px] font-medium uppercase leading-[1.2] tracking-[-0.01em] text-[#5B4632]">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm text-[#7A634C] leading-relaxed">
-                    {item.detail}
-                  </p>
                 </div>
-              </FadeIn>
+                <p className="mt-4 pl-5 text-sm sm:text-[15px] text-[#7A634C] leading-[1.55]">
+                  {item.detail}
+                </p>
+              </motion.div>
             ))}
           </div>
         </div>
