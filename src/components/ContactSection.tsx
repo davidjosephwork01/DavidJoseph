@@ -239,7 +239,7 @@ export function ContactSection() {
                       placeholder="Message"
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      className="w-full p-3.5 bg-[#FFFDF9] border border-[#DEC7A3] rounded-[12px] text-sm text-[#5B4632] placeholder:text-[#7A634C] focus:outline-none focus:ring-2 focus:ring-[#C86B28]"
+                      className="w-full p-3.5 resize-none bg-[#FFFDF9] border border-[#DEC7A3] rounded-[12px] text-sm text-[#5B4632] placeholder:text-[#7A634C] focus:outline-none focus:ring-2 focus:ring-[#C86B28]"
                     />
                   </div>
 
@@ -257,7 +257,7 @@ export function ContactSection() {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="inline-flex items-center justify-center gap-2 h-11 px-6 text-sm font-medium text-white bg-[#C86B28] hover:bg-[#5B4632] disabled:opacity-60 rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C86B28]"
+                      className="inline-flex items-center justify-center gap-2 h-11 px-6 text-sm font-medium text-white bg-[#C86B28] hover:bg-[#5B4632] disabled:opacity-60 rounded-[6px] transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C86B28]"
                     >
                       {isSubmitting ? (
                         <>

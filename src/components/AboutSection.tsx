@@ -1,7 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { motion } from 'motion/react';
-import { BRAND_NAME, IMAGES } from '../data/printingData';
-import { SafeImage } from './SafeImage';
+import { BRAND_NAME } from '../data/printingData';
 import { FadeIn } from './FadeIn';
 
 interface AboutSectionProps {
@@ -10,89 +9,184 @@ interface AboutSectionProps {
 
 const SMOOTH_EASE = [0.22, 1, 0.36, 1] as const;
 
+const JOURNEY_MILESTONES = [
+  {
+    step: '01',
+    phase: 'Origins & Purpose',
+    title: 'Built Around Creators Who Refuse Compromise',
+    story:
+      `${BRAND_NAME} began with a simple frustration shared by independent authors, design studios, and boutique publishers: achieving museum-grade binding, accurate paper grain, and honest ink density shouldn’t require navigating opaque broker chains or sacrificing consistency on short-to-bulk runs. From day one, we structured our pressroom around direct prepress transparency and tactile craftsmanship.`,
+  },
+  {
+    step: '02',
+    phase: 'Prepress & File Care',
+    title: 'Every Manuscript Reviewed Line by Line Before Press',
+    story:
+      'Before a single sheet meets ink, our prepress specialists manually verify spine width calculations, margin safety zones, font embedding, image DPI, and ICC color profiles. Rather than rejecting a file with cryptic automated errors, we work alongside you so every spread prints crisp and properly proportioned on the first run.',
+  },
+  {
+    step: '03',
+    phase: 'Paper & Color Calibration',
+    title: 'Matched Stocks & Calibrated Ink Curves',
+    story:
+      'From warm 60# archival cream sheets built for long-form fiction to dense 80# and 100# coated art stocks engineered for photography and illustrated books, every stock is paired with custom press curves. Rich monochrome depth and vibrant full-bleed CMYK color remain uniform from the first copy to the thousandth.',
+  },
+  {
+    step: '04',
+    phase: 'Bindery Craft',
+    title: 'Engineered to Open Flat and Endure Years of Reading',
+    story:
+      'In our bindery, signatures are folded along proper paper grain and bound using flexible PUR adhesive, Smyth-sewn thread stitching, twin-loop Wire-O coils, or rigid cloth-wrapped hardcover boards. Each cover is finished in smooth matte, reflective gloss, or tactile soft-touch lamination with clean three-knife trimming.',
+  },
+  {
+    step: '05',
+    phase: 'Inspection & Global Reach',
+    title: 'Batch-Audited & Shipped Door-to-Door Worldwide',
+    story:
+      'Finished editions undergo batch inspections for square spines, registration accuracy, and clean cover edges. Orders are then sealed inside moisture-protected double-walled export cartons with corner reinforcement and dispatched via tracked international couriers to authors, schools, retailers, and warehouses across the globe.',
+  },
+];
+
 const FACILITY_DETAILS = [
   {
-    title: 'Careful Prepress & File Check',
+    title: 'Hands-On File Check',
     detail:
-      'Every manuscript and cover file is reviewed for bleed, spine sizing, margins, and image resolution prior to press.',
+      'Every manuscript and cover PDF receives a complimentary pre-press inspection for bleed, spine sizing, margins, and resolution.',
   },
   {
-    title: 'Precision Printing & Color Care',
+    title: 'Color & Ink Discipline',
     detail:
-      'Consistent ink density and color balance across black-and-white text and full-color covers.',
+      'Dedicated calibration across Standard B&W, high-density Premium B&W, and saturated full-bleed CMYK color runs.',
   },
   {
-    title: 'Strong Binding & Finishing',
+    title: 'Archival Bindings',
     detail:
-      'Durable PUR perfect binding, Smyth-sewn hardcovers, linen wraps, foil stamping, and twin-loop Wire-O.',
+      'PUR perfect binding, Smyth-sewn hardcovers, textured linen wraps, saddle stitch, and custom Wire-O calendars & journals.',
   },
   {
-    title: 'Inspection & Secure Packing',
+    title: 'Export-Grade Packing',
     detail:
-      'Each batch is checked for clean trim and binding integrity, then packed in double-walled cartons for tracked worldwide delivery.',
+      'Double-walled protective cartons, moisture barriers, and tracked air or sea freight directly to your doorstep or distributor.',
   },
 ];
 
 export function AboutSection({ onContactClick }: AboutSectionProps) {
   return (
-    <section id="about" className="bg-[#FFFDF9] py-10 sm:py-16 border-b border-[#E8D5B7]">
+    <section id="about" className="bg-[#FFFDF9] py-12 sm:py-20 border-b border-[#E8D5B7]">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-        {/* Top Full-Width Image */}
-        <motion.div
-          initial={{ opacity: 0, y: 18, scale: 0.985, filter: 'blur(12px)' }}
-          animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-          transition={{ duration: 0.9, ease: SMOOTH_EASE }}
-          className="w-full aspect-[16/9] max-h-[540px] rounded-[20px] sm:rounded-[24px] overflow-hidden border border-[#E8D5B7] bg-[#FBF3E4] will-change-[transform,opacity,filter]"
-        >
-          <SafeImage
-            src={IMAGES.workshop}
-            alt="Print specialists inspecting freshly printed color sheets at the production table"
-            fallbackTitle="Book Printing & Quality Inspection"
-            className="w-full h-full object-cover"
-          />
-        </motion.div>
+        {/* Editorial Header */}
+        <div className="max-w-4xl">
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: SMOOTH_EASE }}
+            className="text-xs font-semibold uppercase tracking-[0.14em] text-[#C86B28]"
+          >
+            Our Journey &amp; Craftsmanship
+          </motion.p>
 
-        {/* Enlarged Heading + Editorial Overview Copy */}
-        <div className="mt-12 sm:mt-16 max-w-5xl">
           <motion.h1
             initial={{ opacity: 0, y: 20, filter: 'blur(12px)' }}
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            transition={{ duration: 0.85, delay: 0.12, ease: SMOOTH_EASE }}
-            className="text-4xl sm:text-6xl lg:text-[68px] font-semibold tracking-[-0.04em] leading-[1.03] text-[#5B4632] [text-wrap:balance] will-change-[transform,opacity,filter]"
+            transition={{ duration: 0.85, delay: 0.06, ease: SMOOTH_EASE }}
+            className="mt-3 text-4xl sm:text-6xl lg:text-[64px] font-semibold tracking-[-0.04em] leading-[1.03] text-[#5B4632] [text-wrap:balance] will-change-[transform,opacity,filter]"
           >
-            Craftsmanship Built for Authors, Publishers &amp; Brands Worldwide
+            From First Manuscript to Finished Edition Built for Creators Worldwide
           </motion.h1>
 
           <FadeIn delay={0.14}>
-            <p className="mt-8 sm:mt-10 text-xl sm:text-2xl lg:text-[32px] font-normal tracking-[-0.025em] leading-[1.35] text-[#5B4632]">
-              {BRAND_NAME} brings together a dedicated press and bindery team serving authors, independent publishers, educators, and creative brands globally. Driven by quality-first printing and hands-on prepress care, we review every print-ready PDF, verify ink consistency and binding durability across every batch, and dispatch securely packed orders with tracked worldwide delivery.
+            <p className="mt-7 sm:mt-9 text-lg sm:text-xl lg:text-[26px] font-normal tracking-[-0.02em] leading-[1.45] text-[#5B4632]">
+              {BRAND_NAME} brings together seasoned press operators, prepress specialists, and master bookbinders serving independent authors, publishers, educators, photographers, and creative brands globally. Every project follows a deliberate journey turning raw layouts into enduring physical editions you are proud to put your name on.
             </p>
           </FadeIn>
         </div>
 
-        {/* Supporting Craft Pillars */}
-        <div className="mt-14 sm:mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {FACILITY_DETAILS.map((item, index) => (
-            <FadeIn key={item.title} delay={0.08 + index * 0.05}>
-              <div className="h-full bg-[#FBF3E4] border border-[#E8D5B7] rounded-[18px] p-6">
-                <h2 className="text-base font-semibold tracking-[-0.02em] text-[#5B4632]">
-                  {item.title}
-                </h2>
-                <p className="mt-2 text-sm text-[#7A634C] leading-relaxed">
-                  {item.detail}
+        {/* Full Print Journey Timeline */}
+        <div className="mt-14 sm:mt-20 border-t border-[#E8D5B7]">
+          <FadeIn delay={0.08}>
+            <div className="pt-8 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#C86B28]">
+                  Step-by-Step Journey
                 </p>
+                <h2 className="mt-2 text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-[#5B4632]">
+                  How Every Edition Travels Through Our Press
+                </h2>
               </div>
-            </FadeIn>
-          ))}
+              <p className="text-sm text-[#7A634C] max-w-sm">
+                Five disciplined stages from file verification to global doorstep delivery.
+              </p>
+            </div>
+          </FadeIn>
+
+          <div className="mt-6 divide-y divide-[#E8D5B7] border-y border-[#E8D5B7]">
+            {JOURNEY_MILESTONES.map((milestone, index) => (
+              <FadeIn key={milestone.step} delay={0.06 + index * 0.04}>
+                <div className="py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start">
+                  <div className="md:col-span-4 flex items-baseline gap-4">
+                    <span className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-[#C86B28] tabular-nums">
+                      {milestone.step}
+                    </span>
+                    <div>
+                      <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7A634C]">
+                        {milestone.phase}
+                      </span>
+                      <h3 className="mt-1 text-lg sm:text-xl font-semibold tracking-[-0.02em] text-[#5B4632]">
+                        {milestone.title}
+                      </h3>
+                    </div>
+                  </div>
+
+                  <div className="md:col-span-8">
+                    <p className="text-sm sm:text-base text-[#7A634C] leading-relaxed">
+                      {milestone.story}
+                    </p>
+                  </div>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
         </div>
 
-        {/* Contact Action */}
-        <FadeIn delay={0.2}>
-          <div className="mt-10 sm:mt-12">
+        {/* Supporting Craft Pillars */}
+        <div className="mt-14 sm:mt-20">
+          <FadeIn delay={0.06}>
+            <h2 className="text-xl sm:text-2xl font-semibold tracking-[-0.025em] text-[#5B4632] mb-6">
+              Our Production Commitments
+            </h2>
+          </FadeIn>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {FACILITY_DETAILS.map((item, index) => (
+              <FadeIn key={item.title} delay={0.08 + index * 0.05}>
+                <div className="h-full bg-[#FBF3E4] border border-[#E8D5B7] rounded-[18px] p-6">
+                  <h3 className="text-base font-semibold tracking-[-0.02em] text-[#5B4632]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-[#7A634C] leading-relaxed">
+                    {item.detail}
+                  </p>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+
+        {/* Closing Journey CTA Banner */}
+        <FadeIn delay={0.18}>
+          <div className="mt-12 sm:mt-16 bg-[#FBF3E4] border border-[#E8D5B7] rounded-[20px] p-7 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div className="max-w-xl">
+              <h2 className="text-xl sm:text-2xl font-semibold tracking-[-0.03em] text-[#5B4632]">
+                Ready to Start Your Next Print Run?
+              </h2>
+              <p className="mt-2 text-sm sm:text-base text-[#7A634C] leading-relaxed">
+                Share your page count, trim format, and quantity—our team will guide you from print specs to delivery.
+              </p>
+            </div>
             <button
               type="button"
               onClick={onContactClick}
-              className="inline-flex items-center justify-center gap-2.5 h-9 px-11 text-sm font-medium text-white bg-[#C86B28] hover:bg-[#5B4632] rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C86B28]"
+              className="inline-flex items-center justify-center gap-2.5 h-11 px-8 text-sm font-medium text-white bg-[#C86B28] hover:bg-[#5B4632] rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C86B28]"
             >
               <span>Contact Us</span>
               <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
