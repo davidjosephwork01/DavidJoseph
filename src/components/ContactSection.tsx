@@ -18,23 +18,27 @@ export function ContactSection() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [deliveryState, setDeliveryState] = useState<'idle' | 'sent' | 'mailto_fallback'>('idle');
 
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
+  const validateFields = (): boolean => {
     setError('');
-
     if (!name.trim()) {
       setError('Please enter your name.');
-      return;
+      return false;
     }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email.trim())) {
       setError('Please enter a valid email address.');
-      return;
+      return false;
     }
     if (!message.trim()) {
       setError('Please share a brief note about your print project.');
-      return;
+      return false;
     }
+    return true;
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!validateFields()) return;
 
     setIsSubmitting(true);
     try {
@@ -102,6 +106,9 @@ export function ContactSection() {
               <h1 className="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#5B4632] [text-wrap:balance]">
                 Contact
               </h1>
+              <p className="mt-3 text-sm sm:text-base text-[#7A634C] leading-relaxed">
+                Send your book specifications, quantity, and timeline using the form. Every inquiry goes directly to our print desk inbox.
+              </p>
             </FadeIn>
 
             <FadeIn delay={0.08}>
@@ -109,7 +116,7 @@ export function ContactSection() {
                 <div className="flex items-start gap-3.5">
                   <Mail className="w-5 h-5 text-[#C86B28] shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
                   <div className="min-w-0">
-                    <div className="text-xs font-medium text-[#7A634C]">Email</div>
+                    <div className="text-xs font-medium text-[#7A634C]">Direct Email</div>
                     <a
                       href={`mailto:${CONTACT_EMAIL}`}
                       className="text-base font-medium text-[#5B4632] hover:text-[#C86B28] hover:underline break-all transition-colors"
@@ -133,17 +140,19 @@ export function ContactSection() {
                         Message Sent
                       </h2>
                       <p className="mt-2 text-sm text-[#7A634C] leading-relaxed">
-                        Thank you, <span className="font-medium text-[#5B4632]">{name}</span>. Your message has been emailed to{' '}
+                        Thank you, <span className="font-medium text-[#5B4632]">{name}</span>. Your message has been delivered to{' '}
                         <span className="font-medium text-[#5B4632] break-all">{CONTACT_EMAIL}</span>, and our print team will reply to{' '}
                         <span className="font-medium text-[#5B4632] break-all">{email}</span>.
                       </p>
-                      <button
-                        type="button"
-                        onClick={resetForm}
-                        className="mt-6 inline-flex items-center justify-center h-11 px-6 text-sm font-medium text-white bg-[#C86B28] hover:bg-[#5B4632] rounded-full transition-colors cursor-pointer"
-                      >
-                        Send Another Message
-                      </button>
+                      <div className="mt-6 flex flex-wrap items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={resetForm}
+                          className="inline-flex items-center justify-center h-11 px-6 text-sm font-medium text-white bg-[#C86B28] hover:bg-[#5B4632] rounded-[6px] transition-colors cursor-pointer"
+                        >
+                          Send Another Message
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -153,16 +162,16 @@ export function ContactSection() {
                     <Mail className="w-6 h-6 text-[#C86B28] shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
                     <div>
                       <h2 className="text-xl font-semibold tracking-[-0.02em] text-[#5B4632]">
-                        Complete Sending via Email
+                        Send via Your Email App
                       </h2>
                       <p className="mt-2 text-sm text-[#7A634C] leading-relaxed">
-                        Direct server mail delivery requires SMTP or Resend credentials in your server secrets. You can send your pre-filled inquiry directly to{' '}
-                        <span className="font-medium text-[#5B4632] break-all">{CONTACT_EMAIL}</span> below:
+                        Your message details are ready. Click below to open your email app addressed to{' '}
+                        <span className="font-medium text-[#5B4632] break-all">{CONTACT_EMAIL}</span>:
                       </p>
                       <div className="mt-6 flex flex-wrap items-center gap-3">
                         <a
                           href={mailtoHref}
-                          className="inline-flex items-center justify-center gap-2 h-11 px-6 text-sm font-medium text-white bg-[#C86B28] hover:bg-[#5B4632] rounded-full transition-colors whitespace-nowrap"
+                          className="inline-flex items-center justify-center gap-2 h-11 px-6 text-sm font-medium text-white bg-[#C86B28] hover:bg-[#5B4632] rounded-[6px] transition-colors whitespace-nowrap"
                         >
                           <span>Open in Email App</span>
                           <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
@@ -170,7 +179,7 @@ export function ContactSection() {
                         <button
                           type="button"
                           onClick={resetForm}
-                          className="inline-flex items-center justify-center h-11 px-6 text-sm font-medium text-[#5B4632] bg-[#FFFDF9] border border-[#E8D5B7] hover:bg-[#F5D292]/35 rounded-full transition-colors cursor-pointer"
+                          className="inline-flex items-center justify-center h-11 px-6 text-sm font-medium text-[#5B4632] bg-[#FFFDF9] border border-[#E8D5B7] hover:bg-[#F5D292]/35 rounded-[6px] transition-colors cursor-pointer"
                         >
                           Edit Message
                         </button>
@@ -253,7 +262,7 @@ export function ContactSection() {
                     </div>
                   )}
 
-                  <div>
+                  <div className="flex flex-wrap items-center gap-3">
                     <button
                       type="submit"
                       disabled={isSubmitting}

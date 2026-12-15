@@ -33,7 +33,9 @@ export default function App() {
       setActivePage(getHashPage());
     };
     window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    return () => {
+      window.removeEventListener('hashchange', handleHashChange);
+    };
   }, []);
 
   const navigateTo = (page: PageId) => {

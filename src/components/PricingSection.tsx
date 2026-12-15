@@ -6,6 +6,10 @@ import { SafeImage } from './SafeImage';
 import { FadeIn } from './FadeIn';
 import { PrintBookConfigurator } from './PrintBookConfigurator';
 import { CalendarConfigurator } from './CalendarConfigurator';
+import { PanaflexConfigurator } from './PanaflexConfigurator';
+import { VisitingCardConfigurator } from './VisitingCardConfigurator';
+import { IdCardConfigurator } from './IdCardConfigurator';
+import { DiaryConfigurator } from './DiaryConfigurator';
 
 interface PricingSectionProps {
   onContactClick: () => void;
@@ -76,6 +80,27 @@ const CALCULATOR_PRODUCTS: CalculatorProduct[] = [
     serviceId: 'custom-diary',
     image: IMAGES.customDiary,
     imageAlt: 'Black leather hardcover custom diary and pen gift box set',
+  },
+  {
+    id: 'panaflex',
+    label: 'Panaflex',
+    serviceId: 'panaflex',
+    image: IMAGES.panaflex,
+    imageAlt: 'Freshly printed large-format Panaflex vinyl banners in a print studio',
+  },
+  {
+    id: 'visiting-card',
+    label: 'Visiting Card',
+    serviceId: 'custom-visiting-cards',
+    image: IMAGES.customVisitingCards,
+    imageAlt: 'Stacked thick matte cotton custom visiting cards on a neutral stone surface',
+  },
+  {
+    id: 'id-card',
+    label: 'ID Card',
+    serviceId: 'custom-id-cards',
+    image: IMAGES.customIdCards,
+    imageAlt: 'Custom printed corporate and school ID badges clipped to printed lanyard ribbons',
   },
 ];
 
@@ -154,13 +179,13 @@ export function PricingSection({ onContactClick, onServicesClick }: PricingSecti
 
         {/* Product Type Row */}
         <FadeIn delay={0.16}>
-          <div className="mt-8 sm:mt-12 flex flex-col lg:flex-row lg:items-center gap-3 sm:gap-4 lg:gap-5">
-            <div className="flex items-center justify-between lg:block lg:w-28 shrink-0">
+          <div className="mt-8 sm:mt-12 flex flex-col xl:flex-row xl:items-center gap-3 sm:gap-4 xl:gap-5">
+            <div className="flex items-center justify-between xl:block xl:w-28 shrink-0">
               <span className="text-sm sm:text-base font-medium text-[#5B4632] leading-snug block">
                 Product Type
               </span>
 
-              <div className="flex items-center gap-1 lg:hidden">
+              <div className="flex items-center gap-1 xl:hidden">
                 <button
                   type="button"
                   onClick={() => scrollCarousel('prev')}
@@ -182,7 +207,7 @@ export function PricingSection({ onContactClick, onServicesClick }: PricingSecti
 
             <div
               ref={carouselRef}
-              className="flex-1 flex overflow-x-auto snap-x snap-mandatory scroll-smooth gap-0 lg:grid lg:grid-cols-8 lg:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className="flex-1 flex overflow-x-auto snap-x snap-mandatory scroll-smooth gap-0 xl:grid xl:grid-cols-11 xl:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
               {CALCULATOR_PRODUCTS.map((product) => {
                 const isSelected = selectedId === product.id;
@@ -192,7 +217,7 @@ export function PricingSection({ onContactClick, onServicesClick }: PricingSecti
                     type="button"
                     onClick={() => setSelectedId(product.id)}
                     aria-pressed={isSelected}
-                    className={`shrink-0 w-[38%] sm:w-[24%] lg:w-auto snap-start group p-0 rounded-none overflow-hidden text-center transition-colors duration-200 cursor-pointer border-y border-r first:border-l border-[#E8D5B7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C86B28] ${
+                    className={`shrink-0 w-[38%] sm:w-[22%] md:w-[18%] lg:w-[13.5%] xl:w-auto snap-start group p-0 rounded-none overflow-hidden text-center transition-colors duration-200 cursor-pointer border-y border-r first:border-l border-[#E8D5B7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C86B28] ${
                       isSelected
                         ? 'relative z-10 bg-[#FFFDF9] border-b-[#C86B28] shadow-[inset_0_-2px_0_0_#C86B28]'
                         : 'bg-[#FBF3E4] hover:bg-[#FFFDF9] hover:border-b-[#C86B28]/55'
@@ -248,6 +273,46 @@ export function PricingSection({ onContactClick, onServicesClick }: PricingSecti
               transition={{ duration: 0.34, ease: SMOOTH_EASE }}
             >
               <CalendarConfigurator onContactClick={onContactClick} />
+            </motion.div>
+          ) : selectedProduct.id === 'panaflex' ? (
+            <motion.div
+              key="panaflex-configurator"
+              initial={{ opacity: 0, y: 12, filter: 'blur(6px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              exit={{ opacity: 0, y: -6, filter: 'blur(4px)' }}
+              transition={{ duration: 0.34, ease: SMOOTH_EASE }}
+            >
+              <PanaflexConfigurator onContactClick={onContactClick} />
+            </motion.div>
+          ) : selectedProduct.id === 'visiting-card' ? (
+            <motion.div
+              key="visiting-card-configurator"
+              initial={{ opacity: 0, y: 12, filter: 'blur(6px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              exit={{ opacity: 0, y: -6, filter: 'blur(4px)' }}
+              transition={{ duration: 0.34, ease: SMOOTH_EASE }}
+            >
+              <VisitingCardConfigurator onContactClick={onContactClick} />
+            </motion.div>
+          ) : selectedProduct.id === 'id-card' ? (
+            <motion.div
+              key="id-card-configurator"
+              initial={{ opacity: 0, y: 12, filter: 'blur(6px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              exit={{ opacity: 0, y: -6, filter: 'blur(4px)' }}
+              transition={{ duration: 0.34, ease: SMOOTH_EASE }}
+            >
+              <IdCardConfigurator onContactClick={onContactClick} />
+            </motion.div>
+          ) : selectedProduct.id === 'diary-pen' ? (
+            <motion.div
+              key="diary-configurator"
+              initial={{ opacity: 0, y: 12, filter: 'blur(6px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              exit={{ opacity: 0, y: -6, filter: 'blur(4px)' }}
+              transition={{ duration: 0.34, ease: SMOOTH_EASE }}
+            >
+              <DiaryConfigurator onContactClick={onContactClick} />
             </motion.div>
           ) : (
             <motion.div

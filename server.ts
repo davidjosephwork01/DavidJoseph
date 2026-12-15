@@ -17,6 +17,15 @@ function sanitizeHeaderValue(value: string): string {
   return value.replace(/[\r\n]+/g, ' ').trim();
 }
 
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 async function startServer() {
   const app = express();
 
@@ -65,9 +74,22 @@ async function startServer() {
       .filter((line): line is string => line !== null)
       .join('\n');
 
+    const htmlBody = `
+      <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; color: #5B4632; background: #FFFDF9; border: 1px solid #E8D5B7; border-radius: 12px; padding: 24px;">
+        <h2 style="margin: 0 0 16px; color: #C86B28; font-size: 20px;">New Print Inquiry — David.work</h2>
+        <p style="margin: 6px 0;"><strong>Name:</strong> ${escapeHtml(safeName)}</p>
+        <p style="margin: 6px 0;"><strong>Email:</strong> ${escapeHtml(safeReplyTo)}</p>
+        ${safePhone ? `<p style="margin: 6px 0;"><strong>Phone:</strong> ${escapeHtml(safePhone)}</p>` : ''}
+        <hr style="border: none; border-top: 1px solid #E8D5B7; margin: 18px 0;" />
+        <p style="margin: 0 0 8px;"><strong>Message:</strong></p>
+        <div style="white-space: pre-wrap; line-height: 1.6; color: #5B4632;">${escapeHtml(rawMessage)}</div>
+      </div>
+    `;
+
     const resendApiKey = process.env.RESEND_API_KEY?.trim();
-    const smtpUser = process.env.SMTP_USER?.trim();
-    const smtpPass = process.env.SMTP_PASS?.trim();
+    const gmailAppPass = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, '').trim();
+    const smtpUser = process.env.SMTP_USER?.trim() || (gmailAppPass ? recipient : '');
+    const smtpPass = process.env.SMTP_PASS?.trim() || gmailAppPass || '';
 
     try {
       if (resendApiKey) {
@@ -83,6 +105,7 @@ async function startServer() {
             reply_to: safeReplyTo,
             subject,
             text: textBody,
+            html: htmlBody,
           }),
         });
 
@@ -119,6 +142,7 @@ async function startServer() {
           replyTo: safeReplyTo,
           subject,
           text: textBody,
+          html: htmlBody,
         });
 
         res.json({ ok: true, delivered: true });

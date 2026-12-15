@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowRight, Check, ChevronDown, RotateCcw } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { SafeImage } from './SafeImage';
 import { BookPreview3D } from './BookPreview3D';
@@ -387,17 +387,6 @@ export function PrintBookConfigurator({
   const isComplete = Boolean(
     selectedSize && hasValidPages && selectedBinding && selectedInterior && selectedPaper && selectedFinish
   );
-
-  const resetAll = () => {
-    setBookSizeId(initialSizeId);
-    setPageCount('');
-    setBindingId('');
-    setInteriorId('');
-    setPaperId('');
-    setFinishId('');
-    setIsBookOpen(false);
-    setSizeMenuOpen(false);
-  };
 
   return (
     <div ref={sectionRootRef} className="mt-10 sm:mt-14 pt-10 sm:pt-12 border-t border-[#E8D5B7]">
@@ -924,21 +913,6 @@ export function PrintBookConfigurator({
               </div>
             </div>
 
-            {/* Reset & Specs Actions */}
-            <div className="mt-5 pt-5 border-t border-[#E8D5B7] flex items-center justify-between gap-3">
-              <button
-                type="button"
-                onClick={resetAll}
-                className="inline-flex items-center justify-center gap-1.5 h-9 px-4 text-xs font-medium text-[#5B4632] bg-[#FFFDF9] hover:bg-[#F5D292]/35 border border-[#E8D5B7] rounded-full transition-colors cursor-pointer"
-              >
-                <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
-                <span>Reset Options</span>
-              </button>
-              <span className="text-xs font-medium text-[#7A634C]">
-                Free File Check
-              </span>
-            </div>
-
             {/* Coming Soon Price + Primary CTA */}
             <div className="mt-5 pt-5 border-t border-[#E8D5B7]">
               <div className="flex items-baseline justify-between gap-3 mb-4">
@@ -956,10 +930,6 @@ export function PrintBookConfigurator({
                 <span>Request {productTitle} Quote</span>
                 <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
               </button>
-
-              <p className="mt-3 text-[11px] leading-relaxed text-[#7A634C] text-center">
-                Bulk orders only — further discounts are available. Contact us for custom bulk rates.
-              </p>
             </div>
             </div>
           </div>
